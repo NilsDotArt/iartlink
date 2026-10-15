@@ -11,10 +11,12 @@ import { formatUsd } from "@/lib/pricing";
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
-      { title: "Jury Admin — Open Call" },
+      { title: "Jury Admin — International Art Showcase" },
       { name: "description", content: "Review submissions and select the exhibition and winners." },
-      { property: "og:title", content: "Jury Admin — Open Call" },
+      { property: "og:title", content: "Jury Admin — International Art Showcase" },
       { property: "og:description", content: "Review submissions and select the exhibition and winners." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AdminPage,

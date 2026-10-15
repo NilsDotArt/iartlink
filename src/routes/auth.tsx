@@ -13,10 +13,12 @@ export const Route = createFileRoute("/auth")({
   }),
   head: () => ({
     meta: [
-      { title: "Sign in — Open Call" },
+      { title: "Sign in — International Art Showcase" },
       { name: "description", content: "Sign in to submit your artwork." },
-      { property: "og:title", content: "Sign in — Open Call" },
+      { property: "og:title", content: "Sign in — International Art Showcase" },
       { property: "og:description", content: "Sign in to submit your artwork." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AuthPage,
