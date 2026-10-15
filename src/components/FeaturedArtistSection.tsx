@@ -6,7 +6,7 @@ import { currentFeaturedArtist, featuredCopy, featuredIntro } from "@/lib/editor
 
 export function FeaturedArtistSection() {
   const preview = currentFeaturedArtist.works.slice(0, 3);
-  return <section className="home-chapter border-t border-border py-20 md:py-24">
+  return <section className="home-chapter border-t border-border bg-paper-white py-20 md:py-24">
     <div className="mx-auto w-full max-w-6xl px-6">
       <Reveal>
         <p className="section-label">Featured Artist</p>
