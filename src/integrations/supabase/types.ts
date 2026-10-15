@@ -22,6 +22,7 @@ export type Database = {
           display_name: string
           location: string
           membership_environment: string
+          portrait_path: string
           statement: string
           status: string
           user_id: string
@@ -35,6 +36,7 @@ export type Database = {
           display_name: string
           location?: string
           membership_environment?: string
+          portrait_path?: string
           statement?: string
           status?: string
           user_id: string
@@ -48,6 +50,7 @@ export type Database = {
           display_name?: string
           location?: string
           membership_environment?: string
+          portrait_path?: string
           statement?: string
           status?: string
           user_id?: string

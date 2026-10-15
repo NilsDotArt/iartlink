@@ -57,6 +57,13 @@
       "when": 1792102721087,
       "tag": "0007_premium_notes_and_insights_guards",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1792105629939,
+      "tag": "0008_artist_portraits",
+      "breakpoints": true
     }
   ]
 }
