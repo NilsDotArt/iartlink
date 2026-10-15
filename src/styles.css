@@ -54,6 +54,7 @@
   --color-gold: var(--gold);
   --color-gold-ink: var(--gold-ink);
   --color-studio-surround: var(--studio-surround);
+  --color-paper-white: var(--paper-white);
   --color-silver: var(--silver);
   --color-bronze: var(--bronze);
   --font-serif: "Instrument Serif", Georgia, serif;
@@ -88,6 +89,7 @@
   --gold: oklch(0.74 0.12 80);
   --gold-ink: oklch(0.5 0.1 80);
   --studio-surround: oklch(0.93 0.018 85);
+  --paper-white: oklch(1 0 0);
   --silver: oklch(0.72 0.01 250);
   --bronze: oklch(0.6 0.1 50);
   --destructive: oklch(0.577 0.245 27.325);
@@ -113,6 +115,7 @@
 
 .dark {
   --studio-surround: oklch(0.24 0.012 85);
+  --paper-white: oklch(0.208 0.042 265.755);
   --gold-ink: oklch(0.74 0.12 80);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
