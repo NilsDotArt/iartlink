@@ -18,3 +18,9 @@
 - [x] Add artwork price field (or price on request) to submission form
 - [x] Update hero/studio audience links and enrich the call for entries
 - [x] Recommend collector and artist membership tiers (ideas only; no subscriptions to activate)
+- [ ] Implement membership subscriptions, billing and lifecycle rules
+- [ ] Build personal galleries, favourites, saved searches and collection catalogue
+- [ ] Build portfolio tiers, collections, visitor insights, video, exports and domain support requests
+- [ ] Add member service requests and administrator fulfilment
+- [ ] Add membership subpages and compact submenu navigation
+- [ ] Verify signed-in membership and gallery flows

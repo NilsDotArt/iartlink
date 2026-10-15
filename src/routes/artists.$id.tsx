@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { fetchArtist, priceLabel } from "@/lib/portfolio";
+import { SaveArt } from "@/components/membership/SaveArt";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/artists/$id")({
   head: () => ({
@@ -18,6 +21,8 @@ export const Route = createFileRoute("/artists/$id")({
 
 function ArtistPage() {
   const { id } = Route.useParams();
+  const [collection, setCollection] = useState("");
+  useEffect(() => { let visitor = sessionStorage.getItem("ias-visitor"); if (!visitor) { visitor = crypto.randomUUID(); sessionStorage.setItem("ias-visitor", visitor); } void supabase.rpc("record_portfolio_visit", { artist: id, visitor }); }, [id]);
   const { data, isLoading } = useQuery({ queryKey: ["artist", id], queryFn: () => fetchArtist(id) });
   if (isLoading) return <main className="mx-auto max-w-6xl px-6 py-16 text-muted-foreground">Loading…</main>;
   const p = data?.profile;
@@ -37,8 +42,10 @@ function ArtistPage() {
           </p>
         </div>
       </div>
+      {p.video_url && /^https:\/\//.test(p.video_url) && <div className="mt-10"><h2 className="text-3xl">In the studio</h2><a href={p.video_url} target="_blank" rel="noreferrer" className="mt-3 inline-block underline">Watch the artist’s video</a></div>}
+      <select aria-label="Portfolio collection" className="mt-10 border border-border bg-background p-2" value={collection} onChange={e=>setCollection(e.target.value)}><option value="">All collections</option>{[...new Set(data.works.map(w=>w.collection_name).filter(Boolean))].map(c=><option key={c}>{c}</option>)}</select>
       <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {data.works.map((w) => (
+        {data.works.filter(w=>!collection || w.collection_name===collection).map((w) => (
           <figure key={w.id}>
             {w.url && <img src={w.url} alt={w.title} loading="lazy" className="w-full shadow-frame" />}
             <figcaption className="mt-3">
@@ -46,6 +53,7 @@ function ArtistPage() {
               <p className="text-xs text-muted-foreground">{w.media} · {w.dimensions}</p>
               <p className="text-xs text-muted-foreground">{[w.medium_category, w.subject, w.style].filter(Boolean).join(" · ")}</p>
               <p className="mt-1 text-sm">{priceLabel(w)}</p>
+              <SaveArt id={w.id} source="portfolio" />
               <a className="mt-2 inline-block text-sm underline underline-offset-4 hover:text-gold-ink" href={`mailto:${contact}?subject=${encodeURIComponent(`Inquiry: "${w.title}"`)}`}>Inquire about this work</a>
             </figcaption>
           </figure>

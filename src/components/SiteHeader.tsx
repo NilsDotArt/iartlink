@@ -17,14 +17,21 @@ export function SiteHeader() {
           International <span className="italic">Art Showcase</span>
         </Link>
         <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-x-5 gap-y-4">
-          {mainNavigation.map((item) => <Link key={item.to} to={item.to} className={link} activeOptions={{ exact: true }} activeProps={active}>{item.label}</Link>)}
+          {mainNavigation.map((item) => item.to === "/collectors" || item.to === "/for-artists" ? <DropdownMenu key={item.to}><DropdownMenuTrigger asChild><Button variant="ghost" className={link}>{item.label}<ChevronDown /></Button></DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem asChild><Link to={item.to}>Overview</Link></DropdownMenuItem><DropdownMenuItem asChild><Link to={item.to === "/collectors" ? "/collector-membership" : "/artist-membership"}>Membership plans</Link></DropdownMenuItem><DropdownMenuItem asChild><Link to={item.to === "/collectors" ? "/my-galleries" : "/portfolio"}>{item.to === "/collectors" ? "My galleries" : "My portfolio"}</Link></DropdownMenuItem><DropdownMenuItem asChild><Link to={item.to === "/collectors" ? "/exhibition" : "/submit"}>{item.to === "/collectors" ? "Discover art" : "Enter an exhibition"}</Link></DropdownMenuItem></DropdownMenuContent></DropdownMenu> : <Link key={item.to} to={item.to} className={link} activeOptions={{ exact: true }} activeProps={active}>{item.label}</Link>)}
           {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild><Button variant="ghost" className="text-sm"><UserRound />My Account<ChevronDown /></Button></DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem asChild><Link to="/portfolio">My Portfolio</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild><Link to="/submit">My Submissions</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/my-galleries">My Galleries</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/saved-searches">Saved Searches</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/my-collection">My Collection</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/room-preview">Room Preview</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/member-services">Member Services</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/billing">Membership & Billing</Link></DropdownMenuItem>
                 {isAdmin && <DropdownMenuItem asChild><Link to="/admin">Admin</Link></DropdownMenuItem>}
+                {isAdmin && <DropdownMenuItem asChild><Link to="/member-admin">Member Requests</Link></DropdownMenuItem>}
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onSelect={() => { void supabase.auth.signOut(); }}>Sign out</DropdownMenuItem>
               </DropdownMenuContent>

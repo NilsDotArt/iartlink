@@ -12,17 +12,30 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as ArtistMembershipRouteImport } from './routes/artist-membership'
 import { Route as ArtistsRouteImport } from './routes/artists'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CollectorMembershipRouteImport } from './routes/collector-membership'
 import { Route as CollectorsRouteImport } from './routes/collectors'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ExhibitionRouteImport } from './routes/exhibition'
 import { Route as FeaturedArtistsRouteImport } from './routes/featured-artists'
 import { Route as ForArtistsRouteImport } from './routes/for-artists'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedBillingRouteImport } from './routes/_authenticated/billing'
+import { Route as AuthenticatedMemberAdminRouteImport } from './routes/_authenticated/member-admin'
+import { Route as AuthenticatedMemberServicesRouteImport } from './routes/_authenticated/member-services'
+import { Route as AuthenticatedMembershipCheckoutRouteImport } from './routes/_authenticated/membership-checkout'
+import { Route as AuthenticatedMyCollectionRouteImport } from './routes/_authenticated/my-collection'
+import { Route as AuthenticatedMyGalleriesRouteImport } from './routes/_authenticated/my-galleries'
 import { Route as AuthenticatedPortfolioRouteImport } from './routes/_authenticated/portfolio'
+import { Route as AuthenticatedPortfolioExportRouteImport } from './routes/_authenticated/portfolio-export'
+import { Route as AuthenticatedPortfolioInsightsRouteImport } from './routes/_authenticated/portfolio-insights'
+import { Route as AuthenticatedRoomPreviewRouteImport } from './routes/_authenticated/room-preview'
+import { Route as AuthenticatedSavedSearchesRouteImport } from './routes/_authenticated/saved-searches'
 import { Route as AuthenticatedSubmitRouteImport } from './routes/_authenticated/submit'
 import { Route as ArtistsIdRouteImport } from './routes/artists.$id'
+import { Route as GalleriesTokenRouteImport } from './routes/galleries.$token'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -39,6 +52,11 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArtistMembershipRoute = ArtistMembershipRouteImport.update({
+  id: '/artist-membership',
+  path: '/artist-membership',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArtistsRoute = ArtistsRouteImport.update({
   id: '/artists',
   path: '/artists',
@@ -47,6 +65,11 @@ const ArtistsRoute = ArtistsRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollectorMembershipRoute = CollectorMembershipRouteImport.update({
+  id: '/collector-membership',
+  path: '/collector-membership',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CollectorsRoute = CollectorsRouteImport.update({
@@ -79,11 +102,70 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedBillingRoute = AuthenticatedBillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMemberAdminRoute =
+  AuthenticatedMemberAdminRouteImport.update({
+    id: '/member-admin',
+    path: '/member-admin',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMemberServicesRoute =
+  AuthenticatedMemberServicesRouteImport.update({
+    id: '/member-services',
+    path: '/member-services',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMembershipCheckoutRoute =
+  AuthenticatedMembershipCheckoutRouteImport.update({
+    id: '/membership-checkout',
+    path: '/membership-checkout',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMyCollectionRoute =
+  AuthenticatedMyCollectionRouteImport.update({
+    id: '/my-collection',
+    path: '/my-collection',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMyGalleriesRoute =
+  AuthenticatedMyGalleriesRouteImport.update({
+    id: '/my-galleries',
+    path: '/my-galleries',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedPortfolioRoute = AuthenticatedPortfolioRouteImport.update({
   id: '/portfolio',
   path: '/portfolio',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPortfolioExportRoute =
+  AuthenticatedPortfolioExportRouteImport.update({
+    id: '/portfolio-export',
+    path: '/portfolio-export',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPortfolioInsightsRoute =
+  AuthenticatedPortfolioInsightsRouteImport.update({
+    id: '/portfolio-insights',
+    path: '/portfolio-insights',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedRoomPreviewRoute =
+  AuthenticatedRoomPreviewRouteImport.update({
+    id: '/room-preview',
+    path: '/room-preview',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSavedSearchesRoute =
+  AuthenticatedSavedSearchesRouteImport.update({
+    id: '/saved-searches',
+    path: '/saved-searches',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedSubmitRoute = AuthenticatedSubmitRouteImport.update({
   id: '/submit',
   path: '/submit',
@@ -93,6 +175,11 @@ const ArtistsIdRoute = ArtistsIdRouteImport.update({
   id: '/$id',
   path: '/$id',
   getParentRoute: () => ArtistsRoute,
+} as any)
+const GalleriesTokenRoute = GalleriesTokenRouteImport.update({
+  id: '/galleries/$token',
+  path: '/galleries/$token',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
@@ -104,33 +191,59 @@ const ApiPublicPaymentsWebhookRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/artist-membership': typeof ArtistMembershipRoute
   '/artists': typeof ArtistsRouteWithChildren
   '/auth': typeof AuthRoute
+  '/collector-membership': typeof CollectorMembershipRoute
   '/collectors': typeof CollectorsRoute
   '/contact': typeof ContactRoute
   '/exhibition': typeof ExhibitionRoute
   '/featured-artists': typeof FeaturedArtistsRoute
   '/for-artists': typeof ForArtistsRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/billing': typeof AuthenticatedBillingRoute
+  '/member-admin': typeof AuthenticatedMemberAdminRoute
+  '/member-services': typeof AuthenticatedMemberServicesRoute
+  '/membership-checkout': typeof AuthenticatedMembershipCheckoutRoute
+  '/my-collection': typeof AuthenticatedMyCollectionRoute
+  '/my-galleries': typeof AuthenticatedMyGalleriesRoute
   '/portfolio': typeof AuthenticatedPortfolioRoute
+  '/portfolio-export': typeof AuthenticatedPortfolioExportRoute
+  '/portfolio-insights': typeof AuthenticatedPortfolioInsightsRoute
+  '/room-preview': typeof AuthenticatedRoomPreviewRoute
+  '/saved-searches': typeof AuthenticatedSavedSearchesRoute
   '/submit': typeof AuthenticatedSubmitRoute
   '/artists/$id': typeof ArtistsIdRoute
+  '/galleries/$token': typeof GalleriesTokenRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/artist-membership': typeof ArtistMembershipRoute
   '/artists': typeof ArtistsRouteWithChildren
   '/auth': typeof AuthRoute
+  '/collector-membership': typeof CollectorMembershipRoute
   '/collectors': typeof CollectorsRoute
   '/contact': typeof ContactRoute
   '/exhibition': typeof ExhibitionRoute
   '/featured-artists': typeof FeaturedArtistsRoute
   '/for-artists': typeof ForArtistsRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/billing': typeof AuthenticatedBillingRoute
+  '/member-admin': typeof AuthenticatedMemberAdminRoute
+  '/member-services': typeof AuthenticatedMemberServicesRoute
+  '/membership-checkout': typeof AuthenticatedMembershipCheckoutRoute
+  '/my-collection': typeof AuthenticatedMyCollectionRoute
+  '/my-galleries': typeof AuthenticatedMyGalleriesRoute
   '/portfolio': typeof AuthenticatedPortfolioRoute
+  '/portfolio-export': typeof AuthenticatedPortfolioExportRoute
+  '/portfolio-insights': typeof AuthenticatedPortfolioInsightsRoute
+  '/room-preview': typeof AuthenticatedRoomPreviewRoute
+  '/saved-searches': typeof AuthenticatedSavedSearchesRoute
   '/submit': typeof AuthenticatedSubmitRoute
   '/artists/$id': typeof ArtistsIdRoute
+  '/galleries/$token': typeof GalleriesTokenRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
@@ -138,17 +251,30 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/artist-membership': typeof ArtistMembershipRoute
   '/artists': typeof ArtistsRouteWithChildren
   '/auth': typeof AuthRoute
+  '/collector-membership': typeof CollectorMembershipRoute
   '/collectors': typeof CollectorsRoute
   '/contact': typeof ContactRoute
   '/exhibition': typeof ExhibitionRoute
   '/featured-artists': typeof FeaturedArtistsRoute
   '/for-artists': typeof ForArtistsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/billing': typeof AuthenticatedBillingRoute
+  '/_authenticated/member-admin': typeof AuthenticatedMemberAdminRoute
+  '/_authenticated/member-services': typeof AuthenticatedMemberServicesRoute
+  '/_authenticated/membership-checkout': typeof AuthenticatedMembershipCheckoutRoute
+  '/_authenticated/my-collection': typeof AuthenticatedMyCollectionRoute
+  '/_authenticated/my-galleries': typeof AuthenticatedMyGalleriesRoute
   '/_authenticated/portfolio': typeof AuthenticatedPortfolioRoute
+  '/_authenticated/portfolio-export': typeof AuthenticatedPortfolioExportRoute
+  '/_authenticated/portfolio-insights': typeof AuthenticatedPortfolioInsightsRoute
+  '/_authenticated/room-preview': typeof AuthenticatedRoomPreviewRoute
+  '/_authenticated/saved-searches': typeof AuthenticatedSavedSearchesRoute
   '/_authenticated/submit': typeof AuthenticatedSubmitRoute
   '/artists/$id': typeof ArtistsIdRoute
+  '/galleries/$token': typeof GalleriesTokenRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
@@ -156,50 +282,89 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/artist-membership'
     | '/artists'
     | '/auth'
+    | '/collector-membership'
     | '/collectors'
     | '/contact'
     | '/exhibition'
     | '/featured-artists'
     | '/for-artists'
     | '/admin'
+    | '/billing'
+    | '/member-admin'
+    | '/member-services'
+    | '/membership-checkout'
+    | '/my-collection'
+    | '/my-galleries'
     | '/portfolio'
+    | '/portfolio-export'
+    | '/portfolio-insights'
+    | '/room-preview'
+    | '/saved-searches'
     | '/submit'
     | '/artists/$id'
+    | '/galleries/$token'
     | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/artist-membership'
     | '/artists'
     | '/auth'
+    | '/collector-membership'
     | '/collectors'
     | '/contact'
     | '/exhibition'
     | '/featured-artists'
     | '/for-artists'
     | '/admin'
+    | '/billing'
+    | '/member-admin'
+    | '/member-services'
+    | '/membership-checkout'
+    | '/my-collection'
+    | '/my-galleries'
     | '/portfolio'
+    | '/portfolio-export'
+    | '/portfolio-insights'
+    | '/room-preview'
+    | '/saved-searches'
     | '/submit'
     | '/artists/$id'
+    | '/galleries/$token'
     | '/api/public/payments/webhook'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/about'
+    | '/artist-membership'
     | '/artists'
     | '/auth'
+    | '/collector-membership'
     | '/collectors'
     | '/contact'
     | '/exhibition'
     | '/featured-artists'
     | '/for-artists'
     | '/_authenticated/admin'
+    | '/_authenticated/billing'
+    | '/_authenticated/member-admin'
+    | '/_authenticated/member-services'
+    | '/_authenticated/membership-checkout'
+    | '/_authenticated/my-collection'
+    | '/_authenticated/my-galleries'
     | '/_authenticated/portfolio'
+    | '/_authenticated/portfolio-export'
+    | '/_authenticated/portfolio-insights'
+    | '/_authenticated/room-preview'
+    | '/_authenticated/saved-searches'
     | '/_authenticated/submit'
     | '/artists/$id'
+    | '/galleries/$token'
     | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
@@ -207,13 +372,16 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  ArtistMembershipRoute: typeof ArtistMembershipRoute
   ArtistsRoute: typeof ArtistsRouteWithChildren
   AuthRoute: typeof AuthRoute
+  CollectorMembershipRoute: typeof CollectorMembershipRoute
   CollectorsRoute: typeof CollectorsRoute
   ContactRoute: typeof ContactRoute
   ExhibitionRoute: typeof ExhibitionRoute
   FeaturedArtistsRoute: typeof FeaturedArtistsRoute
   ForArtistsRoute: typeof ForArtistsRoute
+  GalleriesTokenRoute: typeof GalleriesTokenRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
@@ -240,6 +408,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/artist-membership': {
+      id: '/artist-membership'
+      path: '/artist-membership'
+      fullPath: '/artist-membership'
+      preLoaderRoute: typeof ArtistMembershipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/artists': {
       id: '/artists'
       path: '/artists'
@@ -252,6 +427,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collector-membership': {
+      id: '/collector-membership'
+      path: '/collector-membership'
+      fullPath: '/collector-membership'
+      preLoaderRoute: typeof CollectorMembershipRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/collectors': {
@@ -296,11 +478,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/billing': {
+      id: '/_authenticated/billing'
+      path: '/billing'
+      fullPath: '/billing'
+      preLoaderRoute: typeof AuthenticatedBillingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/member-admin': {
+      id: '/_authenticated/member-admin'
+      path: '/member-admin'
+      fullPath: '/member-admin'
+      preLoaderRoute: typeof AuthenticatedMemberAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/member-services': {
+      id: '/_authenticated/member-services'
+      path: '/member-services'
+      fullPath: '/member-services'
+      preLoaderRoute: typeof AuthenticatedMemberServicesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/membership-checkout': {
+      id: '/_authenticated/membership-checkout'
+      path: '/membership-checkout'
+      fullPath: '/membership-checkout'
+      preLoaderRoute: typeof AuthenticatedMembershipCheckoutRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/my-collection': {
+      id: '/_authenticated/my-collection'
+      path: '/my-collection'
+      fullPath: '/my-collection'
+      preLoaderRoute: typeof AuthenticatedMyCollectionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/my-galleries': {
+      id: '/_authenticated/my-galleries'
+      path: '/my-galleries'
+      fullPath: '/my-galleries'
+      preLoaderRoute: typeof AuthenticatedMyGalleriesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/portfolio': {
       id: '/_authenticated/portfolio'
       path: '/portfolio'
       fullPath: '/portfolio'
       preLoaderRoute: typeof AuthenticatedPortfolioRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/portfolio-export': {
+      id: '/_authenticated/portfolio-export'
+      path: '/portfolio-export'
+      fullPath: '/portfolio-export'
+      preLoaderRoute: typeof AuthenticatedPortfolioExportRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/portfolio-insights': {
+      id: '/_authenticated/portfolio-insights'
+      path: '/portfolio-insights'
+      fullPath: '/portfolio-insights'
+      preLoaderRoute: typeof AuthenticatedPortfolioInsightsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/room-preview': {
+      id: '/_authenticated/room-preview'
+      path: '/room-preview'
+      fullPath: '/room-preview'
+      preLoaderRoute: typeof AuthenticatedRoomPreviewRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/saved-searches': {
+      id: '/_authenticated/saved-searches'
+      path: '/saved-searches'
+      fullPath: '/saved-searches'
+      preLoaderRoute: typeof AuthenticatedSavedSearchesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/submit': {
@@ -317,6 +569,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArtistsIdRouteImport
       parentRoute: typeof ArtistsRoute
     }
+    '/galleries/$token': {
+      id: '/galleries/$token'
+      path: '/galleries/$token'
+      fullPath: '/galleries/$token'
+      preLoaderRoute: typeof GalleriesTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -329,13 +588,33 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedBillingRoute: typeof AuthenticatedBillingRoute
+  AuthenticatedMemberAdminRoute: typeof AuthenticatedMemberAdminRoute
+  AuthenticatedMemberServicesRoute: typeof AuthenticatedMemberServicesRoute
+  AuthenticatedMembershipCheckoutRoute: typeof AuthenticatedMembershipCheckoutRoute
+  AuthenticatedMyCollectionRoute: typeof AuthenticatedMyCollectionRoute
+  AuthenticatedMyGalleriesRoute: typeof AuthenticatedMyGalleriesRoute
   AuthenticatedPortfolioRoute: typeof AuthenticatedPortfolioRoute
+  AuthenticatedPortfolioExportRoute: typeof AuthenticatedPortfolioExportRoute
+  AuthenticatedPortfolioInsightsRoute: typeof AuthenticatedPortfolioInsightsRoute
+  AuthenticatedRoomPreviewRoute: typeof AuthenticatedRoomPreviewRoute
+  AuthenticatedSavedSearchesRoute: typeof AuthenticatedSavedSearchesRoute
   AuthenticatedSubmitRoute: typeof AuthenticatedSubmitRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedBillingRoute: AuthenticatedBillingRoute,
+  AuthenticatedMemberAdminRoute: AuthenticatedMemberAdminRoute,
+  AuthenticatedMemberServicesRoute: AuthenticatedMemberServicesRoute,
+  AuthenticatedMembershipCheckoutRoute: AuthenticatedMembershipCheckoutRoute,
+  AuthenticatedMyCollectionRoute: AuthenticatedMyCollectionRoute,
+  AuthenticatedMyGalleriesRoute: AuthenticatedMyGalleriesRoute,
   AuthenticatedPortfolioRoute: AuthenticatedPortfolioRoute,
+  AuthenticatedPortfolioExportRoute: AuthenticatedPortfolioExportRoute,
+  AuthenticatedPortfolioInsightsRoute: AuthenticatedPortfolioInsightsRoute,
+  AuthenticatedRoomPreviewRoute: AuthenticatedRoomPreviewRoute,
+  AuthenticatedSavedSearchesRoute: AuthenticatedSavedSearchesRoute,
   AuthenticatedSubmitRoute: AuthenticatedSubmitRoute,
 }
 
@@ -357,13 +636,16 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  ArtistMembershipRoute: ArtistMembershipRoute,
   ArtistsRoute: ArtistsRouteWithChildren,
   AuthRoute: AuthRoute,
+  CollectorMembershipRoute: CollectorMembershipRoute,
   CollectorsRoute: CollectorsRoute,
   ContactRoute: ContactRoute,
   ExhibitionRoute: ExhibitionRoute,
   FeaturedArtistsRoute: FeaturedArtistsRoute,
   ForArtistsRoute: ForArtistsRoute,
+  GalleriesTokenRoute: GalleriesTokenRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport

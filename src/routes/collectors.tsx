@@ -52,6 +52,7 @@ function Collectors() {
         ))}
       </div>
       <Button asChild size="lg" className="btn-cta btn-cta-on-white mt-14"><Link to="/exhibition">Explore the gallery</Link></Button>
+      <section className="mt-20 border-t border-border pt-10"><p className="section-label">Your personal gallery</p><h2 className="section-heading mt-3">Become the curator.</h2><p className="mt-6 max-w-2xl text-muted-foreground">Save the work that speaks to you. Build an exhibition around a mood, a story or a space. With Collector membership, share your selections and keep discovering new work through saved searches.</p><div className="mt-6 flex flex-wrap gap-3"><Button asChild className="btn-cta"><Link to="/my-galleries">Curate my gallery</Link></Button><Button asChild className="btn-cta"><Link to="/collector-membership">Collector memberships</Link></Button></div></section>
     </main>
   );
 }
