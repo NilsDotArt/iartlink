@@ -1,2 +1,3 @@
 - [x] Stripe payments without tax automation (user: skip taxes for now)
 - [ ] Offer PayPal as a payment method at checkout (via Stripe)
+- [x] Entry-fee checkout on submit page (embedded, test mode verified, entry marked paid)
