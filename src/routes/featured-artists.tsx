@@ -72,12 +72,12 @@ function Featured() {
                 <p className="text-xs text-muted-foreground">{w.media} · {w.dimensions}</p>
                 <p className="mt-6 whitespace-pre-line text-sm text-muted-foreground">{s?.artist_statement}</p>
               </div>
-       </section>
-       {selectedArtist && <ArtistLightbox artist={selectedArtist} open onOpenChange={(open) => { if (!open) setSelectedArtist(null); }} />}
             </section>
           );
         })}
       </div>
+       </section>
+       {selectedArtist && <ArtistLightbox artist={selectedArtist} open onOpenChange={(open) => { if (!open) setSelectedArtist(null); }} />}
     </main>
   );
 }
