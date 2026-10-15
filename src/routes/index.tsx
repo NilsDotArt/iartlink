@@ -144,16 +144,16 @@ function Agreement() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-24">
       <Reveal><p className="eyebrow">Before you apply</p><h2 className="mt-2 text-5xl">The agreement</h2></Reveal>
-      <ol className="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2">
+      <div className="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2">
         {terms.map((t, i) => (
           <Reveal key={i} delay={i * 80}>
-            <li className="flex gap-5 border-t border-border pt-5">
+            <div className="flex gap-5 border-t border-border pt-5">
               <span className="font-serif text-3xl italic text-gold">{String(i + 1).padStart(2, "0")}</span>
               <span className="text-muted-foreground">{t}</span>
-            </li>
+            </div>
           </Reveal>
         ))}
-      </ol>
+      </div>
     </section>
   );
 }
