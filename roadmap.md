@@ -1,4 +1,4 @@
 - [x] Entry fee products added to Stripe ($20 entry, $5 per extra image)
-- [ ] Email receipt after entry fee payment — blocked: needs user's email domain
+- [ ] Email receipt after entry fee payment — deferred: user has no domain/email yet (revisit after domain setup)
 - [ ] Real contact email from user
 - [ ] Stripe go-live (user, Payments tab)
