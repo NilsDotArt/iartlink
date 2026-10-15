@@ -41,6 +41,7 @@ function Index() {
             <Button asChild className="mt-10"><Link to="/exhibition">Visit the online gallery</Link></Button>
           </div>
         </section>
+        <Mission />
       </main>
     );
   }
@@ -65,6 +66,30 @@ function Index() {
           </div>
         </div>
       </section>
+      <Mission />
     </main>
+  );
+}
+
+function Mission() {
+  const items = [
+    { t: "Our Mission", d: "We empower emerging and established artists by helping them gain recognition before a global audience." },
+    { t: "Online Gallery", d: "Our juried online exhibitions feature only the very best works submitted to our open-competition calls." },
+    { t: "Featured Artists", d: "Best of Show and Merit Award winners receive extra exposure on our Featured Artists page." },
+  ];
+  return (
+    <section className="mx-auto max-w-6xl px-6 py-20">
+      <div className="grid gap-12 md:grid-cols-3">
+        {items.map((i) => (
+          <div key={i.t} className="border-t border-border pt-6">
+            <h2 className="text-3xl">{i.t}</h2>
+            <p className="mt-3 text-sm text-muted-foreground">{i.d}</p>
+          </div>
+        ))}
+      </div>
+      <p className="mt-16 max-w-3xl font-serif text-2xl italic">
+        IAS connects artists with art lovers — we list each artist's contact details and take no sales commission.
+      </p>
+    </section>
   );
 }
