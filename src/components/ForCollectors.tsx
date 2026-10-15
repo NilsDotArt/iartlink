@@ -28,6 +28,7 @@ export function ForCollectors() {
       </div>
       <div className="mt-12 flex flex-wrap gap-3">
         <Button asChild size="lg" className="btn-cta"><Link to="/exhibition">Explore the gallery</Link></Button>
+        <Button asChild size="lg" className="btn-cta"><Link to="/artists">Browse artist portfolios</Link></Button>
         <Button asChild size="lg" className="btn-cta"><Link to="/collectors">Why collect emerging art</Link></Button>
       </div>
     </section>

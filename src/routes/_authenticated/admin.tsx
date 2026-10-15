@@ -7,6 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { withUrls, type Artwork, type Submission } from "@/lib/artworks";
 import { formatUsd } from "@/lib/pricing";
+import { PortfolioReview } from "@/components/PortfolioReview";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -66,6 +67,8 @@ function AdminPage() {
       <p className="eyebrow">Jury</p>
       <h1 className="mt-2 text-6xl">All submissions</h1>
       <p className="mt-3 text-sm text-muted-foreground">{q.data?.subs.length ?? 0} submissions · {q.data?.arts.filter((a) => a.accepted).length ?? 0} works selected</p>
+      <PortfolioReview />
+      <h2 className="mt-16 text-4xl">Exhibition entries</h2>
       <div className="mt-12 space-y-14">
         {q.data?.subs.map((s) => (
           <section key={s.id} className="border-t border-border pt-8">
@@ -88,6 +91,7 @@ function AdminPage() {
                 <div key={a.id} className={`border bg-card p-3 ${a.accepted ? "border-accent" : "border-border"}`}>
                   {a.url && <img src={a.url} alt={a.title} loading="lazy" className="aspect-square w-full object-cover" />}
                   <p className="mt-3 font-serif text-lg italic">{a.title}{a.year ? `, ${a.year}` : ""}</p>
+                  <p className="text-xs text-muted-foreground">{[a.medium_category, a.subject, a.style, a.size_class, a.orientation].filter(Boolean).join(" · ")}</p>
                   <p className="text-xs text-muted-foreground">{a.media} · {a.dimensions} · {a.price_on_request ? "Price on request" : a.price_cents != null ? `$${(a.price_cents / 100).toLocaleString()}` : "—"}</p>
                   <label className="mt-3 flex items-center gap-2 text-sm">
                     <Switch checked={a.accepted} onCheckedChange={(v) => setAccepted(a, v)} /> In the show

@@ -18,3 +18,5 @@
 - The home route owns its header inside the opening chapter; shared chapter styles use viewport minimum heights and allow overflow growth so section groups stay cohesive without clipping content.
 - Hero placement uses image-space coordinates with container-aware fallback layouts; keep the gallery photo stationary so text stays aligned to the painting.
 - The home editorial slideshow uses the shared artist works, advances only while visible, supports pause/manual navigation, and starts paused for reduced-motion preferences.
+- Artist portfolios (artist_profiles + portfolio_works) are separate from paid competition entries; only admins can change portfolio status (trigger-guarded), and public visibility requires approval — IAS stays juried.
+- Artwork category options live in src/lib/art-categories.ts and feed both forms and gallery filters so search criteria always match form fields.
