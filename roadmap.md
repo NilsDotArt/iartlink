@@ -1,1 +1,2 @@
 - [x] Stripe payments without tax automation (user: skip taxes for now)
+- [ ] Offer PayPal as a payment method at checkout (via Stripe)
