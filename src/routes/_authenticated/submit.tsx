@@ -11,6 +11,8 @@ import { Badge } from "@/components/ui/badge";
 import { submissionPriceCents, formatUsd } from "@/lib/pricing";
 import { SubmissionCheckout } from "@/components/SubmissionCheckout";
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
+import { confirmSubmissionPayment } from "@/utils/payments.functions";
+import { getStripeEnvironment } from "@/lib/stripe";
 import { useEffect } from "react";
 
 export const Route = createFileRoute("/_authenticated/submit")({
@@ -52,10 +54,18 @@ function SubmitPage() {
   });
 
   useEffect(() => {
-    if (sessionId) {
-      toast.success("Payment received — thank you!");
+    if (!sessionId) return;
+    (async () => {
+      const result = await confirmSubmissionPayment({
+        data: { sessionId, environment: getStripeEnvironment() },
+      });
+      if ("error" in result) {
+        toast.error(result.error);
+      } else if (result.paid) {
+        toast.success("Payment received — thank you!");
+      }
       qc.invalidateQueries({ queryKey: ["my-submissions"] });
-    }
+    })();
   }, [sessionId, qc]);
 
   const update = (i: number, patch: Partial<Entry>) =>
