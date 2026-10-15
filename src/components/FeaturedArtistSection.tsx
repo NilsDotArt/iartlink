@@ -9,8 +9,8 @@ export function FeaturedArtistSection() {
   return <section className="border-t border-border py-20 md:py-24">
     <div className="mx-auto max-w-6xl px-6">
       <Reveal>
-        <p className="eyebrow">Featured Artists</p>
-        <h2 className="mt-3 text-5xl md:text-6xl">Art that inspires us.</h2>
+        <p className="section-label">Featured Artist</p>
+        <h2 className="section-heading mt-3">Art that inspires us.</h2>
         <p className="mt-6 max-w-3xl font-serif text-2xl italic">{featuredIntro}</p>
         <p className="mt-4 max-w-3xl text-muted-foreground">{featuredCopy}</p>
       </Reveal>
