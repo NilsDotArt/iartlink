@@ -1,11 +1,16 @@
 import { createFileRoute, Link, Outlet, useMatchRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { fetchMarketplace, priceLabel } from "@/lib/portfolio";
 import { matchesFilters, PRICE_RANGES, type GalleryFilters } from "@/lib/gallery-filters";
 import { CategoryFilters } from "@/components/CategoryFields";
+import { MEDIUM_CATEGORIES } from "@/lib/art-categories";
 
 export const Route = createFileRoute("/artists")({
+  validateSearch: (s: Record<string, unknown>) => ({
+    category: typeof s.category === "string" && MEDIUM_CATEGORIES.includes(s.category) ? s.category : "",
+    search: s.search === true || s.search === "true",
+  }),
   head: () => ({
     meta: [
       { title: "Artists & Marketplace — International Art Showcase" },
@@ -26,8 +31,14 @@ function ArtistsLayout() {
 }
 
 function Marketplace() {
+  const { category, search } = Route.useSearch();
+  const searchRegion = useRef<HTMLDivElement>(null);
   const { data, isLoading } = useQuery({ queryKey: ["marketplace"], queryFn: fetchMarketplace });
-  const [f, setF] = useState<GalleryFilters>({ price: "all", medium: "", collection: "all" });
+  const [f, setF] = useState<GalleryFilters>({ price: "all", medium: "", collection: "all", medium_category: category });
+  useEffect(() => {
+    setF((previous) => ({ ...previous, medium_category: category }));
+    if (search) searchRegion.current?.querySelector("select")?.focus();
+  }, [category, search]);
   const names = new Map((data?.profiles ?? []).map((p) => [p.user_id, p.display_name]));
   const works = (data?.works ?? []).filter((w) => names.has(w.user_id) && matchesFilters(w, f));
   const sel = "h-10 border border-border bg-background px-3 text-sm";
@@ -45,7 +56,7 @@ function Marketplace() {
           ))}
         </div>
       )}
-      <div className="mt-8 flex flex-wrap gap-3">
+      <div ref={searchRegion} className="mt-8 flex flex-wrap gap-3">
         <select aria-label="Price range" className={sel} value={f.price} onChange={(e) => setF({ ...f, price: e.target.value })}>
           {PRICE_RANGES.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
         </select>
