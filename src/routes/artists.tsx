@@ -72,6 +72,7 @@ function Marketplace() {
               <p className="font-serif text-xl italic">{w.title}{w.year ? `, ${w.year}` : ""}</p>
               <Link to="/artists/$id" params={{ id: w.user_id }} className="text-sm underline-offset-4 hover:underline">{names.get(w.user_id)}</Link>
               <p className="text-xs text-muted-foreground">{w.media} · {w.dimensions}</p>
+              <p className="text-xs text-muted-foreground">{[w.medium_category, w.subject, w.style, w.size_class, w.orientation].filter(Boolean).join(" · ")}</p>
               <p className="mt-1 text-sm">{priceLabel(w)}</p>
             </figcaption>
           </figure>
