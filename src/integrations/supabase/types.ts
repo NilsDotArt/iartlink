@@ -23,6 +23,8 @@ export type Database = {
           image_path: string
           media: string
           placement: number | null
+          price_cents: number | null
+          price_on_request: boolean
           submission_id: string
           title: string
           user_id: string
@@ -36,6 +38,8 @@ export type Database = {
           image_path: string
           media?: string
           placement?: number | null
+          price_cents?: number | null
+          price_on_request?: boolean
           submission_id: string
           title: string
           user_id: string
@@ -49,6 +53,8 @@ export type Database = {
           image_path?: string
           media?: string
           placement?: number | null
+          price_cents?: number | null
+          price_on_request?: boolean
           submission_id?: string
           title?: string
           user_id?: string

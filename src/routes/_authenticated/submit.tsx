@@ -33,8 +33,8 @@ export const Route = createFileRoute("/_authenticated/submit")({
   component: SubmitPage,
 });
 
-type Entry = { file: File | null; title: string; year: string; media: string; dimensions: string };
-const blank = (): Entry => ({ file: null, title: "", year: "", media: "", dimensions: "" });
+type Entry = { file: File | null; title: string; year: string; media: string; dimensions: string; price: string; onRequest: boolean };
+const blank = (): Entry => ({ file: null, title: "", year: "", media: "", dimensions: "", price: "", onRequest: false });
 
 function SubmitPage() {
   const qc = useQueryClient();
@@ -94,6 +94,8 @@ function SubmitPage() {
         const ins = await supabase.from("artworks").insert({
           submission_id: sub.id, user_id: uid, title: e.title,
           year: e.year ? Number(e.year) : null, media: e.media, dimensions: e.dimensions, image_path: path,
+          price_cents: !e.onRequest && e.price ? Math.round(Number(e.price) * 100) : null,
+          price_on_request: e.onRequest,
         });
         if (ins.error) throw ins.error;
       }
@@ -140,6 +142,14 @@ function SubmitPage() {
                 <div className="space-y-2"><Label>Year of completion</Label><Input type="number" min={1900} max={2100} value={e.year} onChange={(ev) => update(i, { year: ev.target.value })} /></div>
                 <div className="space-y-2"><Label>Media</Label><Input placeholder="Oil on canvas" value={e.media} onChange={(ev) => update(i, { media: ev.target.value })} /></div>
                 <div className="space-y-2"><Label>Dimensions</Label><Input placeholder='24 x 36 in' value={e.dimensions} onChange={(ev) => update(i, { dimensions: ev.target.value })} /></div>
+                <div className="space-y-2">
+                  <Label>Price (USD)</Label>
+                  <Input type="number" min={0} step="1" placeholder="1200" required={!e.onRequest} disabled={e.onRequest} value={e.price} onChange={(ev) => update(i, { price: ev.target.value })} />
+                  <label className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <input type="checkbox" checked={e.onRequest} onChange={(ev) => update(i, { onRequest: ev.target.checked, price: ev.target.checked ? "" : e.price })} />
+                    Price on request / not for sale
+                  </label>
+                </div>
               </div>
             </div>
           ))}
