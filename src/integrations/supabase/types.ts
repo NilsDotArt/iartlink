@@ -21,9 +21,11 @@ export type Database = {
           created_at: string
           display_name: string
           location: string
+          membership_environment: string
           statement: string
           status: string
           user_id: string
+          video_url: string
           website: string
         }
         Insert: {
@@ -32,9 +34,11 @@ export type Database = {
           created_at?: string
           display_name: string
           location?: string
+          membership_environment?: string
           statement?: string
           status?: string
           user_id: string
+          video_url?: string
           website?: string
         }
         Update: {
@@ -43,9 +47,11 @@ export type Database = {
           created_at?: string
           display_name?: string
           location?: string
+          membership_environment?: string
           statement?: string
           status?: string
           user_id?: string
+          video_url?: string
           website?: string
         }
         Relationships: []
@@ -121,14 +127,183 @@ export type Database = {
           },
         ]
       }
+      collection_records: {
+        Row: {
+          acquired_on: string | null
+          artist: string
+          created_at: string
+          environment: string
+          id: string
+          notes: string
+          purchase_price_cents: number | null
+          title: string
+          user_id: string
+        }
+        Insert: {
+          acquired_on?: string | null
+          artist?: string
+          created_at?: string
+          environment?: string
+          id?: string
+          notes?: string
+          purchase_price_cents?: number | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          acquired_on?: string | null
+          artist?: string
+          created_at?: string
+          environment?: string
+          id?: string
+          notes?: string
+          purchase_price_cents?: number | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      collector_galleries: {
+        Row: {
+          created_at: string
+          description: string
+          environment: string
+          id: string
+          is_public: boolean
+          share_token: string
+          title: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string
+          environment?: string
+          id?: string
+          is_public?: boolean
+          share_token?: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          environment?: string
+          id?: string
+          is_public?: boolean
+          share_token?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      collector_items: {
+        Row: {
+          artwork_id: string
+          created_at: string
+          environment: string
+          gallery_id: string | null
+          id: string
+          notes: string
+          position: number
+          source: string
+          user_id: string
+        }
+        Insert: {
+          artwork_id: string
+          created_at?: string
+          environment?: string
+          gallery_id?: string | null
+          id?: string
+          notes?: string
+          position?: number
+          source: string
+          user_id: string
+        }
+        Update: {
+          artwork_id?: string
+          created_at?: string
+          environment?: string
+          gallery_id?: string | null
+          id?: string
+          notes?: string
+          position?: number
+          source?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "collector_items_gallery_id_fkey"
+            columns: ["gallery_id"]
+            isOneToOne: false
+            referencedRelation: "collector_galleries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      member_requests: {
+        Row: {
+          created_at: string
+          details: string
+          environment: string
+          id: string
+          kind: string
+          reply: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          details: string
+          environment?: string
+          id?: string
+          kind: string
+          reply?: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          details?: string
+          environment?: string
+          id?: string
+          kind?: string
+          reply?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      portfolio_visits: {
+        Row: {
+          artist_id: string
+          id: string
+          visited_on: string
+          visitor_hash: string
+        }
+        Insert: {
+          artist_id: string
+          id?: string
+          visited_on?: string
+          visitor_hash: string
+        }
+        Update: {
+          artist_id?: string
+          id?: string
+          visited_on?: string
+          visitor_hash?: string
+        }
+        Relationships: []
+      }
       portfolio_works: {
         Row: {
+          collection_name: string
           created_at: string
           dimensions: string
           id: string
           image_path: string
           media: string
           medium_category: string
+          membership_environment: string
           orientation: string
           price_cents: number | null
           price_on_request: boolean
@@ -140,12 +315,14 @@ export type Database = {
           year: number | null
         }
         Insert: {
+          collection_name?: string
           created_at?: string
           dimensions?: string
           id?: string
           image_path: string
           media?: string
           medium_category?: string
+          membership_environment?: string
           orientation?: string
           price_cents?: number | null
           price_on_request?: boolean
@@ -157,12 +334,14 @@ export type Database = {
           year?: number | null
         }
         Update: {
+          collection_name?: string
           created_at?: string
           dimensions?: string
           id?: string
           image_path?: string
           media?: string
           medium_category?: string
+          membership_environment?: string
           orientation?: string
           price_cents?: number | null
           price_on_request?: boolean
@@ -182,6 +361,42 @@ export type Database = {
             referencedColumns: ["user_id"]
           },
         ]
+      }
+      saved_searches: {
+        Row: {
+          created_at: string
+          environment: string
+          id: string
+          last_checked_at: string
+          max_price_cents: number | null
+          medium_category: string
+          query: string
+          title: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          environment?: string
+          id?: string
+          last_checked_at?: string
+          max_price_cents?: number | null
+          medium_category?: string
+          query?: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          environment?: string
+          id?: string
+          last_checked_at?: string
+          max_price_cents?: number | null
+          medium_category?: string
+          query?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       submissions: {
         Row: {
@@ -222,6 +437,57 @@ export type Database = {
         }
         Relationships: []
       }
+      subscriptions: {
+        Row: {
+          audience: string
+          cancel_at_period_end: boolean
+          created_at: string
+          current_period_end: string | null
+          current_period_start: string | null
+          environment: string
+          id: string
+          price_id: string
+          product_id: string
+          status: string
+          stripe_customer_id: string
+          stripe_subscription_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          audience: string
+          cancel_at_period_end?: boolean
+          created_at?: string
+          current_period_end?: string | null
+          current_period_start?: string | null
+          environment?: string
+          id?: string
+          price_id: string
+          product_id: string
+          status?: string
+          stripe_customer_id: string
+          stripe_subscription_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          audience?: string
+          cancel_at_period_end?: boolean
+          created_at?: string
+          current_period_end?: string | null
+          current_period_start?: string | null
+          environment?: string
+          id?: string
+          price_id?: string
+          product_id?: string
+          status?: string
+          stripe_customer_id?: string
+          stripe_subscription_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -252,6 +518,15 @@ export type Database = {
         }
         Returns: boolean
       }
+      membership_level: {
+        Args: { audience_name: string; env: string; uid: string }
+        Returns: number
+      }
+      record_portfolio_visit: {
+        Args: { artist: string; visitor: string }
+        Returns: undefined
+      }
+      shared_collector_gallery: { Args: { token: string }; Returns: Json }
       submission_price_cents: { Args: { n: number }; Returns: number }
     }
     Enums: {

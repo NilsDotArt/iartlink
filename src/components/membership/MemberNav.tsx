@@ -1,0 +1,2 @@
+import {Link} from '@tanstack/react-router';
+export function MemberNav(){return <nav aria-label="Member navigation" className="mb-10 flex flex-wrap gap-x-6 gap-y-3 border-b border-border pb-5 text-sm"><Link to="/my-galleries">My galleries</Link><Link to="/saved-searches">Saved searches</Link><Link to="/my-collection">My collection</Link><Link to="/portfolio">My portfolio</Link><Link to="/member-services">Member services</Link><Link to="/billing">Billing</Link></nav>;}

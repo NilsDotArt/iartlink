@@ -21,3 +21,7 @@
 - The home editorial slideshow uses the shared artist works, advances only while visible, supports pause/manual navigation, and starts paused for reduced-motion preferences.
 - Artist portfolios (artist_profiles + portfolio_works) are separate from paid competition entries; only admins can change portfolio status (trigger-guarded), and public visibility requires approval — IAS stays juried.
 - Artwork category options live in src/lib/art-categories.ts and feed both forms and gallery filters so search criteria always match form fields.
+- Membership price mappings live in a browser-safe catalogue; Stripe subscriptions are reconciled through verified webhooks and authenticated functions, with every read scoped by payment environment.
+- Database triggers enforce portfolio and gallery limits; subscription writes are privileged only, and payment never changes jury status.
+- Shared collector galleries expose only titles, statements and public artwork identifiers through a narrow token-based read function; private collector notes and acquisition records never leave owner-scoped reads.
+- Personal member services use an owner-readable request queue with admin-only fulfilment so paid services can be arranged without an email dependency.

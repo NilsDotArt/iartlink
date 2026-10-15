@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { type StripeEnv, verifyWebhook } from "@/lib/stripe.server";
+import { createStripeClient } from "@/lib/stripe.server";
+import { syncMembership } from "@/utils/membership-sync.server";
 
 let _supabase: ReturnType<typeof createClient<Database>> | null = null;
 function getSupabase() {
@@ -17,7 +19,6 @@ function getSupabase() {
 async function markSubmissionPaid(session: any) {
   const submissionId = session.metadata?.submissionId;
   if (!submissionId) {
-    console.error("No submissionId in session metadata");
     return;
   }
   await getSupabase()
@@ -31,10 +32,16 @@ async function handleWebhook(req: Request, env: StripeEnv) {
   const event = await verifyWebhook(req, env);
 
   switch (event.type) {
+    case "customer.subscription.created":
+    case "customer.subscription.updated":
+    case "customer.subscription.deleted":
+      await syncMembership(await createStripeClient(env).subscriptions.retrieve(event.data.object.id), env);
+      break;
     case "checkout.session.completed": {
       const session = event.data.object;
       if (session.payment_status !== "unpaid") {
         await markSubmissionPaid(session);
+        if (session.subscription) await syncMembership(await createStripeClient(env).subscriptions.retrieve(typeof session.subscription === "string" ? session.subscription : session.subscription.id), env);
       }
       break;
     }

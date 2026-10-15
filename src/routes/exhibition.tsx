@@ -5,6 +5,7 @@ import { formatUsd } from "@/lib/pricing";
 import { CategoryFilters } from "@/components/CategoryFields";
 import { matchesFilters, PRICE_RANGES, type GalleryFilters } from "@/lib/gallery-filters";
 import { fetchExhibition, placementLabel } from "@/lib/artworks";
+import { SaveArt } from "@/components/membership/SaveArt";
 
 export const Route = createFileRoute("/exhibition")({
   head: () => ({
@@ -72,6 +73,7 @@ function Exhibition() {
                       <p className="font-serif text-xl italic">{w.title}{w.year ? `, ${w.year}` : ""}</p>
                       <p className="text-xs text-muted-foreground">{w.media} · {w.dimensions}</p>
                       <p className="mt-1 text-sm">{w.price_on_request || w.price_cents == null ? "Price on request" : formatUsd(w.price_cents)}</p>
+                      <SaveArt id={w.id} source="exhibition" />
                       <a className="mt-2 inline-block text-sm underline underline-offset-4 hover:text-gold-ink" href={`mailto:info@internationalartshowcase.com?subject=${encodeURIComponent(`Inquiry: "${w.title}" by ${s.artist_name}`)}`}>Inquire about this work</a>
                     </figcaption>
                   </figure>

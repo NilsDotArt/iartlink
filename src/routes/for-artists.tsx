@@ -32,5 +32,6 @@ function ForArtists() {
         <Button asChild size="lg" className="btn-cta mt-8"><Link to="/submit">Submit your work</Link></Button>
       </section>
     </div>
+    <section className="mt-16 border-t border-border pt-8"><h2 className="section-heading">Grow your portfolio.</h2><p className="mt-5 max-w-2xl text-muted-foreground">Start with five artworks for free. Membership gives your practice more room: curated collections, visitor insights and studio tools, while every public portfolio remains jury-reviewed.</p><Button asChild className="btn-cta mt-6"><Link to="/artist-membership">Explore artist memberships</Link></Button></section>
   </main>;
 }

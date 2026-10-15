@@ -18,3 +18,11 @@
 - [x] Add artwork price field (or price on request) to submission form
 - [x] Update hero/studio audience links and enrich the call for entries
 - [x] Recommend collector and artist membership tiers (ideas only; no subscriptions to activate)
+- [x] Implement membership subscriptions, billing and lifecycle rules
+- [x] Build personal galleries, favourites, saved searches and collection catalogue
+- [x] Build portfolio tiers, collections, visitor insights, video, exports and domain support requests
+- [x] Add member service requests and administrator fulfilment
+- [x] Add membership subpages and compact submenu navigation
+- [x] Verify signed-in payment, upgrade/downgrade, cancellation, gallery sharing, saved-search, acquisition and service-request flows
+- [ ] Email delivery for saved-search alerts and collector newsletter — blocked by domain/email setup
+- [ ] Verify artwork saving, room preview and full portfolio publishing with real approved artwork — blocked: no approved artwork available; do not publish fabricated test artwork

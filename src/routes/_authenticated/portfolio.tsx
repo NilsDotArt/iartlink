@@ -12,6 +12,9 @@ import { CategoryFields } from "@/components/CategoryFields";
 import { blankCategories, type ArtCategories } from "@/lib/art-categories";
 import { withUrls } from "@/lib/artworks";
 import { priceLabel } from "@/lib/portfolio";
+import { useMembership } from "@/hooks/use-membership";
+import { portfolioLimit } from "@/lib/membership";
+import { MemberNav } from "@/components/membership/MemberNav";
 
 export const Route = createFileRoute("/_authenticated/portfolio")({
   head: () => ({
@@ -27,10 +30,10 @@ export const Route = createFileRoute("/_authenticated/portfolio")({
   component: PortfolioPage,
 });
 
-type Profile = { display_name: string; statement: string; biography: string; location: string; website: string; contact_email: string };
-const emptyProfile: Profile = { display_name: "", statement: "", biography: "", location: "", website: "", contact_email: "" };
-type Work = { file: File | null; title: string; year: string; media: string; dimensions: string; price: string; onRequest: boolean } & ArtCategories;
-const blankWork = (): Work => ({ file: null, title: "", year: "", media: "", dimensions: "", price: "", onRequest: false, ...blankCategories() });
+type Profile = { display_name: string; statement: string; biography: string; location: string; website: string; contact_email: string; video_url: string };
+const emptyProfile: Profile = { display_name: "", statement: "", biography: "", location: "", website: "", contact_email: "", video_url: "" };
+type Work = { file: File | null; title: string; year: string; media: string; dimensions: string; price: string; onRequest: boolean; collection_name: string } & ArtCategories;
+const blankWork = (): Work => ({ file: null, title: "", year: "", media: "", dimensions: "", price: "", onRequest: false, collection_name: "", ...blankCategories() });
 
 const statusText: Record<string, string> = {
   pending: "Under jury review — your portfolio goes public once approved.",
@@ -39,12 +42,15 @@ const statusText: Record<string, string> = {
 };
 
 function PortfolioPage() {
+  const membership = useMembership();
+  const level = membership.level("artist");
   const qc = useQueryClient();
   const q = useQuery({
     queryKey: ["my-portfolio"],
     queryFn: async () => {
       const { data: u } = await supabase.auth.getUser();
-      const uid = u.user!.id;
+      if (!u.user) throw new Error("Sign in required");
+      const uid = u.user.id;
       const [{ data: profile }, { data: works }] = await Promise.all([
         supabase.from("artist_profiles").select("*").eq("user_id", uid).maybeSingle(),
         supabase.from("portfolio_works").select("*").eq("user_id", uid).order("created_at", { ascending: false }),
@@ -55,33 +61,35 @@ function PortfolioPage() {
   const [p, setP] = useState<Profile>(emptyProfile);
   const [w, setW] = useState<Work>(blankWork());
   const [busy, setBusy] = useState(false);
-  useEffect(() => { if (q.data?.profile) { const { display_name, statement, biography, location, website, contact_email } = q.data.profile; setP({ display_name, statement, biography, location, website, contact_email }); } }, [q.data?.profile]);
+  useEffect(() => { if (q.data?.profile) { const { display_name, statement, biography, location, website, contact_email, video_url } = q.data.profile; setP({ display_name, statement, biography, location, website, contact_email, video_url }); } }, [q.data?.profile]);
   const refresh = () => qc.invalidateQueries({ queryKey: ["my-portfolio"] });
 
   const saveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
-    const uid = q.data!.uid;
-    const res = q.data!.profile
-      ? await supabase.from("artist_profiles").update(p).eq("user_id", uid)
-      : await supabase.from("artist_profiles").insert({ ...p, user_id: uid });
-    if (res.error) toast.error(res.error.message); else { toast.success(q.data!.profile ? "Profile saved" : "Application sent to the jury"); refresh(); }
+    if (!q.data) return;
+    const uid = q.data.uid;
+    const res = q.data.profile
+      ? await supabase.from("artist_profiles").update({ ...p, membership_environment: membership.environment }).eq("user_id", uid)
+      : await supabase.from("artist_profiles").insert({ ...p, user_id: uid, membership_environment: membership.environment });
+    if (res.error) toast.error(res.error.message); else { toast.success(q.data.profile ? "Profile saved" : "Application sent to the jury"); refresh(); }
   };
 
   const addWork = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!w.file) return;
+    if (!w.file || !q.data) return;
+    if (q.data.works.length >= portfolioLimit(level)) { toast.error("Your portfolio limit is reached. Upgrade to add more work."); return; }
     setBusy(true);
     try {
-      const uid = q.data!.uid;
+      const uid = q.data.uid;
       const path = `${uid}/portfolio/${crypto.randomUUID()}.${w.file.name.split(".").pop()}`;
       const up = await supabase.storage.from("artworks").upload(path, w.file);
       if (up.error) throw up.error;
       const { file: _f, price, onRequest, year, ...rest } = w;
       const ins = await supabase.from("portfolio_works").insert({
         ...rest, user_id: uid, image_path: path, year: year ? Number(year) : null,
-        price_cents: !onRequest && price ? Math.round(Number(price) * 100) : null, price_on_request: onRequest,
+        price_cents: !onRequest && price ? Math.round(Number(price) * 100) : null, price_on_request: onRequest, membership_environment: membership.environment,
       });
-      if (ins.error) throw ins.error;
+      if (ins.error) { await supabase.storage.from("artworks").remove([path]); throw ins.error; }
       toast.success("Work added"); setW(blankWork()); refresh();
     } catch (err) { toast.error((err as Error).message); } finally { setBusy(false); }
   };
@@ -98,11 +106,13 @@ function PortfolioPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-16">
+      <MemberNav />
       <p className="section-label">Portfolio & marketplace</p>
       <h1 className="section-heading mt-3">My portfolio</h1>
       <p className="mt-4 text-muted-foreground">
         List your work for collectors — no exhibition entry needed. IAS is a juried environment, so every portfolio is reviewed before it goes public. Buyers contact you directly; we take no commission.
       </p>
+      <div className="mt-6 border-y border-border py-5"><p>{q.data?.works.length ?? 0} / {portfolioLimit(level)} artworks · {level===2?"Studio":level===1?"Portfolio":"Starter"}</p><Link to="/artist-membership" className="mt-2 inline-block text-sm underline">Membership options</Link>{level>=1&&<Link to="/portfolio-insights" className="ml-5 text-sm underline">Visitor insights</Link>}{level>=2&&<Link to="/portfolio-export" className="ml-5 text-sm underline">Download portfolio</Link>}</div>
       {profile && (
         <div className="mt-6 flex items-center gap-3">
           <Badge variant={profile.status === "approved" ? "default" : "secondary"}>{profile.status}</Badge>
@@ -120,6 +130,7 @@ function PortfolioPage() {
         </div>
         <div className="space-y-2"><Label>Artist statement</Label><Textarea required rows={4} value={p.statement} onChange={(e) => set({ statement: e.target.value })} /></div>
         <div className="space-y-2"><Label>Biography</Label><Textarea required rows={4} value={p.biography} onChange={(e) => set({ biography: e.target.value })} /></div>
+        {level>=2&&<div className="space-y-2"><Label>Artist video (HTTPS link)</Label><Input type="url" value={p.video_url} placeholder="https://…" onChange={e=>set({video_url:e.target.value})}/></div>}
         <Button className="btn-cta btn-cta-on-white">{profile ? "Save profile" : "Apply for a portfolio"}</Button>
       </form>
 
@@ -141,16 +152,18 @@ function PortfolioPage() {
                 </label>
               </div>
               <CategoryFields value={w} onChange={(patch) => setW({ ...w, ...patch })} />
+              {level>=1&&<div className="space-y-2"><Label>Collection</Label><Input placeholder="e.g. Summer studies" value={w.collection_name} onChange={e=>setW({...w,collection_name:e.target.value})}/></div>}
             </div>
             <Button disabled={busy}>{busy ? "Uploading…" : "Add to portfolio"}</Button>
           </form>
           <div className="mt-10 grid gap-6 sm:grid-cols-3">
-            {q.data!.works.map((x) => (
+            {q.data?.works.map((x) => (
               <figure key={x.id}>
                 {x.url && <img src={x.url} alt={x.title} className="aspect-square w-full object-cover" />}
                 <figcaption className="mt-2 text-sm">
                   <span className="font-serif italic">{x.title}</span> · {priceLabel(x)}
-                  <button className="ml-2 text-xs text-muted-foreground underline" onClick={() => remove(x.id, x.image_path)}>Remove</button>
+                  {level>=1&&<Input aria-label={`Collection for ${x.title}`} defaultValue={x.collection_name} className="mt-2" placeholder="Collection name" onBlur={async e=>{const {error}=await supabase.from("portfolio_works").update({collection_name:e.target.value}).eq("id",x.id);if(error)toast.error(error.message);}}/>}
+                  <Button variant="ghost" size="sm" onClick={() => remove(x.id, x.image_path)}>Remove</Button>
                 </figcaption>
               </figure>
             ))}
