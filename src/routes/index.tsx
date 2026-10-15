@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import hero from "@/assets/gallery-hero.jpg";
+import { Reveal, useParallax, Countdown } from "@/components/motion";
 import { Button } from "@/components/ui/button";
 import { fetchExhibition } from "@/lib/artworks";
 import { formatUsd, BASE_FEE_CENTS, EXTRA_IMAGE_CENTS, INCLUDED_IMAGES } from "@/lib/pricing";
@@ -48,26 +49,112 @@ function Index() {
 
   return (
     <main>
-      <section className="relative">
-        <img src={hero} alt="Empty gallery space" width={1600} height={912} className="h-[70vh] w-full object-cover" />
-        <div className="absolute inset-0 flex items-end">
-          <div className="mx-auto w-full max-w-6xl px-6 pb-14">
-            <div className="max-w-xl bg-background/90 p-8 backdrop-blur">
-              <p className="eyebrow">Call for artists</p>
-              <h1 className="mt-3 text-5xl leading-tight">International Art Showcase</h1>
-              <p className="mt-4 text-muted-foreground">
-                Entry is {formatUsd(BASE_FEE_CENTS)} for up to {INCLUDED_IMAGES} works, {formatUsd(EXTRA_IMAGE_CENTS)} for each additional image.
-              </p>
-              <div className="mt-6 flex gap-3">
-                <Button asChild><Link to="/submit">Submit your work</Link></Button>
-                <Button asChild variant="outline"><Link to="/exhibition">Online Gallery</Link></Button>
-              </div>
-            </div>
+      <Hero />
+      <AwardsMarquee />
+      <Mission />
+      <CurrentCall />
+      <Agreement />
+    </main>
+  );
+}
+
+// Placeholder deadline until the real one is provided.
+const DEADLINE = new Date("2026-11-30T23:59:59Z");
+
+function Hero() {
+  const { ref, y } = useParallax(0.35);
+  return (
+    <section ref={ref} className="relative h-[88vh] overflow-hidden">
+      <img
+        src={hero}
+        alt="Empty gallery space"
+        width={1600}
+        height={912}
+        style={{ transform: `translateY(${y}px) scale(1.15)` }}
+        className="absolute inset-0 h-full w-full object-cover will-change-transform"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
+      <div className="relative mx-auto flex h-full max-w-6xl items-end px-6 pb-20">
+        <div className="max-w-2xl">
+          <p className="eyebrow animate-rise">Juried online exhibitions · Call for artists</p>
+          <h1 className="animate-rise mt-4 text-6xl leading-[0.95] md:text-8xl" style={{ animationDelay: "120ms" }}>
+            International <em className="italic">Art</em> Showcase
+          </h1>
+          <p className="animate-rise mt-6 max-w-lg text-lg text-muted-foreground" style={{ animationDelay: "240ms" }}>
+            Our online exhibitions give artists an opportunity to receive international exposure.
+          </p>
+          <div className="animate-rise mt-8 flex gap-3" style={{ animationDelay: "360ms" }}>
+            <Button asChild size="lg"><Link to="/submit">Submit your work</Link></Button>
+            <Button asChild size="lg" variant="outline"><Link to="/exhibition">Online Gallery</Link></Button>
           </div>
         </div>
-      </section>
-      <Mission />
-    </main>
+      </div>
+    </section>
+  );
+}
+
+function AwardsMarquee() {
+  const words = ["Best of Show", "Merit Awards", "Contemporary Abstraction", "Emerging & Established", "No Sales Commission", "Global Audience"];
+  const row = [...words, ...words];
+  return (
+    <div className="overflow-hidden border-y border-border py-5">
+      <div className="animate-marquee flex w-max gap-12 whitespace-nowrap font-serif text-3xl italic">
+        {row.map((w, i) => (
+          <span key={i} className="flex items-center gap-12">{w}<span className="text-gold">✦</span></span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function CurrentCall() {
+  const { ref, y } = useParallax(0.12);
+  return (
+    <section ref={ref} className="bg-foreground py-28 text-background">
+      <div className="mx-auto grid max-w-6xl gap-14 px-6 md:grid-cols-2 md:items-center">
+        <Reveal>
+          <p className="eyebrow text-gold">Now accepting entries</p>
+          <h2 className="mt-3 text-6xl leading-none" style={{ transform: `translateY(${y}px)` }}>Contemporary Abstraction</h2>
+          <p className="mt-6 opacity-70">
+            IAS organizes juried online art shows on a monthly basis. Each exhibition features only the very best
+            artworks submitted in response to our open-competition calls.
+          </p>
+          <p className="mt-4 opacity-70">
+            Entry is {formatUsd(BASE_FEE_CENTS)} for up to {INCLUDED_IMAGES} works, {formatUsd(EXTRA_IMAGE_CENTS)} for each additional image.
+          </p>
+          <Button asChild variant="secondary" className="mt-8"><Link to="/submit">Apply now</Link></Button>
+        </Reveal>
+        <Reveal delay={150}>
+          <p className="eyebrow mb-4 opacity-70">Submission deadline</p>
+          <Countdown to={DEADLINE} />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Agreement() {
+  const terms = [
+    "The exhibition is a juried competition — not all work submitted will be selected into the show.",
+    "If selected, IAS may use images of your submitted artwork on its website and for promotional purposes.",
+    "Artists retain all copyrights of the images they submit.",
+    "Each selected work is shown with your name, title, year, dimensions, medium and your website or email, so buyers can contact you directly.",
+    "Entry fees are non-refundable.",
+  ];
+  return (
+    <section className="mx-auto max-w-6xl px-6 py-24">
+      <Reveal><p className="eyebrow">Before you apply</p><h2 className="mt-2 text-5xl">The agreement</h2></Reveal>
+      <div className="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2">
+        {terms.map((t, i) => (
+          <Reveal key={i} delay={i * 80}>
+            <div className="flex gap-5 border-t border-border pt-5">
+              <span className="font-serif text-3xl italic text-gold">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-muted-foreground">{t}</span>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -80,16 +167,16 @@ function Mission() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-20">
       <div className="grid gap-12 md:grid-cols-3">
-        {items.map((i) => (
-          <div key={i.t} className="border-t border-border pt-6">
+        {items.map((i, n) => (
+          <Reveal key={i.t} delay={n * 120} className="border-t border-border pt-6">
             <h2 className="text-3xl">{i.t}</h2>
             <p className="mt-3 text-sm text-muted-foreground">{i.d}</p>
-          </div>
+          </Reveal>
         ))}
       </div>
-      <p className="mt-16 max-w-3xl font-serif text-2xl italic">
+      <Reveal><p className="mt-16 max-w-3xl font-serif text-4xl italic leading-tight">
         IAS connects artists with art lovers — we list each artist's contact details and take no sales commission.
-      </p>
+      </p></Reveal>
     </section>
   );
 }
