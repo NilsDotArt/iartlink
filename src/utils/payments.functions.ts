@@ -94,3 +94,43 @@ export const createSubmissionCheckout = createServerFn({ method: "POST" })
       return { error: getStripeErrorMessage(error) };
     }
   });
+
+// Called on the checkout return page: verifies the session with Stripe and
+// marks the submission paid. Makes the flow robust even if the webhook is
+// delayed or undelivered.
+export const confirmSubmissionPayment = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data: { sessionId: string; environment: StripeEnv }) => {
+    if (!/^cs_(test|live)_[a-zA-Z0-9]+$/.test(data.sessionId)) throw new Error("Invalid sessionId");
+    return data;
+  })
+  .handler(async ({ data, context }): Promise<{ paid: boolean } | { error: string }> => {
+    const { supabase, userId } = context;
+    try {
+      const stripe = createStripeClient(data.environment);
+      const session = await stripe.checkout.sessions.retrieve(data.sessionId);
+      const submissionId = session.metadata?.['submissionId'];
+      if (!submissionId || session.metadata?.['userId'] !== userId) {
+        return { error: "Session does not match your account" };
+      }
+      if (session.payment_status !== "paid") return { paid: false };
+
+      const { data: sub } = await supabase
+        .from("submissions")
+        .select("id, user_id, payment_status")
+        .eq("id", submissionId)
+        .single();
+      if (!sub || sub.user_id !== userId) return { error: "Submission not found" };
+      if (sub.payment_status === "paid") return { paid: true };
+
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      await supabaseAdmin
+        .from("submissions")
+        .update({ payment_status: "paid", paid_at: new Date().toISOString() })
+        .eq("id", submissionId)
+        .eq("payment_status", "pending");
+      return { paid: true };
+    } catch (error) {
+      return { error: getStripeErrorMessage(error) };
+    }
+  });
