@@ -7,9 +7,9 @@ import { CategoryFilters } from "@/components/CategoryFields";
 import { MEDIUM_CATEGORIES } from "@/lib/art-categories";
 
 export const Route = createFileRoute("/artists")({
-  validateSearch: (s: Record<string, unknown>) => ({
-    category: typeof s.category === "string" && MEDIUM_CATEGORIES.includes(s.category) ? s.category : "",
-    search: s.search === true || s.search === "true",
+  validateSearch: (s: Record<string, unknown>): { category?: string; search?: boolean } => ({
+    category: typeof s["category"] === "string" && MEDIUM_CATEGORIES.includes(s["category"]) ? s["category"] : "",
+    search: s["search"] === true || s["search"] === "true",
   }),
   head: () => ({
     meta: [
@@ -31,7 +31,7 @@ function ArtistsLayout() {
 }
 
 function Marketplace() {
-  const { category, search } = Route.useSearch();
+  const { category = "", search = false } = Route.useSearch();
   const searchRegion = useRef<HTMLDivElement>(null);
   const { data, isLoading } = useQuery({ queryKey: ["marketplace"], queryFn: fetchMarketplace });
   const [f, setF] = useState<GalleryFilters>({ price: "all", medium: "", collection: "all", medium_category: category });
