@@ -10,10 +10,10 @@ export function StudioSection() {
     <div className="relative mx-auto flex h-full max-w-6xl items-center px-6 py-16 md:py-20">
       <Reveal className="max-w-lg">
         <p className="section-label section-label-inverse">For the love of art</p>
-        <h2 className="section-heading mt-3">IAS connects artists with art lovers.</h2>
-        <p className="mt-7 text-lg leading-relaxed">By listing the artist’s contact information along with each work we exhibit or feature, we direct prospective buyers straight to the artist’s website.</p>
-        <p className="mt-5 text-lg leading-relaxed">Unlike commercial galleries, we do not take any sales commission. We truly mean to empower artists!</p>
-        <Button asChild size="lg" className="btn-cta mt-8"><Link to="/exhibition">Online Gallery</Link></Button>
+        <h2 className="section-heading mt-3">Great art. Real connections.</h2>
+        <p className="mt-7 text-lg leading-relaxed">Meet the artists behind the work you love. Our exhibitions and approved portfolios bring emerging and established artists together with curious art lovers and collectors.</p>
+        <p className="mt-5 text-lg leading-relaxed">Connect directly with the artist to ask about a work or make it yours. We take no sales commission — supporting artists and making collecting more personal.</p>
+        <div className="mt-8 flex flex-wrap gap-3"><Button asChild size="lg" className="btn-cta"><Link to="/exhibition">Discover Art</Link></Button><Button asChild size="lg" className="btn-cta"><Link to="/for-artists">For Artists</Link></Button></div>
       </Reveal>
     </div>
   </div>;
