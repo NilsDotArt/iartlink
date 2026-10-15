@@ -7,6 +7,7 @@ import { fetchExhibition } from "@/lib/artworks";
 import { formatUsd, BASE_FEE_CENTS, EXTRA_IMAGE_CENTS, INCLUDED_IMAGES } from "@/lib/pricing";
 import { StudioSection } from "@/components/StudioSection";
 import { FeaturedArtistSection } from "@/components/FeaturedArtistSection";
+import { SiteHeader } from "@/components/SiteHeader";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,7 +32,9 @@ function Index() {
   if (winner && art) {
     return (
       <main>
-        <section className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[3fr_2fr] md:items-center">
+        <div className="home-opening">
+        <SiteHeader />
+        <section className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-16 md:grid-cols-[3fr_2fr] md:items-center">
           {art.url && <img src={art.url} alt={art.title} className="w-full shadow-frame" />}
           <div>
             <p className="eyebrow text-gold">Best of Show</p>
@@ -44,8 +47,12 @@ function Index() {
             <Button asChild className="mt-10"><Link to="/exhibition">Visit the online gallery</Link></Button>
           </div>
         </section>
-        <Mission />
-         <StudioSection />
+        <AwardsMarquee />
+        </div>
+        <section className="home-studio-chapter">
+          <Mission />
+          <StudioSection />
+        </section>
          <CurrentCall />
          <Agreement />
          <FeaturedArtistSection />
@@ -55,10 +62,15 @@ function Index() {
 
   return (
     <main>
+      <div className="home-opening">
+      <SiteHeader />
       <Hero />
       <AwardsMarquee />
-      <Mission />
-       <StudioSection />
+      </div>
+      <section className="home-studio-chapter">
+        <Mission />
+        <StudioSection />
+      </section>
       <CurrentCall />
       <Agreement />
        <FeaturedArtistSection />
@@ -105,7 +117,7 @@ function AwardsMarquee() {
    const words = ["Best of Show", "Merit Awards", "Emerging & Established Artists", "No Sales Commission", "Global Audience"];
   const row = [...words, ...words];
   return (
-    <div className="overflow-hidden border-y border-border py-5">
+    <div className="overflow-hidden border-y border-border bg-background py-5">
       <div className="animate-marquee flex w-max gap-12 whitespace-nowrap font-serif text-3xl italic">
         {row.map((w, i) => (
           <span key={i} className="flex items-center gap-12">{w}<span aria-hidden="true" className="size-3 shrink-0 bg-gold" /></span>
@@ -118,7 +130,7 @@ function AwardsMarquee() {
 function CurrentCall() {
   const { ref, y } = useParallax(0.12);
   return (
-    <section ref={ref} className="bg-foreground py-28 text-background">
+    <section ref={ref} className="home-chapter bg-foreground py-20 text-background md:py-28">
       <div className="mx-auto grid max-w-6xl gap-14 px-6 md:grid-cols-2 md:items-center">
          <div>
             <p className="section-label section-label-inverse">Now accepting entries</p>
@@ -152,7 +164,7 @@ function Agreement() {
     "Entry fees are non-refundable.",
   ];
   return (
-    <section className="mx-auto max-w-6xl px-6 py-24">
+    <section className="home-chapter mx-auto w-full max-w-6xl px-6 py-20 md:py-24">
       <Reveal><p className="section-label">Before you apply</p><h2 className="section-heading mt-3">The agreement</h2></Reveal>
       <div className="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2">
         {terms.map((t, i) => (
@@ -175,7 +187,7 @@ function Mission() {
     { t: "Featured Artists", d: "Best of Show and Merit Award winners receive extra exposure on our Featured Artists page." },
   ];
   return (
-    <section className="mx-auto max-w-6xl px-6 py-20">
+    <div className="mx-auto w-full max-w-6xl px-6 py-10 md:py-12">
       <div className="grid gap-12 md:grid-cols-3">
         {items.map((i, n) => (
           <Reveal key={i.t} delay={n * 120} className="border-t border-border pt-6">
@@ -184,6 +196,6 @@ function Mission() {
           </Reveal>
         ))}
       </div>
-    </section>
+    </div>
   );
 }
