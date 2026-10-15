@@ -15,3 +15,4 @@
 - Admin = row in `user_roles`; the first signed-up user is auto-made admin by trigger.
 - Imported editorial artist content is separate from competition submissions; shared typed artist features feed the home preview and accessible artwork lightbox so imported content never becomes a paid entry.
 - Home section titles and labels share global typography classes, with an inverse label variant for dark photo sections, to keep formatting consistent.
+- The home route owns its header inside the opening chapter; shared chapter styles use viewport minimum heights and allow overflow growth so section groups stay cohesive without clipping content.
