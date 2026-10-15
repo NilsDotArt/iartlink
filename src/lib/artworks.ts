@@ -7,6 +7,8 @@ export type Artwork = {
   year: number | null;
   media: string;
   dimensions: string;
+  price_cents?: number | null;
+  price_on_request?: boolean;
   image_path: string;
   accepted: boolean;
   placement: number | null;
