@@ -8,3 +8,8 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Rules
+- Submission price is computed by DB trigger from artwork count (`submission_price_cents`), mirrored in `src/lib/pricing.ts`; never trust client amounts.
+- Artwork images live in a private bucket; public access is granted by storage RLS only for accepted artworks, read via signed URLs.
+- Admin = row in `user_roles`; the first signed-up user is auto-made admin by trigger.

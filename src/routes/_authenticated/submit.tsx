@@ -1,0 +1,149 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { submissionPriceCents, formatUsd } from "@/lib/pricing";
+
+export const Route = createFileRoute("/_authenticated/submit")({
+  head: () => ({
+    meta: [
+      { title: "Submit Your Work — Open Call" },
+      { name: "description", content: "Enter the juried exhibition: upload your works, statement and biography." },
+      { property: "og:title", content: "Submit Your Work — Open Call" },
+      { property: "og:description", content: "Enter the juried exhibition: upload your works, statement and biography." },
+    ],
+  }),
+  component: SubmitPage,
+});
+
+type Entry = { file: File | null; title: string; year: string; media: string; dimensions: string };
+const blank = (): Entry => ({ file: null, title: "", year: "", media: "", dimensions: "" });
+
+function SubmitPage() {
+  const qc = useQueryClient();
+  const [name, setName] = useState("");
+  const [statement, setStatement] = useState("");
+  const [bio, setBio] = useState("");
+  const [entries, setEntries] = useState<Entry[]>([blank()]);
+  const [busy, setBusy] = useState(false);
+
+  const mine = useQuery({
+    queryKey: ["my-submissions"],
+    queryFn: async () => {
+      const { data: u } = await supabase.auth.getUser();
+      const { data } = await supabase.from("submissions").select("*, artworks(title)").eq("user_id", u.user!.id).order("created_at", { ascending: false });
+      return data ?? [];
+    },
+  });
+
+  const update = (i: number, patch: Partial<Entry>) =>
+    setEntries((es) => es.map((e, j) => (j === i ? { ...e, ...patch } : e)));
+
+  const submit = async (ev: React.FormEvent) => {
+    ev.preventDefault();
+    if (entries.some((e) => !e.file || !e.title)) { toast.error("Each work needs an image and a title."); return; }
+    setBusy(true);
+    try {
+      const { data: u } = await supabase.auth.getUser();
+      const uid = u.user!.id;
+      const { data: sub, error } = await supabase
+        .from("submissions")
+        .insert({ user_id: uid, artist_name: name, artist_statement: statement, biography: bio })
+        .select()
+        .single();
+      if (error) throw error;
+      for (const e of entries) {
+        const ext = e.file!.name.split(".").pop();
+        const path = `${uid}/${sub.id}/${crypto.randomUUID()}.${ext}`;
+        const up = await supabase.storage.from("artworks").upload(path, e.file!);
+        if (up.error) throw up.error;
+        const ins = await supabase.from("artworks").insert({
+          submission_id: sub.id, user_id: uid, title: e.title,
+          year: e.year ? Number(e.year) : null, media: e.media, dimensions: e.dimensions, image_path: path,
+        });
+        if (ins.error) throw ins.error;
+      }
+      toast.success("Submission received.");
+      setEntries([blank()]); setName(""); setStatement(""); setBio("");
+      qc.invalidateQueries({ queryKey: ["my-submissions"] });
+    } catch (err) {
+      toast.error((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const total = submissionPriceCents(entries.length);
+
+  return (
+    <main className="mx-auto max-w-3xl px-6 py-16">
+      <p className="eyebrow">Call for entries</p>
+      <h1 className="mt-2 text-6xl">Submit your work</h1>
+      <p className="mt-4 text-muted-foreground">$20 covers up to 3 images. Each additional image is $5.</p>
+
+      <form onSubmit={submit} className="mt-12 space-y-10">
+        <section className="space-y-5">
+          <div className="space-y-2"><Label>Artist name</Label><Input required value={name} onChange={(e) => setName(e.target.value)} /></div>
+          <div className="space-y-2"><Label>Artist statement</Label><Textarea required rows={5} value={statement} onChange={(e) => setStatement(e.target.value)} /></div>
+          <div className="space-y-2"><Label>Biography</Label><Textarea required rows={5} value={bio} onChange={(e) => setBio(e.target.value)} /></div>
+        </section>
+
+        <section className="space-y-6">
+          <h2 className="text-3xl">Works</h2>
+          {entries.map((e, i) => (
+            <div key={i} className="space-y-4 border border-border bg-card p-6">
+              <div className="flex items-center justify-between">
+                <span className="eyebrow">Work {i + 1}</span>
+                {entries.length > 1 && (
+                  <button type="button" className="text-xs text-muted-foreground underline" onClick={() => setEntries((es) => es.filter((_, j) => j !== i))}>Remove</button>
+                )}
+              </div>
+              <Input type="file" accept="image/*" required onChange={(ev) => update(i, { file: ev.target.files?.[0] ?? null })} />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2"><Label>Title</Label><Input required value={e.title} onChange={(ev) => update(i, { title: ev.target.value })} /></div>
+                <div className="space-y-2"><Label>Year of completion</Label><Input type="number" min={1900} max={2100} value={e.year} onChange={(ev) => update(i, { year: ev.target.value })} /></div>
+                <div className="space-y-2"><Label>Media</Label><Input placeholder="Oil on canvas" value={e.media} onChange={(ev) => update(i, { media: ev.target.value })} /></div>
+                <div className="space-y-2"><Label>Dimensions</Label><Input placeholder='24 x 36 in' value={e.dimensions} onChange={(ev) => update(i, { dimensions: ev.target.value })} /></div>
+              </div>
+            </div>
+          ))}
+          <Button type="button" variant="outline" onClick={() => setEntries((es) => [...es, blank()])}>Add another work</Button>
+        </section>
+
+        <div className="flex items-center justify-between border-t border-border pt-6">
+          <div>
+            <p className="eyebrow">Entry fee</p>
+            <p className="font-serif text-4xl">{formatUsd(total)}</p>
+            <p className="text-xs text-muted-foreground">{entries.length} image{entries.length === 1 ? "" : "s"}</p>
+          </div>
+          <Button size="lg" disabled={busy}>{busy ? "Uploading…" : "Submit entry"}</Button>
+        </div>
+      </form>
+
+      {!!mine.data?.length && (
+        <section className="mt-20">
+          <h2 className="text-3xl">Your submissions</h2>
+          <ul className="mt-6 divide-y divide-border border-y border-border">
+            {mine.data.map((s) => (
+              <li key={s.id} className="flex items-center justify-between py-4">
+                <div>
+                  <p className="font-medium">{s.artist_name}</p>
+                  <p className="text-xs text-muted-foreground">{s.image_count} images · {formatUsd(s.amount_cents)}</p>
+                </div>
+                <Badge variant={s.payment_status === "paid" ? "default" : "secondary"}>
+                  {s.payment_status === "paid" ? "Paid" : "Awaiting payment"}
+                </Badge>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </main>
+  );
+}
