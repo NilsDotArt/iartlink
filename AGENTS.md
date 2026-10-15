@@ -16,7 +16,7 @@
 - Imported editorial artist content is separate from competition submissions; shared typed artist features feed the home preview and accessible artwork lightbox so imported content never becomes a paid entry.
 - Home section titles and labels share global typography classes, with an inverse label variant for dark photo sections, to keep formatting consistent.
 - The home route owns its header inside the opening chapter; shared chapter styles use viewport minimum heights and allow overflow growth so section groups stay cohesive without clipping content.
-- Home opens with a category discovery grid; use accepted exhibition or approved portfolio work before clearly identified illustrative category previews, never treating previews as submitted artwork.
+- The home gallery-photo opening precedes a separate category discovery chapter; use accepted exhibition or approved portfolio work before clearly identified illustrative category previews, never treating previews as submitted artwork.
 - Shared typed navigation definitions feed the header and footer; account actions remain in one signed-in dropdown to keep the main menu compact.
 - The home editorial slideshow uses the shared artist works, advances only while visible, supports pause/manual navigation, and starts paused for reduced-motion preferences.
 - Artist portfolios (artist_profiles + portfolio_works) are separate from paid competition entries; only admins can change portfolio status (trigger-guarded), and public visibility requires approval — IAS stays juried.

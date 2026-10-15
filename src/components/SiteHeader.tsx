@@ -30,7 +30,7 @@ export function SiteHeader() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Link to="/auth" search={{ next: "/for-artists" }} className={link}>Sign Up &amp; Sign In</Link>
+            <Link to="/auth" search={{ next: "/for-artists" }} className={link}>Sign up / Sign In</Link>
           )}
         </nav>
       </div>
