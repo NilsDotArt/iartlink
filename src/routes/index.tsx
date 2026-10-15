@@ -5,6 +5,8 @@ import { Reveal, useParallax, Countdown } from "@/components/motion";
 import { Button } from "@/components/ui/button";
 import { fetchExhibition } from "@/lib/artworks";
 import { formatUsd, BASE_FEE_CENTS, EXTRA_IMAGE_CENTS, INCLUDED_IMAGES } from "@/lib/pricing";
+import { StudioSection } from "@/components/StudioSection";
+import { FeaturedArtistSection } from "@/components/FeaturedArtistSection";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -43,6 +45,10 @@ function Index() {
           </div>
         </section>
         <Mission />
+         <StudioSection />
+         <CurrentCall />
+         <Agreement />
+         <FeaturedArtistSection />
       </main>
     );
   }
@@ -52,8 +58,10 @@ function Index() {
       <Hero />
       <AwardsMarquee />
       <Mission />
+       <StudioSection />
       <CurrentCall />
       <Agreement />
+       <FeaturedArtistSection />
     </main>
   );
 }
