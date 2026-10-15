@@ -5,10 +5,12 @@ import { fetchExhibition, placementLabel } from "@/lib/artworks";
 export const Route = createFileRoute("/exhibition")({
   head: () => ({
     meta: [
-      { title: "Group Exhibition — Open Call" },
+      { title: "Online Gallery — International Art Showcase" },
       { name: "description", content: "The selected artists and works of this year's juried exhibition." },
-      { property: "og:title", content: "Group Exhibition — Open Call" },
+      { property: "og:title", content: "Online Gallery — International Art Showcase" },
       { property: "og:description", content: "The selected artists and works of this year's juried exhibition." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Exhibition,
@@ -22,8 +24,8 @@ function Exhibition() {
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
-      <p className="eyebrow">Group show</p>
-      <h1 className="mt-2 text-6xl">Selected Artists</h1>
+      <p className="eyebrow">Online Gallery</p>
+      <h1 className="mt-2 text-6xl">Current Exhibition</h1>
       {isLoading && <p className="mt-10 text-muted-foreground">Loading…</p>}
       {!isLoading && artists.length === 0 && (
         <p className="mt-10 text-muted-foreground">The exhibition will open once the jury has made its selection.</p>

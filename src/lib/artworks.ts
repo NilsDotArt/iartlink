@@ -49,4 +49,4 @@ export async function fetchExhibition() {
 }
 
 export const placementLabel = (p: number | null) =>
-  p === 1 ? "First Place" : p === 2 ? "Second Place" : p === 3 ? "Third Place" : null;
+  p === 1 ? "Best of Show" : p === 2 ? "Merit Award · Second" : p === 3 ? "Merit Award · Third" : null;
