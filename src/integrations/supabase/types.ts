@@ -200,6 +200,7 @@ export type Database = {
         Row: {
           artwork_id: string
           created_at: string
+          environment: string
           gallery_id: string | null
           id: string
           notes: string
@@ -210,6 +211,7 @@ export type Database = {
         Insert: {
           artwork_id: string
           created_at?: string
+          environment?: string
           gallery_id?: string | null
           id?: string
           notes?: string
@@ -220,6 +222,7 @@ export type Database = {
         Update: {
           artwork_id?: string
           created_at?: string
+          environment?: string
           gallery_id?: string | null
           id?: string
           notes?: string
