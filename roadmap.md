@@ -1,3 +1,4 @@
-- [x] Stripe payments without tax automation (user: skip taxes for now)
-- [ ] Offer PayPal as a payment method at checkout (via Stripe)
-- [x] Entry-fee checkout on submit page (embedded, test mode verified, entry marked paid)
+- [x] Entry fee products added to Stripe ($20 entry, $5 per extra image)
+- [ ] Email receipt after entry fee payment — blocked: needs user's email domain
+- [ ] Real contact email from user
+- [ ] Stripe go-live (user, Payments tab)
