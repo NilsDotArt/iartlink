@@ -9,13 +9,19 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { submissionPriceCents, formatUsd } from "@/lib/pricing";
+import { SubmissionCheckout } from "@/components/SubmissionCheckout";
+import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
+import { useEffect } from "react";
 
 export const Route = createFileRoute("/_authenticated/submit")({
+  validateSearch: (search: Record<string, unknown>): { session_id?: string } => ({
+    session_id: typeof search.session_id === "string" ? search.session_id : undefined,
+  }),
   head: () => ({
     meta: [
-      { title: "Submit Your Work — Open Call" },
+      { title: "Submit Your Work — International Art Showcase" },
       { name: "description", content: "Enter the juried exhibition: upload your works, statement and biography." },
-      { property: "og:title", content: "Submit Your Work — Open Call" },
+      { property: "og:title", content: "Submit Your Work — International Art Showcase" },
       { property: "og:description", content: "Enter the juried exhibition: upload your works, statement and biography." },
     ],
   }),
