@@ -10,6 +10,7 @@ import { currentFeaturedArtist } from "@/lib/editorial-artists";
 import { ForCollectors } from "@/components/ForCollectors";
 import { ArtworkDiscovery } from "@/components/ArtworkDiscovery";
 import hero from "@/assets/gallery-hero.jpg";
+import callArtwork from "@/assets/category-painting.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -63,8 +64,8 @@ function Hero() {
         </div>
         <div className="home-hero-submit animate-rise">
           <div className="flex flex-wrap gap-3">
-            <Button asChild size="lg" className="btn-cta"><Link to="/submit">Submit your work</Link></Button>
-            <Button asChild size="lg" className="btn-cta"><Link to="/exhibition">Explore the gallery</Link></Button>
+            <Button asChild size="lg" className="btn-cta"><Link to="/collectors">For Collectors</Link></Button>
+            <Button asChild size="lg" className="btn-cta"><Link to="/for-artists">For Artists</Link></Button>
           </div>
         </div>
       </div>
@@ -92,21 +93,31 @@ function AwardsMarquee() {
 function CurrentCall() {
   return (
     <section className="home-chapter bg-foreground py-20 text-background md:py-28">
-      <div className="mx-auto grid max-w-6xl gap-14 px-6 md:grid-cols-2 md:items-center">
+      <div className="mx-auto grid w-full max-w-6xl gap-14 px-6 lg:grid-cols-2 lg:items-center">
         <div>
           <p className="section-label section-label-inverse">Now accepting entries</p>
           <h2 className="section-heading mt-3">Contemporary Abstraction</h2>
-          <p className="mt-6 opacity-70">
-            IAS organizes juried online art shows every two weeks. Each exhibition features only the very best
-            artworks submitted in response to our open-competition calls.
+          <p className="mt-6 max-w-lg font-serif text-3xl leading-tight text-gold">Your perspective. A new audience.</p>
+          <p className="mt-5 max-w-lg leading-relaxed opacity-80">
+            Give art lovers something they haven’t seen before. Share your work with our jury for the opportunity to join an exhibition of emerging and established artists, and connect with collectors who value an original point of view.
           </p>
-          <p className="mt-4 opacity-70">
+          <div className="mt-8 grid gap-5 border-y border-background/20 py-6 sm:grid-cols-3">
+            <div><h3 className="font-serif text-2xl text-gold">Selected by a jury</h3><p className="mt-2 text-sm leading-relaxed opacity-80">An exhibition built around exceptional work.</p></div>
+            <div><h3 className="font-serif text-2xl text-gold">Celebrate your work</h3><p className="mt-2 text-sm leading-relaxed opacity-80">Best of Show and Merit Award recognition.</p></div>
+            <div><h3 className="font-serif text-2xl text-gold">Connect directly</h3><p className="mt-2 text-sm leading-relaxed opacity-80">Meet art lovers. No sales commission.</p></div>
+          </div>
+          <p className="mt-6 opacity-80">
             Entry is {formatUsd(BASE_FEE_CENTS)} for up to {INCLUDED_IMAGES} works, {formatUsd(EXTRA_IMAGE_CENTS)} for each additional image.
           </p>
-          <Button asChild className="btn-cta mt-8"><Link to="/submit">Apply now</Link></Button>
+          <Button asChild size="lg" className="btn-cta mt-6"><Link to="/submit">Apply now</Link></Button>
+          <p className="mt-4 text-sm opacity-70">New juried exhibitions every two weeks.</p>
         </div>
         <div>
-          <p className="eyebrow mb-4 opacity-70">Submission deadline</p>
+          <figure className="mb-8">
+            <img src={callArtwork} alt="Illustrative abstract painting with expressive color and gestural marks" width={1024} height={1024} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+            <figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-xs opacity-70"><span>Contemporary Abstraction</span><span>Illustrative artwork · not a competition entry</span></figcaption>
+          </figure>
+          <p className="section-label section-label-inverse mb-4">Submission deadline</p>
           <Reveal><Countdown to={DEADLINE} /></Reveal>
         </div>
       </div>
