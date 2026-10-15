@@ -13,3 +13,4 @@
 - Submission price is computed by DB trigger from artwork count (`submission_price_cents`), mirrored in `src/lib/pricing.ts`; never trust client amounts.
 - Artwork images live in a private bucket; public access is granted by storage RLS only for accepted artworks, read via signed URLs.
 - Admin = row in `user_roles`; the first signed-up user is auto-made admin by trigger.
+- Imported editorial artist content is separate from competition submissions; shared typed artist features feed the home preview and accessible artwork lightbox so imported content never becomes a paid entry.

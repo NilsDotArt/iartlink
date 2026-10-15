@@ -26,6 +26,8 @@ export const Route = createFileRoute("/_authenticated/submit")({
       { name: "description", content: "Enter the juried exhibition: upload your works, statement and biography." },
       { property: "og:title", content: "Submit Your Work — International Art Showcase" },
       { property: "og:description", content: "Enter the juried exhibition: upload your works, statement and biography." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: SubmitPage,
