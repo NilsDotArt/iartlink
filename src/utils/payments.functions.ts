@@ -10,31 +10,34 @@ async function resolveOrCreateCustomer(
   stripe: ReturnType<typeof createStripeClient>,
   options: { email?: string; userId?: string },
 ): Promise<string> {
-  if (options.userId && !/^[a-zA-Z0-9_-]+$/.test(options.userId)) {
+  const userId = options.userId;
+  const email = options.email;
+  if (userId && !/^[a-zA-Z0-9_-]+$/.test(userId)) {
     throw new Error("Invalid userId");
   }
-  if (options.userId) {
+  if (userId) {
     const found = await stripe.customers.search({
-      query: `metadata['userId']:'${options.userId}'`,
+      query: `metadata['userId']:'${userId}'`,
       limit: 1,
     });
-    if (found.data.length) return found.data[0].id;
+    const match = found.data[0];
+    if (match) return match.id;
   }
-  if (options.email) {
-    const existing = await stripe.customers.list({ email: options.email, limit: 1 });
-    if (existing.data.length) {
-      const customer = existing.data[0];
-      if (options.userId && customer.metadata?.userId !== options.userId) {
+  if (email) {
+    const existing = await stripe.customers.list({ email, limit: 1 });
+    const customer = existing.data[0];
+    if (customer) {
+      if (userId && customer.metadata?.['userId'] !== userId) {
         await stripe.customers.update(customer.id, {
-          metadata: { ...customer.metadata, userId: options.userId },
+          metadata: { ...customer.metadata, userId },
         });
       }
       return customer.id;
     }
   }
   const created = await stripe.customers.create({
-    ...(options.email && { email: options.email }),
-    ...(options.userId && { metadata: { userId: options.userId } }),
+    ...(email ? { email } : {}),
+    ...(userId ? { metadata: { userId } } : {}),
   });
   return created.id;
 }
@@ -65,7 +68,7 @@ export const createSubmissionCheckout = createServerFn({ method: "POST" })
       const { data: { user } } = await supabase.auth.getUser();
       const stripe = createStripeClient(data.environment);
       const customerId = await resolveOrCreateCustomer(stripe, {
-        email: user?.email ?? undefined,
+        ...(user?.email ? { email: user.email } : {}),
         userId,
       });
 

@@ -14,9 +14,10 @@ import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import { useEffect } from "react";
 
 export const Route = createFileRoute("/_authenticated/submit")({
-  validateSearch: (search: Record<string, unknown>): { session_id?: string } => ({
-    session_id: typeof search.session_id === "string" ? search.session_id : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): { session_id?: string } => {
+    const sid = search['session_id'];
+    return typeof sid === "string" ? { session_id: sid } : {};
+  },
   head: () => ({
     meta: [
       { title: "Submit Your Work — International Art Showcase" },
