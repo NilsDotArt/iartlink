@@ -2,6 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { mainNavigation, footerNavigation } from "@/lib/site-navigation";
+import { UserRound, ChevronDown } from "lucide-react";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 
 export function SiteHeader() {
   const { user, isAdmin } = useAuth();
@@ -13,22 +16,22 @@ export function SiteHeader() {
         <Link to="/" className="font-serif text-2xl leading-none">
           International <span className="italic">Art Showcase</span>
         </Link>
-        <nav className="flex flex-wrap items-center gap-5">
-          <Link to="/" className={link} activeOptions={{ exact: true }} activeProps={active}>Home</Link>
-          <Link to="/exhibition" className={link} activeProps={active}>Discover Art</Link>
-          <Link to="/artists" className={link} activeProps={active}>Artists</Link>
-          <Link to="/collectors" className={link} activeProps={active}>For Collectors</Link>
-          <Link to="/featured-artists" className={link} activeProps={active}>Featured Artists</Link>
-          <Link to="/about" className={link} activeProps={active}>About</Link>
-          <Link to="/contact" className={link} activeProps={active}>Contact</Link>
-          {user && <Link to="/portfolio" className={link} activeProps={active}>My Portfolio</Link>}
-          {isAdmin && <Link to="/admin" className={link} activeProps={active}>Admin</Link>}
+        <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-x-5 gap-y-4">
+          {mainNavigation.map((item) => <Link key={item.to} to={item.to} className={link} activeOptions={{ exact: true }} activeProps={active}>{item.label}</Link>)}
           {user ? (
-            <button className={link} onClick={() => supabase.auth.signOut()}>Sign out</button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild><Button variant="ghost" className="text-sm"><UserRound />My Account<ChevronDown /></Button></DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem asChild><Link to="/portfolio">My Portfolio</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/submit">My Submissions</Link></DropdownMenuItem>
+                {isAdmin && <DropdownMenuItem asChild><Link to="/admin">Admin</Link></DropdownMenuItem>}
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onSelect={() => { void supabase.auth.signOut(); }}>Sign out</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           ) : (
-            <Link to="/auth" search={{ next: "/submit" }} className={link}>Sign in</Link>
+            <Link to="/auth" search={{ next: "/for-artists" }} className={link}>Sign Up &amp; Sign In</Link>
           )}
-          <Button asChild size="sm" className="btn-cta btn-cta-on-white"><Link to="/submit">Call for Artists</Link></Button>
         </nav>
       </div>
     </header>
@@ -37,10 +40,12 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-6 py-10 text-sm text-muted-foreground">
-        <p className="font-serif text-lg text-foreground">International Art Showcase</p>
-        <p>Empowering artists by helping them gain recognition.</p>
+    <footer className="border-t border-border bg-studio-surround">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-[1fr_2fr]">
+        <div><Link to="/" className="font-serif text-2xl">International <em>Art</em> Showcase</Link><p className="mt-4 max-w-xs text-sm text-muted-foreground">Connecting art lovers, collectors and artists through exceptional work.</p></div>
+        <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-8 gap-y-4 self-start sm:grid-cols-3">
+          {footerNavigation.map((item) => <Link key={item.to} to={item.to} className="text-sm text-muted-foreground transition-colors hover:text-foreground">{item.label}</Link>)}
+        </nav>
       </div>
     </footer>
   );

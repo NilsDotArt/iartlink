@@ -4,14 +4,23 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/motion";
 import { currentFeaturedArtist, featuredCopy } from "@/lib/editorial-artists";
+import { useQuery } from "@tanstack/react-query";
+import { fetchExhibition } from "@/lib/artworks";
 
 export function FeaturedArtistSection() {
+  const { data } = useQuery({ queryKey: ["exhibition"], queryFn: fetchExhibition });
+  const winnerWork = data?.artworks.find((art) => art.placement === 1);
+  const winner = data?.submissions.find((submission) => submission.id === winnerWork?.submission_id);
+  const artist = winner && winnerWork?.url ? {
+    name: winner.artist_name,
+    works: data?.artworks.filter((art) => art.submission_id === winner.id && art.accepted && art.url) ?? [],
+  } : currentFeaturedArtist;
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [visible, setVisible] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
-  const works = currentFeaturedArtist.works;
-  const work = works[index];
+  const works = artist.works;
+  const work = works[index % works.length];
   useEffect(() => {
     const element = frame.current;
     if (!element) return;
@@ -38,14 +47,14 @@ export function FeaturedArtistSection() {
       <Reveal>
         <p className="section-label">Featured Artist</p>
         <h2 className="section-heading mt-3">Art that inspires us.</h2>
-        <p className="mt-6 text-muted-foreground">{featuredCopy}</p>
-        <p className="eyebrow mt-10">Current Featured Artist</p>
-        <h3 className="mt-2 text-4xl">{currentFeaturedArtist.name}</h3>
+        <p className="mt-6 text-muted-foreground">{winner && winnerWork?.url ? winner.artist_statement : featuredCopy}</p>
+        <p className="eyebrow mt-10">{winner && winnerWork?.url ? "Best of Show" : "Current Featured Artist"}</p>
+        <h3 className="mt-2 text-4xl">{artist.name}</h3>
         <Button asChild className="btn-cta btn-cta-on-white mt-8"><Link to="/featured-artists">More Artists <ArrowRight className="ml-2 size-4" /></Link></Button>
       </Reveal>
-      <div ref={frame} role="region" aria-roledescription="carousel" aria-label={`${currentFeaturedArtist.name} artworks`}>
+      <div ref={frame} role="region" aria-roledescription="carousel" aria-label={`${artist.name} artworks`}>
         <div className="featured-slideshow-stage flex items-center justify-center overflow-hidden">
-          {work && <img key={work.id} src={work.url} alt={`${currentFeaturedArtist.name} — ${work.title}`} className="artwork-fade h-full w-full object-contain" />}
+          {work && <img key={work.id} src={work.url} alt={`${artist.name} — ${work.title}`} className="artwork-fade h-full w-full object-contain" />}
         </div>
         <div className="mt-5 flex items-center justify-between gap-4 border-t border-border pt-4">
           <p className="text-sm text-muted-foreground tabular-nums" aria-live={playing ? "off" : "polite"}>{String(index + 1).padStart(2, "0")} / {works.length}</p>
