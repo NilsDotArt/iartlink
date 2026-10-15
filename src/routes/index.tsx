@@ -76,7 +76,7 @@ function Hero() {
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
       <div className="relative mx-auto flex h-full max-w-6xl items-end px-6 pb-20">
         <div className="max-w-2xl">
-          <p className="eyebrow animate-rise">Juried online exhibitions · Call for artists</p>
+           <p className="text-base font-medium uppercase md:text-lg">Juried online exhibitions · Call for artists</p>
           <h1 className="animate-rise mt-4 text-6xl leading-[0.95] md:text-8xl" style={{ animationDelay: "120ms" }}>
             International <em className="italic">Art</em> Showcase
           </h1>
@@ -94,7 +94,7 @@ function Hero() {
 }
 
 function AwardsMarquee() {
-  const words = ["Best of Show", "Merit Awards", "Contemporary Abstraction", "Emerging & Established", "No Sales Commission", "Global Audience"];
+   const words = ["Best of Show", "Merit Awards", "Emerging & Established Artists", "No Sales Commission", "Global Audience"];
   const row = [...words, ...words];
   return (
     <div className="overflow-hidden border-y border-border py-5">
@@ -112,8 +112,9 @@ function CurrentCall() {
   return (
     <section ref={ref} className="bg-foreground py-28 text-background">
       <div className="mx-auto grid max-w-6xl gap-14 px-6 md:grid-cols-2 md:items-center">
-        <Reveal>
-          <p className="eyebrow text-gold">Now accepting entries</p>
+         <div>
+           <p className="text-base font-medium uppercase text-gold md:text-lg">Now accepting entries</p>
+         <Reveal>
           <h2 className="mt-3 text-6xl leading-none" style={{ transform: `translateY(${y}px)` }}>Contemporary Abstraction</h2>
           <p className="mt-6 opacity-70">
             IAS organizes juried online art shows on a monthly basis. Each exhibition features only the very best
@@ -124,6 +125,7 @@ function CurrentCall() {
           </p>
           <Button asChild variant="secondary" className="mt-8"><Link to="/submit">Apply now</Link></Button>
         </Reveal>
+         </div>
         <Reveal delay={150}>
           <p className="eyebrow mb-4 opacity-70">Submission deadline</p>
           <Countdown to={DEADLINE} />
@@ -174,9 +176,6 @@ function Mission() {
           </Reveal>
         ))}
       </div>
-      <Reveal><p className="mt-16 max-w-3xl font-serif text-4xl italic leading-tight">
-        IAS connects artists with art lovers — we list each artist's contact details and take no sales commission.
-      </p></Reveal>
     </section>
   );
 }

@@ -2,3 +2,7 @@
 - [ ] Email receipt after entry fee payment — deferred: user has no domain/email yet (revisit after domain setup)
 - [ ] Real contact email from user
 - [ ] Stripe go-live (user, Payments tab)
+- [ ] Refine banner and section labels
+- [ ] Import original studio and Featured Artist home sections
+- [ ] Add current/past featured artists and artwork lightboxes
+- [ ] Verify home and featured artist galleries
