@@ -10,7 +10,7 @@ export type Artwork = {
   image_path: string;
   accepted: boolean;
   placement: number | null;
-  url?: string;
+  url?: string | undefined;
 };
 
 export type Submission = {
@@ -25,7 +25,7 @@ export type Submission = {
   created_at: string;
 };
 
-export async function withUrls<T extends { image_path: string }>(rows: T[]): Promise<(T & { url?: string })[]> {
+export async function withUrls<T extends { image_path: string }>(rows: T[]): Promise<(T & { url?: string | undefined })[]> {
   if (!rows.length) return rows;
   const { data } = await supabase.storage
     .from("artworks")

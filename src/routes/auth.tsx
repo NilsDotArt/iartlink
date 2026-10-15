@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (s: Record<string, unknown>) => ({
-    next: typeof s.next === "string" && s.next.startsWith("/") ? s.next : "/submit",
+    next: typeof s["next"] === "string" && s["next"].startsWith("/") ? (s["next"] as string) : "/submit",
   }),
   head: () => ({
     meta: [
@@ -38,12 +38,12 @@ function AuthPage() {
         email, password, options: { emailRedirectTo: window.location.origin + next },
       });
       setBusy(false);
-      if (error) return toast.error(error.message);
+      if (error) { toast.error(error.message); return; }
       toast.success("Check your email to confirm your account.");
     } else {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       setBusy(false);
-      if (error) return toast.error(error.message);
+      if (error) { toast.error(error.message); return; }
       navigate({ to: next });
     }
   };
@@ -51,7 +51,7 @@ function AuthPage() {
   const google = async () => {
     sessionStorage.setItem("auth_next", next);
     const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
-    if (r.error) return toast.error(String(r.error.message ?? r.error));
+    if (r.error) { toast.error(String(r.error.message ?? r.error)); return; }
     if (r.redirected) return;
     navigate({ to: next });
   };

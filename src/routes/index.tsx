@@ -22,8 +22,8 @@ function Index() {
   const winnerArt = data?.artworks.filter((a) => a.placement === 1) ?? [];
   const winner = winnerArt[0] && data?.submissions.find((s) => s.id === winnerArt[0].submission_id);
 
-  if (winner) {
-    const art = winnerArt[0];
+  const art = winnerArt[0];
+  if (winner && art) {
     return (
       <main>
         <section className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[3fr_2fr] md:items-center">

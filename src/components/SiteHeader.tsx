@@ -16,7 +16,7 @@ export function SiteHeader() {
           {user ? (
             <button className={link} onClick={() => supabase.auth.signOut()}>Sign out</button>
           ) : (
-            <Link to="/auth" className={link}>Sign in</Link>
+            <Link to="/auth" search={{ next: "/submit" }} className={link}>Sign in</Link>
           )}
         </nav>
       </div>

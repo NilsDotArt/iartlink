@@ -47,7 +47,7 @@ function SubmitPage() {
 
   const submit = async (ev: React.FormEvent) => {
     ev.preventDefault();
-    if (entries.some((e) => !e.file || !e.title)) return toast.error("Each work needs an image and a title.");
+    if (entries.some((e) => !e.file || !e.title)) { toast.error("Each work needs an image and a title."); return; }
     setBusy(true);
     try {
       const { data: u } = await supabase.auth.getUser();
