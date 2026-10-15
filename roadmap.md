@@ -16,5 +16,5 @@
 - [x] Align hero content to the painting and relocate Online Gallery to the studio
 - [x] Clean up the home Featured Artist section with an artwork slideshow
 - [x] Add artwork price field (or price on request) to submission form
-- [ ] Update hero/studio audience links and enrich the call for entries
-- [ ] Recommend collector and artist membership tiers (ideas only; no subscriptions to activate)
+- [x] Update hero/studio audience links and enrich the call for entries
+- [x] Recommend collector and artist membership tiers (ideas only; no subscriptions to activate)
