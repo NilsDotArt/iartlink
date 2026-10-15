@@ -54,13 +54,13 @@ function Index() {
         </section>
         <AwardsMarquee />
         </div>
+        <FeaturedArtistSection />
         <section className="home-studio-chapter">
           <Mission />
           <StudioSection />
         </section>
          <CurrentCall />
          <Agreement />
-         <FeaturedArtistSection />
       </main>
     );
   }
@@ -72,13 +72,13 @@ function Index() {
       <Hero />
       <AwardsMarquee />
       </div>
+      <FeaturedArtistSection />
       <section className="home-studio-chapter">
         <Mission />
         <StudioSection />
       </section>
       <CurrentCall />
       <Agreement />
-       <FeaturedArtistSection />
     </main>
   );
 }
