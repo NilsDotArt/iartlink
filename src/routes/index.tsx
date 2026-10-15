@@ -8,6 +8,7 @@ import { formatUsd, BASE_FEE_CENTS, EXTRA_IMAGE_CENTS, INCLUDED_IMAGES } from "@
 import { StudioSection } from "@/components/StudioSection";
 import { FeaturedArtistSection } from "@/components/FeaturedArtistSection";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SectionNav } from "@/components/SectionNav";
 import { currentFeaturedArtist } from "@/lib/editorial-artists";
 
 export const Route = createFileRoute("/")({
@@ -37,7 +38,7 @@ function Index() {
   if (winner && art) {
     return (
       <main>
-        <div className="home-opening">
+        <div className="home-opening" data-section-anchor>
         <SiteHeader />
         <section className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-16 md:grid-cols-[3fr_2fr] md:items-center">
           {art.url && <img src={art.url} alt={art.title} className="w-full shadow-frame" />}
@@ -54,31 +55,33 @@ function Index() {
         </section>
         <AwardsMarquee />
         </div>
-        <FeaturedArtistSection />
-        <section className="home-studio-chapter">
+        <div data-section-anchor><FeaturedArtistSection /></div>
+        <section className="home-studio-chapter" data-section-anchor>
           <Mission />
           <StudioSection />
         </section>
-         <CurrentCall />
-         <Agreement />
+         <div data-section-anchor><CurrentCall /></div>
+         <div data-section-anchor><Agreement /></div>
+         <SectionNav />
       </main>
     );
   }
 
   return (
     <main>
-      <div className="home-opening">
+      <div className="home-opening" data-section-anchor>
       <SiteHeader />
       <Hero />
       <AwardsMarquee />
       </div>
-      <FeaturedArtistSection />
-      <section className="home-studio-chapter">
+      <div data-section-anchor><FeaturedArtistSection /></div>
+      <section className="home-studio-chapter" data-section-anchor>
         <Mission />
         <StudioSection />
       </section>
-      <CurrentCall />
-      <Agreement />
+      <div data-section-anchor><CurrentCall /></div>
+      <div data-section-anchor><Agreement /></div>
+      <SectionNav />
     </main>
   );
 }
