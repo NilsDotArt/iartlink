@@ -30,7 +30,7 @@ function About() {
         feature, we direct prospective buyers straight to the artist. Unlike commercial galleries, we do not take any sales
         commission. We truly mean to empower artists!
       </p>
-      <Button asChild className="mt-10"><Link to="/submit">Call for Artists</Link></Button>
+      <Button asChild className="btn-cta btn-cta-on-white mt-10"><Link to="/submit">Call for Artists</Link></Button>
     </main>
   );
 }

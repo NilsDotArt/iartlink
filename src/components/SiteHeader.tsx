@@ -25,7 +25,7 @@ export function SiteHeader() {
           ) : (
             <Link to="/auth" search={{ next: "/submit" }} className={link}>Sign in</Link>
           )}
-          <Button asChild size="sm"><Link to="/submit">Call for Artists</Link></Button>
+          <Button asChild size="sm" className="btn-cta btn-cta-on-white"><Link to="/submit">Call for Artists</Link></Button>
         </nav>
       </div>
     </header>

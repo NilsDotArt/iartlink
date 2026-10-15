@@ -16,7 +16,7 @@ export function FeaturedArtistSection() {
       </Reveal>
       <div className="mt-12 flex flex-wrap items-end justify-between gap-6">
         <div><p className="eyebrow">Current Featured Artist</p><h3 className="mt-2 text-4xl">{currentFeaturedArtist.name}</h3></div>
-        <Button asChild variant="outline"><Link to="/featured-artists">More Artists <ArrowRight className="ml-2 size-4" /></Link></Button>
+        <Button asChild className="btn-cta btn-cta-on-white"><Link to="/featured-artists">More Artists <ArrowRight className="ml-2 size-4" /></Link></Button>
       </div>
       <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
         {preview.map((work, index) => <Reveal key={work.id} delay={index * 100}>
