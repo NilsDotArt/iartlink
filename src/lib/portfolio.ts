@@ -15,7 +15,10 @@ export async function fetchArtist(id: string) {
     supabase.from("artist_profiles").select("*").eq("user_id", id).maybeSingle(),
     supabase.from("portfolio_works").select("*").eq("user_id", id).order("created_at", { ascending: false }),
   ]);
-  return { profile, works: await withUrls(works ?? []) };
+  const portrait = profile?.portrait_path
+    ? (await supabase.storage.from("artworks").createSignedUrl(profile.portrait_path, 3600)).data?.signedUrl
+    : undefined;
+  return { profile, portrait, works: await withUrls(works ?? []) };
 }
 
 export const priceLabel = (w: { price_cents: number | null; price_on_request: boolean }) =>

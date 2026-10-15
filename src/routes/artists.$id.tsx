@@ -32,10 +32,12 @@ function ArtistPage() {
     <main className="mx-auto max-w-6xl px-6 py-16">
       <p className="section-label">Artist portfolio{p.location ? ` · ${p.location}` : ""}</p>
       <h1 className="section-heading mt-3">{p.display_name}</h1>
-      <div className="mt-8 grid gap-10 md:grid-cols-2">
-        <p className="whitespace-pre-line text-muted-foreground">{p.statement}</p>
+      <div className="mt-8 grid gap-10 md:grid-cols-[220px_1fr_1fr]">
+        {data.portrait ? <img src={data.portrait} alt={`Portrait of ${p.display_name}`} className="aspect-square w-full max-w-[220px] object-cover shadow-frame" /> : <div className="hidden md:block" />}
+        <div><p className="section-label">Artist statement</p><p className="mt-2 whitespace-pre-line text-muted-foreground">{p.statement}</p></div>
         <div>
-          <p className="whitespace-pre-line text-sm text-muted-foreground">{p.biography}</p>
+          <p className="section-label">Biography</p>
+          <p className="mt-2 whitespace-pre-line text-sm text-muted-foreground">{p.biography}</p>
           <p className="mt-4 text-sm">
             <a className="underline" href={`mailto:${contact}`}>{contact}</a>
             {p.website && <> · <a className="underline" href={p.website.startsWith("http") ? p.website : `https://${p.website}`} target="_blank" rel="noreferrer">Website</a></>}
@@ -51,7 +53,7 @@ function ArtistPage() {
             <figcaption className="mt-3">
               <p className="font-serif text-xl italic">{w.title}{w.year ? `, ${w.year}` : ""}</p>
               <p className="text-xs text-muted-foreground">{w.media} · {w.dimensions}</p>
-              <p className="text-xs text-muted-foreground">{[w.medium_category, w.subject, w.style].filter(Boolean).join(" · ")}</p>
+              <p className="text-xs text-muted-foreground">{[w.medium_category, w.subject, w.style, w.size_class, w.orientation].filter(Boolean).join(" · ")}</p>
               <p className="mt-1 text-sm">{priceLabel(w)}</p>
               <SaveArt id={w.id} source="portfolio" />
               <a className="mt-2 inline-block text-sm underline underline-offset-4 hover:text-gold-ink" href={`mailto:${contact}?subject=${encodeURIComponent(`Inquiry: "${w.title}"`)}`}>Inquire about this work</a>
