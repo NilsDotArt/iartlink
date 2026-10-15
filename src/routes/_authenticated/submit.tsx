@@ -84,8 +84,9 @@ function SubmitPage() {
         });
         if (ins.error) throw ins.error;
       }
-      toast.success("Submission received.");
+      toast.success("Submission received — please complete the entry fee payment below.");
       setEntries([blank()]); setName(""); setStatement(""); setBio("");
+      setPayingFor(sub.id);
       qc.invalidateQueries({ queryKey: ["my-submissions"] });
     } catch (err) {
       toast.error((err as Error).message);
@@ -98,6 +99,7 @@ function SubmitPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-16">
+      <PaymentTestModeBanner />
       <p className="eyebrow">Call for entries</p>
       <h1 className="mt-2 text-6xl">Submit your work</h1>
       <p className="mt-4 text-muted-foreground">$20 covers up to 3 images. Each additional image is $5.</p>
@@ -141,6 +143,17 @@ function SubmitPage() {
         </div>
       </form>
 
+      {payingFor && (
+        <section className="mt-12 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-3xl">Pay entry fee</h2>
+            <button type="button" className="text-xs text-muted-foreground underline" onClick={() => setPayingFor(null)}>Pay later</button>
+          </div>
+          <p className="text-sm text-muted-foreground">Secure card or PayPal payment. Your entry is only complete once the fee is paid.</p>
+          <SubmissionCheckout submissionId={payingFor} />
+        </section>
+      )}
+
       {!!mine.data?.length && (
         <section className="mt-20">
           <h2 className="text-3xl">Your submissions</h2>
@@ -151,9 +164,14 @@ function SubmitPage() {
                   <p className="font-medium">{s.artist_name}</p>
                   <p className="text-xs text-muted-foreground">{s.image_count} images · {formatUsd(s.amount_cents)}</p>
                 </div>
-                <Badge variant={s.payment_status === "paid" ? "default" : "secondary"}>
-                  {s.payment_status === "paid" ? "Paid" : "Awaiting payment"}
-                </Badge>
+                <div className="flex items-center gap-3">
+                  <Badge variant={s.payment_status === "paid" ? "default" : "secondary"}>
+                    {s.payment_status === "paid" ? "Paid" : "Awaiting payment"}
+                  </Badge>
+                  {s.payment_status !== "paid" && (
+                    <Button size="sm" variant="outline" onClick={() => setPayingFor(s.id)}>Pay now</Button>
+                  )}
+                </div>
               </li>
             ))}
           </ul>
