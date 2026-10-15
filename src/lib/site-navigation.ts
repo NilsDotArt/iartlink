@@ -7,7 +7,7 @@ export const mainNavigation = [
 
 export const footerNavigation = [
   ...mainNavigation,
-  { label: "Sign Up & Sign In", to: "/auth" },
+  { label: "Sign up / Sign In", to: "/auth" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
 ] as const;

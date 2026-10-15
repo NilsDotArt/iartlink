@@ -1,4 +1,5 @@
 - [x] Entry fee products added to Stripe ($20 entry, $5 per extra image)
+- [x] Restore gallery-photo hero, rename sign-in link, and expand discovery to ten larger category thumbnails below the banner
 - [x] Simplify main/footer navigation and add For Artists destination
 - [x] Create collector-first artwork discovery opening and reorder home chapters
 - [x] Update mission/studio copy for both audiences and verify navigation

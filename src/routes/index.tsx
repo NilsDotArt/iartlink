@@ -9,6 +9,7 @@ import { SectionNav } from "@/components/SectionNav";
 import { currentFeaturedArtist } from "@/lib/editorial-artists";
 import { ForCollectors } from "@/components/ForCollectors";
 import { ArtworkDiscovery } from "@/components/ArtworkDiscovery";
+import hero from "@/assets/gallery-hero.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -33,9 +34,10 @@ function Index() {
     <main>
       <div className="home-opening" data-section-anchor>
         <SiteHeader />
-        <ArtworkDiscovery />
+        <Hero />
         <AwardsMarquee />
       </div>
+      <div data-section-anchor><ArtworkDiscovery /></div>
       <div data-section-anchor><FeaturedArtistSection /></div>
       <div data-section-anchor><ForCollectors /></div>
       <section className="home-studio-chapter" data-section-anchor>
@@ -46,6 +48,27 @@ function Index() {
       <div data-section-anchor><Agreement /></div>
       <SectionNav />
     </main>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="home-hero relative overflow-hidden">
+      <img src={hero} alt="Gallery interior with contemporary paintings" width={1600} height={912} fetchPriority="high" className="home-hero-image absolute inset-0 h-full w-full object-cover" />
+      <div className="home-hero-layout relative h-full">
+        <p className="home-hero-label font-medium uppercase text-gold-ink">Where art lovers &amp; artists connect</p>
+        <div className="home-hero-content">
+          <h1 className="home-hero-title animate-rise">International <em className="italic">Art</em> Showcase</h1>
+          <p className="animate-rise mt-6 text-lg text-gold-ink">Our juried exhibitions give artists international exposure — and art lovers exciting work by emerging artists.</p>
+        </div>
+        <div className="home-hero-submit animate-rise">
+          <div className="flex flex-wrap gap-3">
+            <Button asChild size="lg" className="btn-cta"><Link to="/submit">Submit your work</Link></Button>
+            <Button asChild size="lg" className="btn-cta"><Link to="/exhibition">Explore the gallery</Link></Button>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 

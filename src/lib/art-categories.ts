@@ -1,4 +1,4 @@
-export const MEDIUM_CATEGORIES = ["Painting", "Drawing", "Photography", "Printmaking", "Sculpture", "Mixed media", "Digital", "Textile", "Other"];
+export const MEDIUM_CATEGORIES = ["Painting", "Drawing", "Photography", "Printmaking", "Sculpture", "Mixed media", "Digital", "Textile", "Ceramics", "Other"];
 export const SUBJECTS = ["Abstract", "Landscape", "Portrait", "Figurative", "Still life", "Nature", "Urban", "Animals", "Other"];
 export const STYLES = ["Contemporary", "Abstract", "Expressionism", "Realism", "Minimalism", "Impressionism", "Pop art", "Surrealism", "Street art", "Other"];
 export const SIZE_CLASSES = ["Small (under 16 in)", "Medium (16–40 in)", "Large (40–60 in)", "Oversized (over 60 in)"];
