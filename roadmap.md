@@ -27,4 +27,4 @@
 - [ ] Email delivery for saved-search alerts and collector newsletter — blocked by domain/email setup
 - [ ] Verify artwork saving, room preview and full portfolio publishing with real approved artwork — blocked: no approved artwork available; do not publish fabricated test artwork
 
-- [ ] Remove demo data before launch (60 "[Demo]" artists, 300 works, images in artworks/demo/)
+- [ ] Remove demo data before launch (100 "[Demo]" artists, 500 works, portraits in demo-portraits/, images in artworks/demo/)
