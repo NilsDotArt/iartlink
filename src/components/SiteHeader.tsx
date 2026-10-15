@@ -15,7 +15,8 @@ export function SiteHeader() {
         </Link>
         <nav className="flex flex-wrap items-center gap-5">
           <Link to="/" className={link} activeOptions={{ exact: true }} activeProps={active}>Home</Link>
-          <Link to="/exhibition" className={link} activeProps={active}>Online Gallery</Link>
+          <Link to="/exhibition" className={link} activeProps={active}>Discover Art</Link>
+          <Link to="/collectors" className={link} activeProps={active}>For Collectors</Link>
           <Link to="/featured-artists" className={link} activeProps={active}>Featured Artists</Link>
           <Link to="/about" className={link} activeProps={active}>About</Link>
           <Link to="/contact" className={link} activeProps={active}>Contact</Link>

@@ -10,14 +10,15 @@ import { FeaturedArtistSection } from "@/components/FeaturedArtistSection";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SectionNav } from "@/components/SectionNav";
 import { currentFeaturedArtist } from "@/lib/editorial-artists";
+import { ForCollectors } from "@/components/ForCollectors";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "International Art Showcase — Juried Online Art Exhibitions" },
-      { name: "description", content: "Submit your work to our juried art competition and see this year's winner." },
+      { name: "description", content: "Discover and collect original work by emerging artists — buy directly, no commission — or submit your work to our juried shows." },
       { property: "og:title", content: "International Art Showcase — Juried Online Art Exhibitions" },
-      { property: "og:description", content: "Submit your work to our juried art competition and see this year's winner." },
+      { property: "og:description", content: "Discover and collect original work by emerging artists — buy directly, no commission — or submit your work to our juried shows." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       ...(currentFeaturedArtist.works[0]?.url?.startsWith("https://") ? [
@@ -56,6 +57,7 @@ function Index() {
         <AwardsMarquee />
         </div>
         <div data-section-anchor><FeaturedArtistSection /></div>
+        <div data-section-anchor><ForCollectors /></div>
         <section className="home-studio-chapter" data-section-anchor>
           <Mission />
           <StudioSection />
@@ -75,6 +77,7 @@ function Index() {
       <AwardsMarquee />
       </div>
       <div data-section-anchor><FeaturedArtistSection /></div>
+        <div data-section-anchor><ForCollectors /></div>
       <section className="home-studio-chapter" data-section-anchor>
         <Mission />
         <StudioSection />
@@ -111,7 +114,7 @@ function Hero() {
           </p>
         </div>
         <div className="home-hero-submit animate-rise" style={{ animationDelay: "360ms" }}>
-          <Button asChild size="lg" className="btn-cta"><Link to="/submit">Submit your work</Link></Button>
+          <div className="flex flex-wrap gap-3"><Button asChild size="lg" className="btn-cta"><Link to="/submit">Submit your work</Link></Button><Button asChild size="lg" className="btn-cta"><Link to="/exhibition">Explore the gallery</Link></Button></div>
         </div>
       </div>
     </section>
