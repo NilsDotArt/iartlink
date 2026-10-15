@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   const { data } = useQuery({ queryKey: ["exhibition"], queryFn: fetchExhibition });
   const winnerArt = data?.artworks.filter((a) => a.placement === 1) ?? [];
-  const winner = winnerArt[0] && data?.submissions.find((s) => s.id === winnerArt[0].submission_id);
+  const winner = winnerArt[0] && data?.submissions.find((s) => s.id === winnerArt[0]?.submission_id);
 
   const art = winnerArt[0];
   if (winner && art) {
