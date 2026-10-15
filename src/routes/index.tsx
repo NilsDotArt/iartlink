@@ -44,7 +44,7 @@ function Index() {
             <p className="mt-8 whitespace-pre-line text-muted-foreground">{winner.artist_statement}</p>
             <h2 className="mt-8 text-xl">Biography</h2>
             <p className="mt-2 whitespace-pre-line text-sm text-muted-foreground">{winner.biography}</p>
-            <Button asChild className="mt-10"><Link to="/exhibition">Visit the online gallery</Link></Button>
+            <Button asChild className="btn-cta btn-cta-on-white mt-10"><Link to="/exhibition">Visit the online gallery</Link></Button>
           </div>
         </section>
         <AwardsMarquee />
@@ -104,8 +104,8 @@ function Hero() {
             Our online exhibitions give artists an opportunity to receive international exposure.
           </p>
           <div className="animate-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "360ms" }}>
-            <Button asChild size="lg"><Link to="/submit">Submit your work</Link></Button>
-            <Button asChild size="lg" variant="outline"><Link to="/exhibition">Online Gallery</Link></Button>
+            <Button asChild size="lg" className="btn-cta"><Link to="/submit">Submit your work</Link></Button>
+            <Button asChild size="lg" className="btn-cta"><Link to="/exhibition">Online Gallery</Link></Button>
           </div>
         </div>
       </div>
