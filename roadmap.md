@@ -8,4 +8,4 @@
 - [x] Verify home and featured artist galleries
 - [x] Refine home opening placement, studio framing, gold square banner, and consistent section headings
 - [ ] Populate past artist archive and artwork/contact details — blocked: original site contains no past artists or these details; user to supply them
-- [ ] Group home content into screen-height chapters with a unified light-beige mission/studio section
+- [x] Group home content into screen-height chapters with a unified light-beige mission/studio section
