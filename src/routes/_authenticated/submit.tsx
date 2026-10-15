@@ -38,6 +38,8 @@ function SubmitPage() {
   const [bio, setBio] = useState("");
   const [entries, setEntries] = useState<Entry[]>([blank()]);
   const [busy, setBusy] = useState(false);
+  const [payingFor, setPayingFor] = useState<string | null>(null);
+  const { session_id: sessionId } = Route.useSearch();
 
   const mine = useQuery({
     queryKey: ["my-submissions"],
@@ -47,6 +49,13 @@ function SubmitPage() {
       return data ?? [];
     },
   });
+
+  useEffect(() => {
+    if (sessionId) {
+      toast.success("Payment received — thank you!");
+      qc.invalidateQueries({ queryKey: ["my-submissions"] });
+    }
+  }, [sessionId, qc]);
 
   const update = (i: number, patch: Partial<Entry>) =>
     setEntries((es) => es.map((e, j) => (j === i ? { ...e, ...patch } : e)));
