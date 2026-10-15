@@ -40,7 +40,10 @@ function Marketplace() {
     if (search) searchRegion.current?.querySelector("select")?.focus();
   }, [category, search]);
   const names = new Map((data?.profiles ?? []).map((p) => [p.user_id, p.display_name]));
-  const works = (data?.works ?? []).filter((w) => names.has(w.user_id) && matchesFilters(w, f));
+  const [q, setQ] = useState("");
+  const term = q.trim().toLowerCase();
+  const works = (data?.works ?? []).filter((w) => names.has(w.user_id) && matchesFilters(w, f) &&
+    (!term || [w.title, names.get(w.user_id), w.media, w.medium_category, w.subject, w.style].join(" ").toLowerCase().includes(term)));
   const sel = "h-10 border border-border bg-background px-3 text-sm";
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
@@ -57,6 +60,7 @@ function Marketplace() {
         </div>
       )}
       <div ref={searchRegion} className="mt-8 flex flex-wrap gap-3">
+        <input aria-label="Search artwork" placeholder="Search title, artist, medium…" className={`${sel} min-w-64`} value={q} onChange={(e) => setQ(e.target.value)} />
         <select aria-label="Price range" className={sel} value={f.price} onChange={(e) => setF({ ...f, price: e.target.value })}>
           {PRICE_RANGES.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
         </select>

@@ -49,7 +49,7 @@ function Exhibition() {
       </div>
       {isLoading && <p className="mt-10 text-muted-foreground">Loading…</p>}
       {!isLoading && artists.length === 0 && (
-        <p className="mt-10 text-muted-foreground">No works match yet — try other filters, or check back once the jury has made its selection.</p>
+        <p className="mt-10 text-muted-foreground">No exhibition works match yet — try other filters, or <a href="/artists" className="underline underline-offset-4">search all artist portfolios</a>.</p>
       )}
       <div className="mt-16 space-y-24">
         {artists.map((s) => {
