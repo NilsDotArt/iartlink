@@ -78,7 +78,7 @@ function Hero() {
         alt="Empty gallery space"
         width={1600}
         height={912}
-        style={{ transform: `translateY(${y}px) scale(1.15)` }}
+        style={{ transform: `translateY(${Math.max(-30, Math.min(30, y))}px) scale(1.15)` }}
         className="home-hero-image absolute inset-0 h-full w-full object-cover will-change-transform"
       />
       <div className="absolute inset-0 hidden bg-gradient-to-t from-background via-transparent to-transparent md:block" />

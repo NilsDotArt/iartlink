@@ -6,5 +6,5 @@
 - [x] Import original studio and Featured Artist home sections
 - [x] Add current feature, past-artist thumbnail layout and artwork lightboxes
 - [x] Verify home and featured artist galleries
-- [ ] Refine home opening placement, studio framing, gold square banner, and consistent section headings
+- [x] Refine home opening placement, studio framing, gold square banner, and consistent section headings
 - [ ] Populate past artist archive and artwork/contact details — blocked: original site contains no past artists or these details; user to supply them
