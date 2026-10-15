@@ -8,6 +8,7 @@ import { formatUsd, BASE_FEE_CENTS, EXTRA_IMAGE_CENTS, INCLUDED_IMAGES } from "@
 import { StudioSection } from "@/components/StudioSection";
 import { FeaturedArtistSection } from "@/components/FeaturedArtistSection";
 import { SiteHeader } from "@/components/SiteHeader";
+import { currentFeaturedArtist } from "@/lib/editorial-artists";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,6 +19,10 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Submit your work to our juried art competition and see this year's winner." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      ...(currentFeaturedArtist.works[0]?.url?.startsWith("https://") ? [
+        { property: "og:image", content: currentFeaturedArtist.works[0].url },
+        { name: "twitter:image", content: currentFeaturedArtist.works[0].url },
+      ] : []),
     ],
   }),
   component: Index,
