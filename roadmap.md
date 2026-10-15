@@ -11,3 +11,4 @@
 - [x] Group home content into screen-height chapters with a unified light-beige mission/studio section
 - [x] Align hero content to the painting and relocate Online Gallery to the studio
 - [x] Clean up the home Featured Artist section with an artwork slideshow
+- [x] Add artwork price field (or price on request) to submission form
