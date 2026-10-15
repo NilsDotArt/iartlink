@@ -26,3 +26,5 @@
 - [x] Verify signed-in payment, upgrade/downgrade, cancellation, gallery sharing, saved-search, acquisition and service-request flows
 - [ ] Email delivery for saved-search alerts and collector newsletter — blocked by domain/email setup
 - [ ] Verify artwork saving, room preview and full portfolio publishing with real approved artwork — blocked: no approved artwork available; do not publish fabricated test artwork
+
+- [ ] Remove demo data before launch (60 "[Demo]" artists, 300 works, images in artworks/demo/)
