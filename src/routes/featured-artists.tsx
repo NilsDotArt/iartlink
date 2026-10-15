@@ -17,6 +17,10 @@ export const Route = createFileRoute("/featured-artists")({
        { property: "og:description", content: "Discover Ryan Hewett, our current featured artist, and explore artist collections and juried exhibition winners." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      ...(currentFeaturedArtist.works[0]?.url?.startsWith("https://") ? [
+        { property: "og:image", content: currentFeaturedArtist.works[0].url },
+        { name: "twitter:image", content: currentFeaturedArtist.works[0].url },
+      ] : []),
     ],
   }),
   component: Featured,
