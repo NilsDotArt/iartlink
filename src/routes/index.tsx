@@ -143,7 +143,7 @@ function CurrentCall() {
           <p className="section-label section-label-inverse">Now accepting entries</p>
           <h2 className="section-heading mt-3">Contemporary Abstraction</h2>
           <p className="mt-6 opacity-70">
-            IAS organizes juried online art shows on a monthly basis. Each exhibition features only the very best
+            IAS organizes juried online art shows every two weeks. Each exhibition features only the very best
             artworks submitted in response to our open-competition calls.
           </p>
           <p className="mt-4 opacity-70">

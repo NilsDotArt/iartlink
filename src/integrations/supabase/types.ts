@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      artist_profiles: {
+        Row: {
+          biography: string
+          contact_email: string
+          created_at: string
+          display_name: string
+          location: string
+          statement: string
+          status: string
+          user_id: string
+          website: string
+        }
+        Insert: {
+          biography?: string
+          contact_email?: string
+          created_at?: string
+          display_name: string
+          location?: string
+          statement?: string
+          status?: string
+          user_id: string
+          website?: string
+        }
+        Update: {
+          biography?: string
+          contact_email?: string
+          created_at?: string
+          display_name?: string
+          location?: string
+          statement?: string
+          status?: string
+          user_id?: string
+          website?: string
+        }
+        Relationships: []
+      }
       artworks: {
         Row: {
           accepted: boolean
@@ -22,9 +58,14 @@ export type Database = {
           id: string
           image_path: string
           media: string
+          medium_category: string
+          orientation: string
           placement: number | null
           price_cents: number | null
           price_on_request: boolean
+          size_class: string
+          style: string
+          subject: string
           submission_id: string
           title: string
           user_id: string
@@ -37,9 +78,14 @@ export type Database = {
           id?: string
           image_path: string
           media?: string
+          medium_category?: string
+          orientation?: string
           placement?: number | null
           price_cents?: number | null
           price_on_request?: boolean
+          size_class?: string
+          style?: string
+          subject?: string
           submission_id: string
           title: string
           user_id: string
@@ -52,9 +98,14 @@ export type Database = {
           id?: string
           image_path?: string
           media?: string
+          medium_category?: string
+          orientation?: string
           placement?: number | null
           price_cents?: number | null
           price_on_request?: boolean
+          size_class?: string
+          style?: string
+          subject?: string
           submission_id?: string
           title?: string
           user_id?: string
@@ -67,6 +118,68 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "submissions"
             referencedColumns: ["id"]
+          },
+        ]
+      }
+      portfolio_works: {
+        Row: {
+          created_at: string
+          dimensions: string
+          id: string
+          image_path: string
+          media: string
+          medium_category: string
+          orientation: string
+          price_cents: number | null
+          price_on_request: boolean
+          size_class: string
+          style: string
+          subject: string
+          title: string
+          user_id: string
+          year: number | null
+        }
+        Insert: {
+          created_at?: string
+          dimensions?: string
+          id?: string
+          image_path: string
+          media?: string
+          medium_category?: string
+          orientation?: string
+          price_cents?: number | null
+          price_on_request?: boolean
+          size_class?: string
+          style?: string
+          subject?: string
+          title: string
+          user_id: string
+          year?: number | null
+        }
+        Update: {
+          created_at?: string
+          dimensions?: string
+          id?: string
+          image_path?: string
+          media?: string
+          medium_category?: string
+          orientation?: string
+          price_cents?: number | null
+          price_on_request?: boolean
+          size_class?: string
+          style?: string
+          subject?: string
+          title?: string
+          user_id?: string
+          year?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portfolio_works_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "artist_profiles"
+            referencedColumns: ["user_id"]
           },
         ]
       }

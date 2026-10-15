@@ -1,5 +1,7 @@
-export type GalleryFilters = { price: string; medium: string; collection: string };
-type Art = { price_cents?: number | null; price_on_request?: boolean; media: string; placement: number | null; created_at?: string };
+import { CATEGORY_FIELDS, type ArtCategories } from "./art-categories";
+
+export type GalleryFilters = { price: string; medium: string; collection: string } & Partial<ArtCategories>;
+type Art = { price_cents?: number | null; price_on_request?: boolean; media: string; placement?: number | null; created_at?: string } & Partial<ArtCategories>;
 
 export const PRICE_RANGES = [
   { id: "all", label: "Any price", min: 0, max: Infinity },
@@ -17,5 +19,9 @@ export function matchesFilters(a: Art, f: GalleryFilters, now = Date.now()) {
   if (f.medium.trim() && !a.media.toLowerCase().includes(f.medium.trim().toLowerCase())) return false;
   if (f.collection === "awards" && !a.placement) return false;
   if (f.collection === "new" && (!a.created_at || now - Date.parse(a.created_at) > 30 * 864e5)) return false;
+  for (const c of CATEGORY_FIELDS) {
+    const want = f[c.key];
+    if (want && a[c.key] !== want) return false;
+  }
   return true;
 }

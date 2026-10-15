@@ -13,6 +13,7 @@ export type Artwork = {
   accepted: boolean;
   placement: number | null;
   created_at?: string;
+  medium_category?: string; subject?: string; style?: string; size_class?: string; orientation?: string;
   url?: string | undefined;
 };
 
