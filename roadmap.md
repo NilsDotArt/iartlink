@@ -1,0 +1,1 @@
+- [x] Stripe payments without tax automation (user: skip taxes for now)
