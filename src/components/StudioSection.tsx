@@ -1,5 +1,7 @@
 import studio from "@/assets/artist-studio.jpg.asset.json";
 import { Reveal } from "@/components/motion";
+import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 
 export function StudioSection() {
   return <div className="home-studio-photo relative mx-auto w-full max-w-6xl overflow-hidden bg-foreground text-background">
@@ -11,6 +13,7 @@ export function StudioSection() {
         <h2 className="section-heading mt-3">IAS connects artists with art lovers.</h2>
         <p className="mt-7 text-lg leading-relaxed">By listing the artist’s contact information along with each work we exhibit or feature, we direct prospective buyers straight to the artist’s website.</p>
         <p className="mt-5 text-lg leading-relaxed">Unlike commercial galleries, we do not take any sales commission. We truly mean to empower artists!</p>
+        <Button asChild size="lg" className="btn-cta mt-8"><Link to="/exhibition">Online Gallery</Link></Button>
       </Reveal>
     </div>
   </div>;

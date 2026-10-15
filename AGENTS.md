@@ -16,3 +16,5 @@
 - Imported editorial artist content is separate from competition submissions; shared typed artist features feed the home preview and accessible artwork lightbox so imported content never becomes a paid entry.
 - Home section titles and labels share global typography classes, with an inverse label variant for dark photo sections, to keep formatting consistent.
 - The home route owns its header inside the opening chapter; shared chapter styles use viewport minimum heights and allow overflow growth so section groups stay cohesive without clipping content.
+- Hero placement uses image-space coordinates with container-aware fallback layouts; keep the gallery photo stationary so text stays aligned to the painting.
+- The home editorial slideshow uses the shared artist works, advances only while visible, supports pause/manual navigation, and starts paused for reduced-motion preferences.

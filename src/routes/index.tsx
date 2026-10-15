@@ -1,13 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import hero from "@/assets/gallery-hero.jpg";
-import { Reveal, useParallax, Countdown } from "@/components/motion";
+import { Reveal, Countdown } from "@/components/motion";
 import { Button } from "@/components/ui/button";
 import { fetchExhibition } from "@/lib/artworks";
 import { formatUsd, BASE_FEE_CENTS, EXTRA_IMAGE_CENTS, INCLUDED_IMAGES } from "@/lib/pricing";
 import { StudioSection } from "@/components/StudioSection";
 import { FeaturedArtistSection } from "@/components/FeaturedArtistSection";
 import { SiteHeader } from "@/components/SiteHeader";
+import { currentFeaturedArtist } from "@/lib/editorial-artists";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,6 +19,10 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Submit your work to our juried art competition and see this year's winner." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      ...(currentFeaturedArtist.works[0]?.url?.startsWith("https://") ? [
+        { property: "og:image", content: currentFeaturedArtist.works[0].url },
+        { name: "twitter:image", content: currentFeaturedArtist.works[0].url },
+      ] : []),
     ],
   }),
   component: Index,
@@ -82,31 +87,28 @@ function Index() {
 const DEADLINE = new Date("2026-11-30T23:59:59Z");
 
 function Hero() {
-  const { ref, y } = useParallax(0.35);
   return (
-    <section ref={ref} className="home-hero relative overflow-hidden">
+    <section className="home-hero relative overflow-hidden">
       <img
         src={hero}
         alt="Empty gallery space"
         width={1600}
         height={912}
-        style={{ transform: `translateY(${Math.max(-30, Math.min(30, y))}px) scale(1.15)` }}
-        className="home-hero-image absolute inset-0 h-full w-full object-cover will-change-transform"
+        className="home-hero-image absolute inset-0 h-full w-full object-cover"
       />
       <div className="absolute inset-0 hidden bg-gradient-to-t from-background via-transparent to-transparent md:block" />
-      <div className="relative mx-auto h-full max-w-6xl px-6">
+      <div className="home-hero-layout relative h-full">
+        <p className="home-hero-label font-medium uppercase text-gold-ink">Juried online exhibitions · Call for artists</p>
         <div className="home-hero-content">
-           <p className="text-lg font-medium uppercase text-gold-ink">Juried online exhibitions · Call for artists</p>
-          <h1 className="home-hero-title animate-rise mt-4" style={{ animationDelay: "120ms" }}>
+          <h1 className="home-hero-title animate-rise" style={{ animationDelay: "120ms" }}>
             International <em className="italic">Art</em> Showcase
           </h1>
           <p className="animate-rise mt-6 text-lg text-gold-ink" style={{ animationDelay: "240ms" }}>
             Our online exhibitions give artists an opportunity to receive international exposure.
           </p>
-          <div className="animate-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "360ms" }}>
-            <Button asChild size="lg" className="btn-cta"><Link to="/submit">Submit your work</Link></Button>
-            <Button asChild size="lg" className="btn-cta"><Link to="/exhibition">Online Gallery</Link></Button>
-          </div>
+        </div>
+        <div className="home-hero-submit animate-rise" style={{ animationDelay: "360ms" }}>
+          <Button asChild size="lg" className="btn-cta"><Link to="/submit">Submit your work</Link></Button>
         </div>
       </div>
     </section>
