@@ -72,26 +72,26 @@ const DEADLINE = new Date("2026-11-30T23:59:59Z");
 function Hero() {
   const { ref, y } = useParallax(0.35);
   return (
-    <section ref={ref} className="relative h-[88vh] overflow-hidden">
+    <section ref={ref} className="home-hero relative overflow-hidden">
       <img
         src={hero}
         alt="Empty gallery space"
         width={1600}
         height={912}
-        style={{ transform: `translateY(${y}px) scale(1.15)` }}
-        className="absolute inset-0 h-full w-full object-cover will-change-transform"
+        style={{ transform: `translateY(${Math.max(-30, Math.min(30, y))}px) scale(1.15)` }}
+        className="home-hero-image absolute inset-0 h-full w-full object-cover will-change-transform"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
-      <div className="relative mx-auto flex h-full max-w-6xl items-end px-6 pb-20">
-        <div className="max-w-2xl">
-           <p className="text-base font-medium uppercase md:text-lg">Juried online exhibitions · Call for artists</p>
-          <h1 className="animate-rise mt-4 text-6xl leading-[0.95] md:text-8xl" style={{ animationDelay: "120ms" }}>
+      <div className="absolute inset-0 hidden bg-gradient-to-t from-background via-transparent to-transparent md:block" />
+      <div className="relative mx-auto h-full max-w-6xl px-6">
+        <div className="home-hero-content">
+           <p className="text-lg font-medium uppercase text-gold-ink">Juried online exhibitions · Call for artists</p>
+          <h1 className="home-hero-title animate-rise mt-4" style={{ animationDelay: "120ms" }}>
             International <em className="italic">Art</em> Showcase
           </h1>
-          <p className="animate-rise mt-6 max-w-lg text-lg text-muted-foreground" style={{ animationDelay: "240ms" }}>
+          <p className="animate-rise mt-6 text-lg text-gold-ink" style={{ animationDelay: "240ms" }}>
             Our online exhibitions give artists an opportunity to receive international exposure.
           </p>
-          <div className="animate-rise mt-8 flex gap-3" style={{ animationDelay: "360ms" }}>
+          <div className="animate-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "360ms" }}>
             <Button asChild size="lg"><Link to="/submit">Submit your work</Link></Button>
             <Button asChild size="lg" variant="outline"><Link to="/exhibition">Online Gallery</Link></Button>
           </div>
@@ -108,7 +108,7 @@ function AwardsMarquee() {
     <div className="overflow-hidden border-y border-border py-5">
       <div className="animate-marquee flex w-max gap-12 whitespace-nowrap font-serif text-3xl italic">
         {row.map((w, i) => (
-          <span key={i} className="flex items-center gap-12">{w}<span className="text-gold">✦</span></span>
+          <span key={i} className="flex items-center gap-12">{w}<span aria-hidden="true" className="size-3 shrink-0 bg-gold" /></span>
         ))}
       </div>
     </div>
@@ -121,9 +121,9 @@ function CurrentCall() {
     <section ref={ref} className="bg-foreground py-28 text-background">
       <div className="mx-auto grid max-w-6xl gap-14 px-6 md:grid-cols-2 md:items-center">
          <div>
-           <p className="text-base font-medium uppercase text-gold md:text-lg">Now accepting entries</p>
+            <p className="section-label section-label-inverse">Now accepting entries</p>
          <Reveal>
-          <h2 className="mt-3 text-6xl leading-none" style={{ transform: `translateY(${y}px)` }}>Contemporary Abstraction</h2>
+           <h2 className="section-heading mt-3" style={{ transform: `translateY(${y}px)` }}>Contemporary Abstraction</h2>
           <p className="mt-6 opacity-70">
             IAS organizes juried online art shows on a monthly basis. Each exhibition features only the very best
             artworks submitted in response to our open-competition calls.
@@ -153,7 +153,7 @@ function Agreement() {
   ];
   return (
     <section className="mx-auto max-w-6xl px-6 py-24">
-      <Reveal><p className="eyebrow">Before you apply</p><h2 className="mt-2 text-5xl">The agreement</h2></Reveal>
+      <Reveal><p className="section-label">Before you apply</p><h2 className="section-heading mt-3">The agreement</h2></Reveal>
       <div className="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2">
         {terms.map((t, i) => (
           <Reveal key={i} delay={i * 80}>
@@ -179,7 +179,7 @@ function Mission() {
       <div className="grid gap-12 md:grid-cols-3">
         {items.map((i, n) => (
           <Reveal key={i.t} delay={n * 120} className="border-t border-border pt-6">
-            <h2 className="text-3xl">{i.t}</h2>
+            <h2 className="section-heading">{i.t}</h2>
             <p className="mt-3 text-sm text-muted-foreground">{i.d}</p>
           </Reveal>
         ))}

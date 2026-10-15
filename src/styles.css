@@ -52,6 +52,7 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
   --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
   --color-silver: var(--silver);
   --color-bronze: var(--bronze);
   --font-serif: "Instrument Serif", Georgia, serif;
@@ -84,6 +85,7 @@
   --accent: oklch(0.62 0.13 45);
   --accent-foreground: oklch(0.985 0.005 85);
   --gold: oklch(0.74 0.12 80);
+  --gold-ink: oklch(0.5 0.1 80);
   --silver: oklch(0.72 0.01 250);
   --bronze: oklch(0.6 0.1 50);
   --destructive: oklch(0.577 0.245 27.325);
@@ -108,6 +110,7 @@
 }
 
 .dark {
+  --gold-ink: oklch(0.74 0.12 80);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
@@ -163,6 +166,20 @@
 }
 
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity 900ms cubic-bezier(.2,.7,.2,1), transform 900ms cubic-bezier(.2,.7,.2,1); }
+.section-heading { font-family: var(--font-serif); font-size: 2.5rem; line-height: 1.1; letter-spacing: 0; }
+.section-label { font-family: var(--font-sans); font-size: 1.125rem; font-weight: 500; line-height: 1.4; text-transform: uppercase; letter-spacing: 0; color: var(--gold-ink); }
+.section-label-inverse { color: var(--gold); }
+.home-hero { min-height: 740px; height: min(88vh, 960px); }
+.home-hero-content { padding-top: 150px; width: 22rem; }
+.home-hero-title { font-size: 4rem; line-height: 0.98; letter-spacing: 0; }
+@media (min-width: 768px) { .section-heading { font-size: 3rem; } .section-label { font-size: 1.375rem; } }
+@media (min-width: 1536px) { .home-hero-content { padding-top: 190px; } }
+@media (max-width: 767px) {
+  .home-hero { height: auto; min-height: 0; }
+  .home-hero-image { height: 300px; object-fit: cover; transform: none !important; }
+  .home-hero-content { padding-top: 330px; padding-bottom: 48px; width: 100%; max-width: 30rem; }
+  .home-hero-title { font-size: 3.5rem; }
+}
 .reveal-in { opacity: 1; transform: none; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
