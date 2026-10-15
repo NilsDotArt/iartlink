@@ -104,13 +104,13 @@ function Hero() {
       />
       <div className="absolute inset-0 hidden bg-gradient-to-t from-background via-transparent to-transparent md:block" />
       <div className="home-hero-layout relative h-full">
-        <p className="home-hero-label font-medium uppercase text-gold-ink">Juried online exhibitions · Call for artists</p>
+        <p className="home-hero-label font-medium uppercase text-gold-ink">Where art lovers &amp; artists connect</p>
         <div className="home-hero-content">
           <h1 className="home-hero-title animate-rise" style={{ animationDelay: "120ms" }}>
             International <em className="italic">Art</em> Showcase
           </h1>
           <p className="animate-rise mt-6 text-lg text-gold-ink" style={{ animationDelay: "240ms" }}>
-            Our online exhibitions give artists an opportunity to receive international exposure.
+            Our juried exhibitions give artists international exposure — and art lovers exciting work by emerging artists.
           </p>
         </div>
         <div className="home-hero-submit animate-rise" style={{ animationDelay: "360ms" }}>
@@ -122,7 +122,7 @@ function Hero() {
 }
 
 function AwardsMarquee() {
-   const words = ["Best of Show", "Merit Awards", "Emerging & Established Artists", "No Sales Commission", "Global Audience"];
+   const words = ["Best of Show", "Discover Emerging Artists", "Merit Awards", "Collect with Confidence", "No Sales Commission", "New Work Every Two Weeks"];
   const row = [...words, ...words];
   return (
     <div className="overflow-hidden border-y border-border bg-background py-5">
