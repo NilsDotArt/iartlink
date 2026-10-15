@@ -128,14 +128,12 @@ function AwardsMarquee() {
 }
 
 function CurrentCall() {
-  const { ref, y } = useParallax(0.12);
   return (
-    <section ref={ref} className="home-chapter bg-foreground py-20 text-background md:py-28">
+    <section className="home-chapter bg-foreground py-20 text-background md:py-28">
       <div className="mx-auto grid max-w-6xl gap-14 px-6 md:grid-cols-2 md:items-center">
-         <div>
-            <p className="section-label section-label-inverse">Now accepting entries</p>
-         <Reveal>
-           <h2 className="section-heading mt-3" style={{ transform: `translateY(${y}px)` }}>Contemporary Abstraction</h2>
+        <div>
+          <p className="section-label section-label-inverse">Now accepting entries</p>
+          <h2 className="section-heading mt-3">Contemporary Abstraction</h2>
           <p className="mt-6 opacity-70">
             IAS organizes juried online art shows on a monthly basis. Each exhibition features only the very best
             artworks submitted in response to our open-competition calls.
@@ -143,13 +141,12 @@ function CurrentCall() {
           <p className="mt-4 opacity-70">
             Entry is {formatUsd(BASE_FEE_CENTS)} for up to {INCLUDED_IMAGES} works, {formatUsd(EXTRA_IMAGE_CENTS)} for each additional image.
           </p>
-          <Button asChild variant="secondary" className="mt-8"><Link to="/submit">Apply now</Link></Button>
-        </Reveal>
-         </div>
-        <Reveal delay={150}>
+          <Button asChild className="btn-cta mt-8"><Link to="/submit">Apply now</Link></Button>
+        </div>
+        <div>
           <p className="eyebrow mb-4 opacity-70">Submission deadline</p>
-          <Countdown to={DEADLINE} />
-        </Reveal>
+          <Reveal><Countdown to={DEADLINE} /></Reveal>
+        </div>
       </div>
     </section>
   );

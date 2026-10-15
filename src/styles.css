@@ -178,6 +178,10 @@
 .home-opening { display: grid; grid-template-rows: auto 1fr auto; min-height: 100svh; }
 .home-hero { min-height: 600px; height: 100%; }
 .home-chapter { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; }
+.btn-cta { background-color: var(--color-gold); color: #fff; box-shadow: none; }
+.btn-cta:hover, .btn-cta:active { background-color: #fff; color: var(--color-foreground); }
+.btn-cta.btn-cta-on-white:hover, .btn-cta.btn-cta-on-white:active { background-color: var(--color-foreground); color: #fff; }
+.btn-cta.btn-cta-on-white:focus-visible { outline-color: var(--color-foreground); }
 .home-studio-chapter { display: flex; flex-direction: column; min-height: 100svh; background: var(--studio-surround); padding-bottom: 48px; }
 .home-studio-photo { flex: 1; min-height: 680px; }
 .home-hero-content { padding-top: 150px; width: 22rem; }
