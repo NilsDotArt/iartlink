@@ -1,24 +1,68 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import hero from "@/assets/gallery-hero.jpg";
+import { Button } from "@/components/ui/button";
+import { fetchExhibition } from "@/lib/artworks";
+import { formatUsd, BASE_FEE_CENTS, EXTRA_IMAGE_CENTS, INCLUDED_IMAGES } from "@/lib/pricing";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Open Call — Juried Online Art Exhibition" },
+      { name: "description", content: "Submit your work to our juried art competition and see this year's winner." },
+      { property: "og:title", content: "Open Call — Juried Online Art Exhibition" },
+      { property: "og:description", content: "Submit your work to our juried art competition and see this year's winner." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const { data } = useQuery({ queryKey: ["exhibition"], queryFn: fetchExhibition });
+  const winnerArt = data?.artworks.filter((a) => a.placement === 1) ?? [];
+  const winner = winnerArt[0] && data?.submissions.find((s) => s.id === winnerArt[0].submission_id);
+
+  if (winner) {
+    const art = winnerArt[0];
+    return (
+      <main>
+        <section className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[3fr_2fr] md:items-center">
+          {art.url && <img src={art.url} alt={art.title} className="w-full shadow-frame" />}
+          <div>
+            <p className="eyebrow text-gold">First Place</p>
+            <h1 className="mt-3 text-6xl leading-none">{winner.artist_name}</h1>
+            <p className="mt-6 font-serif text-2xl italic">{art.title}{art.year ? `, ${art.year}` : ""}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{art.media} · {art.dimensions}</p>
+            <p className="mt-8 whitespace-pre-line text-muted-foreground">{winner.artist_statement}</p>
+            <h2 className="mt-8 text-xl">Biography</h2>
+            <p className="mt-2 whitespace-pre-line text-sm text-muted-foreground">{winner.biography}</p>
+            <Button asChild className="mt-10"><Link to="/exhibition">View the group show</Link></Button>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main>
+      <section className="relative">
+        <img src={hero} alt="Empty gallery space" width={1600} height={912} className="h-[70vh] w-full object-cover" />
+        <div className="absolute inset-0 flex items-end">
+          <div className="mx-auto w-full max-w-6xl px-6 pb-14">
+            <div className="max-w-xl bg-background/90 p-8 backdrop-blur">
+              <p className="eyebrow">Call for entries</p>
+              <h1 className="mt-3 text-5xl leading-tight">A juried online exhibition</h1>
+              <p className="mt-4 text-muted-foreground">
+                Entry is {formatUsd(BASE_FEE_CENTS)} for up to {INCLUDED_IMAGES} works, {formatUsd(EXTRA_IMAGE_CENTS)} for each additional image.
+              </p>
+              <div className="mt-6 flex gap-3">
+                <Button asChild><Link to="/submit">Submit your work</Link></Button>
+                <Button asChild variant="outline"><Link to="/exhibition">Exhibition</Link></Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
