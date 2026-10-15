@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CollectorsRouteImport } from './routes/collectors'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ExhibitionRouteImport } from './routes/exhibition'
 import { Route as FeaturedArtistsRouteImport } from './routes/featured-artists'
@@ -37,6 +38,11 @@ const AboutRoute = AboutRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollectorsRoute = CollectorsRouteImport.update({
+  id: '/collectors',
+  path: '/collectors',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/collectors': typeof CollectorsRoute
   '/contact': typeof ContactRoute
   '/exhibition': typeof ExhibitionRoute
   '/featured-artists': typeof FeaturedArtistsRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/collectors': typeof CollectorsRoute
   '/contact': typeof ContactRoute
   '/exhibition': typeof ExhibitionRoute
   '/featured-artists': typeof FeaturedArtistsRoute
@@ -99,6 +107,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/collectors': typeof CollectorsRoute
   '/contact': typeof ContactRoute
   '/exhibition': typeof ExhibitionRoute
   '/featured-artists': typeof FeaturedArtistsRoute
@@ -112,6 +121,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/auth'
+    | '/collectors'
     | '/contact'
     | '/exhibition'
     | '/featured-artists'
@@ -123,6 +133,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/auth'
+    | '/collectors'
     | '/contact'
     | '/exhibition'
     | '/featured-artists'
@@ -135,6 +146,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/about'
     | '/auth'
+    | '/collectors'
     | '/contact'
     | '/exhibition'
     | '/featured-artists'
@@ -148,6 +160,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
+  CollectorsRoute: typeof CollectorsRoute
   ContactRoute: typeof ContactRoute
   ExhibitionRoute: typeof ExhibitionRoute
   FeaturedArtistsRoute: typeof FeaturedArtistsRoute
@@ -182,6 +195,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collectors': {
+      id: '/collectors'
+      path: '/collectors'
+      fullPath: '/collectors'
+      preLoaderRoute: typeof CollectorsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -247,6 +267,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
+  CollectorsRoute: CollectorsRoute,
   ContactRoute: ContactRoute,
   ExhibitionRoute: ExhibitionRoute,
   FeaturedArtistsRoute: FeaturedArtistsRoute,

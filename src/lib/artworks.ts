@@ -12,6 +12,7 @@ export type Artwork = {
   image_path: string;
   accepted: boolean;
   placement: number | null;
+  created_at?: string;
   url?: string | undefined;
 };
 
