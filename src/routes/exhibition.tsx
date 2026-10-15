@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { formatUsd } from "@/lib/pricing";
+import { CategoryFilters } from "@/components/CategoryFields";
 import { matchesFilters, PRICE_RANGES, type GalleryFilters } from "@/lib/gallery-filters";
 import { fetchExhibition, placementLabel } from "@/lib/artworks";
 
@@ -43,6 +44,7 @@ function Exhibition() {
           <option value="new">New this month</option>
           <option value="awards">Award winners</option>
         </select>
+        <CategoryFilters value={f} onChange={(p) => setF({ ...f, ...p })} />
       </div>
       {isLoading && <p className="mt-10 text-muted-foreground">Loading…</p>}
       {!isLoading && artists.length === 0 && (

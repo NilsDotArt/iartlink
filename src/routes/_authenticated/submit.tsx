@@ -14,6 +14,8 @@ import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import { confirmSubmissionPayment } from "@/utils/payments.functions";
 import { getStripeEnvironment } from "@/lib/stripe";
 import { useEffect } from "react";
+import { CategoryFields } from "@/components/CategoryFields";
+import { blankCategories, type ArtCategories } from "@/lib/art-categories";
 
 export const Route = createFileRoute("/_authenticated/submit")({
   validateSearch: (search: Record<string, unknown>): { session_id?: string } => {
@@ -33,8 +35,8 @@ export const Route = createFileRoute("/_authenticated/submit")({
   component: SubmitPage,
 });
 
-type Entry = { file: File | null; title: string; year: string; media: string; dimensions: string; price: string; onRequest: boolean };
-const blank = (): Entry => ({ file: null, title: "", year: "", media: "", dimensions: "", price: "", onRequest: false });
+type Entry = { file: File | null; title: string; year: string; media: string; dimensions: string; price: string; onRequest: boolean } & ArtCategories;
+const blank = (): Entry => ({ file: null, title: "", year: "", media: "", dimensions: "", price: "", onRequest: false, ...blankCategories() });
 
 function SubmitPage() {
   const qc = useQueryClient();
@@ -96,6 +98,7 @@ function SubmitPage() {
           year: e.year ? Number(e.year) : null, media: e.media, dimensions: e.dimensions, image_path: path,
           price_cents: !e.onRequest && e.price ? Math.round(Number(e.price) * 100) : null,
           price_on_request: e.onRequest,
+          medium_category: e.medium_category, subject: e.subject, style: e.style, size_class: e.size_class, orientation: e.orientation,
         });
         if (ins.error) throw ins.error;
       }
@@ -150,6 +153,7 @@ function SubmitPage() {
                     Price on request / not for sale
                   </label>
                 </div>
+                <CategoryFields value={e} onChange={(p) => update(i, p)} />
               </div>
             </div>
           ))}

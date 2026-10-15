@@ -16,10 +16,12 @@ export function SiteHeader() {
         <nav className="flex flex-wrap items-center gap-5">
           <Link to="/" className={link} activeOptions={{ exact: true }} activeProps={active}>Home</Link>
           <Link to="/exhibition" className={link} activeProps={active}>Discover Art</Link>
+          <Link to="/artists" className={link} activeProps={active}>Artists</Link>
           <Link to="/collectors" className={link} activeProps={active}>For Collectors</Link>
           <Link to="/featured-artists" className={link} activeProps={active}>Featured Artists</Link>
           <Link to="/about" className={link} activeProps={active}>About</Link>
           <Link to="/contact" className={link} activeProps={active}>Contact</Link>
+          {user && <Link to="/portfolio" className={link} activeProps={active}>My Portfolio</Link>}
           {isAdmin && <Link to="/admin" className={link} activeProps={active}>Admin</Link>}
           {user ? (
             <button className={link} onClick={() => supabase.auth.signOut()}>Sign out</button>
