@@ -61,7 +61,7 @@ function Hero() {
         <p className="home-hero-label font-medium uppercase text-gold-ink">Where art lovers &amp; artists connect</p>
         <div className="home-hero-content">
           <h1 className="sr-only">iArtLink — Art connects</h1>
-          <p className="animate-rise text-2xl font-light uppercase tracking-[0.2em] text-gold-ink">Art connects</p>
+          <p className="animate-rise text-2xl font-light uppercase tracking-[0.2em] text-gold-ink">Welcome</p>
           <p className="animate-rise mt-5 text-base leading-relaxed text-gold-ink">iArtLink brings art lovers and artists into the same conversation. Discover original work by emerging and established artists, meet the people who made it, and collect directly — no gallery in between.</p>
           <div className="home-hero-submit animate-rise">
             <div className="flex flex-wrap gap-3">
