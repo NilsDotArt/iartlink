@@ -45,7 +45,7 @@ function Collectors() {
       <div className="mt-12 grid gap-10 md:grid-cols-3">
         {steps.map(([t, d], i) => (
           <div key={t} className="border-t border-border pt-5">
-            <span className="font-serif text-3xl italic text-gold">{String(i + 1).padStart(2, "0")}</span>
+            <span className="font-serif text-3xl font-light text-gold">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="mt-3 font-serif text-2xl">{t}</h3>
             <p className="mt-2 text-muted-foreground">{d}</p>
           </div>

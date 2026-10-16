@@ -55,7 +55,7 @@ function Marketplace() {
       {!!data?.profiles.length && (
         <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
           {data.profiles.map((p) => (
-            <Link key={p.user_id} to="/artists/$id" params={{ id: p.user_id }} className="font-serif text-xl italic underline-offset-4 hover:underline">{p.display_name}</Link>
+            <Link key={p.user_id} to="/artists/$id" params={{ id: p.user_id }} className="font-serif text-xl font-light underline-offset-4 hover:underline">{p.display_name}</Link>
           ))}
         </div>
       )}
@@ -73,7 +73,7 @@ function Marketplace() {
           <figure key={w.id}>
             {w.url && <img src={w.url} alt={w.title} loading="lazy" className="aspect-[4/5] w-full object-cover shadow-frame" />}
             <figcaption className="mt-3">
-              <p className="font-serif text-xl italic">{w.title}{w.year ? `, ${w.year}` : ""}</p>
+              <p className="font-serif text-xl font-light">{w.title}{w.year ? `, ${w.year}` : ""}</p>
               <Link to="/artists/$id" params={{ id: w.user_id }} className="text-sm underline-offset-4 hover:underline">{names.get(w.user_id)}</Link>
               <p className="text-xs text-muted-foreground">{w.media} · {w.dimensions}</p>
               <p className="text-xs text-muted-foreground">{[w.medium_category, w.subject, w.style, w.size_class, w.orientation].filter(Boolean).join(" · ")}</p>

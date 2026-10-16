@@ -20,7 +20,7 @@ function About() {
     <main className="mx-auto max-w-3xl px-6 py-16">
       <p className="eyebrow">About</p>
       <h1 className="mt-2 text-6xl">Our mission</h1>
-      <p className="mt-8 font-serif text-2xl italic">Our primary mission is to empower artists by helping them to gain recognition.</p>
+      <p className="mt-8 font-serif text-2xl font-light">Our primary mission is to empower artists by helping them to gain recognition.</p>
       <p className="mt-6 text-muted-foreground">
         iArtLink connects art lovers and collectors with emerging and established artists, and is home to the International Art Showcase — our juried exhibitions that give artists a global audience and
         a curated selection of contemporary art.

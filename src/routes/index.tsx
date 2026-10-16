@@ -81,7 +81,7 @@ function AwardsMarquee() {
   const row = [...words, ...words];
   return (
     <div className="overflow-hidden border-y border-border bg-background py-5">
-      <div className="animate-marquee flex w-max gap-12 whitespace-nowrap font-serif text-3xl italic">
+      <div className="animate-marquee flex w-max gap-12 whitespace-nowrap font-serif text-3xl font-light">
         {row.map((w, i) => (
           <span key={i} className="flex items-center gap-12">{w}<span aria-hidden="true" className="size-3 shrink-0 bg-gold" /></span>
         ))}
@@ -140,7 +140,7 @@ function Agreement() {
         {terms.map((t, i) => (
           <Reveal key={i} delay={i * 80}>
             <div className="flex gap-5 border-t border-border pt-5">
-              <span className="font-serif text-3xl italic text-gold">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-serif text-3xl font-light text-gold">{String(i + 1).padStart(2, "0")}</span>
               <span className="text-muted-foreground">{t}</span>
             </div>
           </Reveal>

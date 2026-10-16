@@ -90,7 +90,7 @@ function AdminPage() {
               {q.data!.arts.filter((a) => a.submission_id === s.id).map((a) => (
                 <div key={a.id} className={`border bg-card p-3 ${a.accepted ? "border-accent" : "border-border"}`}>
                   {a.url && <img src={a.url} alt={a.title} loading="lazy" className="aspect-square w-full object-cover" />}
-                  <p className="mt-3 font-serif text-lg italic">{a.title}{a.year ? `, ${a.year}` : ""}</p>
+                  <p className="mt-3 font-serif text-lg font-light">{a.title}{a.year ? `, ${a.year}` : ""}</p>
                   <p className="text-xs text-muted-foreground">{[a.medium_category, a.subject, a.style, a.size_class, a.orientation].filter(Boolean).join(" · ")}</p>
                   <p className="text-xs text-muted-foreground">{a.media} · {a.dimensions} · {a.price_on_request ? "Price on request" : a.price_cents != null ? `$${(a.price_cents / 100).toLocaleString()}` : "—"}</p>
                   <label className="mt-3 flex items-center gap-2 text-sm">

@@ -44,7 +44,7 @@ function Featured() {
          <div className="mt-8 grid gap-6 sm:grid-cols-3">
            {currentFeaturedArtist.works.slice(0, 3).map((work) => <Button key={work.id} variant="ghost" className="h-auto w-full flex-col items-stretch gap-0 p-0 hover:bg-transparent" aria-label={`Open ${currentFeaturedArtist.name} gallery — ${work.title}`} onClick={() => setSelectedArtist(currentFeaturedArtist)}>
              <img src={work.url} alt={work.title} className="aspect-[4/5] w-full bg-muted object-contain" />
-             <span className="mt-3 flex items-center justify-between text-left font-serif text-xl italic">{work.title}<ArrowUpRight className="size-4" /></span>
+             <span className="mt-3 flex items-center justify-between text-left font-serif text-xl font-light">{work.title}<ArrowUpRight className="size-4" /></span>
            </Button>)}
          </div>
        </section>
@@ -72,7 +72,7 @@ function Featured() {
               <div>
                  <p className={`eyebrow ${tone(w.placement ?? 0)}`}>{placementLabel(w.placement)}</p>
                 <h2 className="mt-2 text-4xl">{s?.artist_name}</h2>
-                <p className="mt-4 font-serif text-xl italic">{w.title}{w.year ? `, ${w.year}` : ""}</p>
+                <p className="mt-4 font-serif text-xl font-light">{w.title}{w.year ? `, ${w.year}` : ""}</p>
                 <p className="text-xs text-muted-foreground">{w.media} · {w.dimensions}</p>
                 <p className="mt-6 whitespace-pre-line text-sm text-muted-foreground">{s?.artist_statement}</p>
               </div>

@@ -161,7 +161,7 @@ function PortfolioPage() {
               <figure key={x.id}>
                 {x.url && <img src={x.url} alt={x.title} className="aspect-square w-full object-cover" />}
                 <figcaption className="mt-2 text-sm">
-                  <span className="font-serif italic">{x.title}</span> · {priceLabel(x)}
+                  <span className="font-serif font-light">{x.title}</span> · {priceLabel(x)}
                   {level>=1&&<Input aria-label={`Collection for ${x.title}`} defaultValue={x.collection_name} className="mt-2" placeholder="Collection name" onBlur={async e=>{const {error}=await supabase.from("portfolio_works").update({collection_name:e.target.value}).eq("id",x.id);if(error)toast.error(error.message);}}/>}
                   <Button variant="ghost" size="sm" onClick={() => remove(x.id, x.image_path)}>Remove</Button>
                 </figcaption>

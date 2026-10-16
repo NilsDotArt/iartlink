@@ -19,7 +19,7 @@ export function ForCollectors() {
         {points.map((p, i) => (
           <Reveal key={p.t} delay={i * 80}>
             <div className="border-t border-border pt-5">
-              <span className="font-serif text-3xl italic text-gold">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-serif text-3xl font-light text-gold">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-3 font-serif text-2xl">{p.t}</h3>
               <p className="mt-2 text-muted-foreground">{p.d}</p>
             </div>

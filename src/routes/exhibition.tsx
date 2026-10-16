@@ -70,7 +70,7 @@ function Exhibition() {
                       {placementLabel(w.placement) && (
                         <span className={`eyebrow ${w.placement === 2 ? "text-silver" : "text-bronze"}`}>{placementLabel(w.placement)}</span>
                       )}
-                      <p className="font-serif text-xl italic">{w.title}{w.year ? `, ${w.year}` : ""}</p>
+                      <p className="font-serif text-xl font-light">{w.title}{w.year ? `, ${w.year}` : ""}</p>
                       <p className="text-xs text-muted-foreground">{w.media} · {w.dimensions}</p>
                       <p className="mt-1 text-sm">{w.price_on_request || w.price_cents == null ? "Price on request" : formatUsd(w.price_cents)}</p>
                       <SaveArt id={w.id} source="exhibition" />

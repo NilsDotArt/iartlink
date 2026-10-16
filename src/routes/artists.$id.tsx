@@ -51,7 +51,7 @@ function ArtistPage() {
           <figure key={w.id}>
             {w.url && <img src={w.url} alt={w.title} loading="lazy" className="w-full shadow-frame" />}
             <figcaption className="mt-3">
-              <p className="font-serif text-xl italic">{w.title}{w.year ? `, ${w.year}` : ""}</p>
+              <p className="font-serif text-xl font-light">{w.title}{w.year ? `, ${w.year}` : ""}</p>
               <p className="text-xs text-muted-foreground">{w.media} · {w.dimensions}</p>
               <p className="text-xs text-muted-foreground">{[w.medium_category, w.subject, w.style, w.size_class, w.orientation].filter(Boolean).join(" · ")}</p>
               <p className="mt-1 text-sm">{priceLabel(w)}</p>
