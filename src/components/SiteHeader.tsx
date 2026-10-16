@@ -16,7 +16,7 @@ export function SiteHeader() {
     <header className="border-b border-border">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5">
         <Link to="/" aria-label="iArtLink home" className="shrink-0">
-          <img src={logoH.url} alt="iArtLink — Art connects" width={1983} height={793} className="h-14 w-auto mix-blend-multiply md:h-16" />
+          <img src={logoH.url} alt="iArtLink — Art connects" width={1983} height={700} className="h-14 w-auto md:h-16" />
         </Link>
         <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-x-5 gap-y-4">
           {mainNavigation.map((item) => item.to === "/collectors" || item.to === "/for-artists" ? <DropdownMenu key={item.to}><DropdownMenuTrigger asChild><Button variant="ghost" className={link}>{item.label}<ChevronDown /></Button></DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem asChild><Link to={item.to}>Overview</Link></DropdownMenuItem><DropdownMenuItem asChild><Link to={item.to === "/collectors" ? "/collector-membership" : "/artist-membership"}>Membership plans</Link></DropdownMenuItem><DropdownMenuItem asChild><Link to={item.to === "/collectors" ? "/my-galleries" : "/portfolio"}>{item.to === "/collectors" ? "My galleries" : "My portfolio"}</Link></DropdownMenuItem><DropdownMenuItem asChild><Link to={item.to === "/collectors" ? "/exhibition" : "/submit"}>{item.to === "/collectors" ? "Discover art" : "Enter an exhibition"}</Link></DropdownMenuItem></DropdownMenuContent></DropdownMenu> : <Link key={item.to} to={item.to} className={link} activeOptions={{ exact: true }} activeProps={active}>{item.label}</Link>)}
@@ -51,7 +51,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-studio-surround">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 py-14 text-center">
-        <div className="flex flex-col items-center"><Link to="/" aria-label="iArtLink home"><img src={logoSq.url} alt="iArtLink — Art connects" width={1254} height={1254} loading="lazy" className="size-40 mix-blend-multiply" /></Link><p className="mt-2 max-w-xs text-sm text-muted-foreground">Connecting art lovers, collectors and artists. Home of the International Art Showcase juried exhibitions.</p></div>
+        <div className="flex flex-col items-center"><Link to="/" aria-label="iArtLink home"><img src={logoSq.url} alt="iArtLink — Art connects" width={1254} height={1254} className="h-40 w-auto" /></Link><p className="mt-2 max-w-xs text-sm text-muted-foreground">Connecting art lovers, collectors and artists. Home of the International Art Showcase juried exhibitions.</p></div>
         <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-x-8 gap-y-4">
           {footerNavigation.map((item) => <Link key={item.to} to={item.to} className="text-sm text-muted-foreground transition-colors hover:text-foreground">{item.label}</Link>)}
         </nav>

@@ -192,7 +192,7 @@
 .home-hero-content { position: absolute; top: calc(var(--scene-top) + var(--scene-scale) * 278); left: calc(var(--scene-left) + var(--scene-scale) * 320); width: calc(var(--scene-scale) * 220); }
 .home-hero-submit { position: absolute; top: calc(var(--scene-top) + var(--scene-scale) * 470 - 20px); left: calc(var(--scene-left) + var(--scene-scale) * 320); }
 .featured-slideshow-stage { height: min(65svh, 720px); min-height: 420px; }
-.home-hero-title { font-size: 5rem; line-height: 0.95; letter-spacing: -0.04em; }
+.home-hero-title { font-size: 4rem; line-height: 0.95; letter-spacing: -0.04em; }
 @media (min-width: 768px) { .section-heading { font-size: 3rem; } .section-label { font-size: 1.375rem; } }
 @container (max-aspect-ratio: 6/5) {
   .home-hero-image { height: 52cqw; transform: none; }
