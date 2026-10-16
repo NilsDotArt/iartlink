@@ -59,9 +59,9 @@ export function FeaturedArtistSection() {
         <div className="mt-5 flex items-center justify-between gap-4 border-t border-border pt-4">
           <p className="text-sm text-muted-foreground tabular-nums" aria-live={playing ? "off" : "polite"}>{String(index + 1).padStart(2, "0")} / {works.length}</p>
           <div className="flex gap-2">
-            <Button variant="outline" size="icon" aria-label="Previous featured artwork" title="Previous artwork" onClick={() => step(-1)}><ArrowLeft /></Button>
-            <Button variant="outline" size="icon" aria-label={playing ? "Pause slideshow" : "Play slideshow"} title={playing ? "Pause slideshow" : "Play slideshow"} onClick={() => setPlaying((value) => !value)}>{playing ? <Pause /> : <Play />}</Button>
-            <Button variant="outline" size="icon" aria-label="Next featured artwork" title="Next artwork" onClick={() => step(1)}><ArrowRight /></Button>
+            <Button variant="outline" size="icon" className="btn-icon-gold" aria-label="Previous featured artwork" title="Previous artwork" onClick={() => step(-1)}><ArrowLeft /></Button>
+            <Button variant="outline" size="icon" className="btn-icon-gold" aria-label={playing ? "Pause slideshow" : "Play slideshow"} title={playing ? "Pause slideshow" : "Play slideshow"} onClick={() => setPlaying((value) => !value)}>{playing ? <Pause /> : <Play />}</Button>
+            <Button variant="outline" size="icon" className="btn-icon-gold" aria-label="Next featured artwork" title="Next artwork" onClick={() => step(1)}><ArrowRight /></Button>
           </div>
         </div>
       </div>
