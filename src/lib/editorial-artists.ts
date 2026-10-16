@@ -18,7 +18,7 @@ import art17 from "@/assets/ryan-hewett-17.jpg.asset.json";
 import art18 from "@/assets/ryan-hewett-18.jpg.asset.json";
 
 export const featuredIntro = "On our Featured Artists page, we highlight some of today’s most talented artists.";
-export const featuredCopy = "Here at iArtLink, we love art. Each week, we feature an artist whose work inspires us. Our Featured Artists page highlights the ‘Best of Show’ and ‘Merit Award’ winners of our bi-weekly exhibitions. The page also features some of today’s most talented artists.";
+export const featuredCopy = "Here at iArtLink, we love art. Each week, we feature an artist whose work inspires us. Our Featured Artists page highlights the ‘Best of Show’ winners of our bi-weekly exhibitions. The page also features some of today’s most talented artists.";
 
 // The source provides images and an artist name, but no titles, dates, media,
 // dimensions or contact details. Numbered labels are identifiers, not invented titles.
