@@ -243,6 +243,39 @@ export type Database = {
           },
         ]
       }
+      exhibition_calls: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          image_path: string
+          is_published: boolean
+          name: string
+          starts_at: string
+          submission_deadline: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string
+          id?: string
+          image_path?: string
+          is_published?: boolean
+          name: string
+          starts_at: string
+          submission_deadline: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          image_path?: string
+          is_published?: boolean
+          name?: string
+          starts_at?: string
+          submission_deadline?: string
+        }
+        Relationships: []
+      }
       member_requests: {
         Row: {
           created_at: string
@@ -408,6 +441,7 @@ export type Database = {
           artist_statement: string
           biography: string
           created_at: string
+          exhibition_call_id: string | null
           id: string
           image_count: number
           paid_at: string | null
@@ -420,6 +454,7 @@ export type Database = {
           artist_statement?: string
           biography?: string
           created_at?: string
+          exhibition_call_id?: string | null
           id?: string
           image_count?: number
           paid_at?: string | null
@@ -432,13 +467,22 @@ export type Database = {
           artist_statement?: string
           biography?: string
           created_at?: string
+          exhibition_call_id?: string | null
           id?: string
           image_count?: number
           paid_at?: string | null
           payment_status?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "submissions_exhibition_call_id_fkey"
+            columns: ["exhibition_call_id"]
+            isOneToOne: false
+            referencedRelation: "exhibition_calls"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       subscriptions: {
         Row: {

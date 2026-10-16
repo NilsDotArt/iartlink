@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { withUrls, type Artwork, type Submission } from "@/lib/artworks";
 import { formatUsd } from "@/lib/pricing";
 import { PortfolioReview } from "@/components/PortfolioReview";
+import { ExhibitionCallManager } from "@/components/ExhibitionCallManager";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -67,6 +68,7 @@ function AdminPage() {
       <p className="eyebrow">Jury</p>
       <h1 className="mt-2 text-6xl">All submissions</h1>
       <p className="mt-3 text-sm text-muted-foreground">{q.data?.subs.length ?? 0} submissions · {q.data?.arts.filter((a) => a.accepted).length ?? 0} works selected</p>
+      <ExhibitionCallManager />
       <PortfolioReview />
       <h2 className="mt-16 text-4xl">Exhibition entries</h2>
       <div className="mt-12 space-y-14">
@@ -87,7 +89,7 @@ function AdminPage() {
               </div>
             </div>
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {q.data!.arts.filter((a) => a.submission_id === s.id).map((a) => (
+              {q.data?.arts.filter((a) => a.submission_id === s.id).map((a) => (
                 <div key={a.id} className={`border bg-card p-3 ${a.accepted ? "border-accent" : "border-border"}`}>
                   {a.url && <img src={a.url} alt={a.title} loading="lazy" className="aspect-square w-full object-cover" />}
                   <p className="mt-3 font-serif text-lg font-light">{a.title}{a.year ? `, ${a.year}` : ""}</p>

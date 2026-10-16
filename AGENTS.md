@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Rules
+- Exhibition calls are admin-managed database rows; public home loaders read only published calls through a publishable server client, while admin writes and private image uploads are role-guarded by RLS. Calls are separate from jury selections; submissions store the selected call ID to preserve exhibition attribution.
 - Submission price is computed by DB trigger from artwork count (`submission_price_cents`), mirrored in `src/lib/pricing.ts`; never trust client amounts.
 - Artwork images live in a private bucket; public access is granted by storage RLS only for accepted artworks, read via signed URLs.
 - Admin = row in `user_roles`; the first signed-up user is auto-made admin by trigger.

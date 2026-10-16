@@ -1,8 +1,8 @@
 import { Fragment } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Reveal, Countdown } from "@/components/motion";
+import { Reveal } from "@/components/motion";
 import { Button } from "@/components/ui/button";
-import { formatUsd, BASE_FEE_CENTS, EXTRA_IMAGE_CENTS, INCLUDED_IMAGES } from "@/lib/pricing";
+import { ExhibitionCalls, exhibitionCallsOptions } from "@/components/ExhibitionCalls";
 import { StudioSection } from "@/components/StudioSection";
 import { FeaturedArtistSection } from "@/components/FeaturedArtistSection";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -11,9 +11,9 @@ import { currentFeaturedArtist } from "@/lib/editorial-artists";
 import { ForCollectors } from "@/components/ForCollectors";
 import { ArtworkDiscovery } from "@/components/ArtworkDiscovery";
 import hero from "@/assets/gallery-hero.jpg";
-import callArtwork from "@/assets/category-painting.jpg";
 
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(exhibitionCallsOptions),
   head: () => ({
     meta: [
       { title: "iArtLink — Art Connects · Discover & Collect Emerging Art" },
@@ -46,7 +46,7 @@ function Index() {
         <Mission />
         <StudioSection />
       </section>
-      <div data-section-anchor><CurrentCall /></div>
+      <ExhibitionCalls />
       <div data-section-anchor><Agreement /></div>
       <SectionNav />
     </main>
@@ -75,9 +75,6 @@ function Hero() {
   );
 }
 
-// Placeholder deadline until the real one is provided.
-const DEADLINE = new Date("2026-11-30T23:59:59Z");
-
 function AwardsMarquee() {
   const outlets: { name: string; cls: string }[] = [
     { name: "Art in America", cls: "font-light italic tracking-wide" },
@@ -105,41 +102,6 @@ function AwardsMarquee() {
         ))}
       </div>
     </div>
-  );
-}
-
-function CurrentCall() {
-  return (
-    <section className="home-chapter bg-foreground py-20 text-background md:py-28">
-      <div className="mx-auto grid w-full max-w-6xl gap-14 px-6 lg:grid-cols-2 lg:items-center">
-        <div>
-          <p className="section-label section-label-inverse">Now accepting entries</p>
-          <h2 className="section-heading mt-3">Contemporary Abstraction</h2>
-          <p className="mt-6 max-w-lg font-serif text-3xl leading-tight text-gold">Your perspective. A new audience.</p>
-          <p className="mt-5 max-w-lg leading-relaxed opacity-80">
-            Give art lovers something they haven’t seen before. Share your work with our jury for the opportunity to join an exhibition of emerging and established artists, and connect with collectors who value an original point of view.
-          </p>
-          <div className="mt-8 grid gap-5 border-y border-background/20 py-6 sm:grid-cols-3">
-            <div><h3 className="font-serif text-2xl text-gold">Selected by a jury</h3><p className="mt-2 text-sm leading-relaxed opacity-80">An exhibition built around exceptional work.</p></div>
-            <div><h3 className="font-serif text-2xl text-gold">Celebrate your work</h3><p className="mt-2 text-sm leading-relaxed opacity-80">Best of Show and Merit Award recognition.</p></div>
-            <div><h3 className="font-serif text-2xl text-gold">Connect directly</h3><p className="mt-2 text-sm leading-relaxed opacity-80">Meet art lovers. No sales commission.</p></div>
-          </div>
-          <p className="mt-6 opacity-80">
-            Entry is {formatUsd(BASE_FEE_CENTS)} for up to {INCLUDED_IMAGES} works, {formatUsd(EXTRA_IMAGE_CENTS)} for each additional image.
-          </p>
-          <Button asChild size="lg" className="btn-cta mt-6"><Link to="/submit">Apply now</Link></Button>
-          <p className="mt-4 text-sm opacity-70">New juried exhibitions every two weeks.</p>
-        </div>
-        <div>
-          <figure className="mb-8">
-            <img src={callArtwork} alt="Illustrative abstract painting with expressive color and gestural marks" width={1024} height={1024} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-            <figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-xs opacity-70"><span>Contemporary Abstraction</span><span>Illustrative artwork · not a competition entry</span></figcaption>
-          </figure>
-          <p className="section-label section-label-inverse mb-4">Submission deadline</p>
-          <Reveal><Countdown to={DEADLINE} /></Reveal>
-        </div>
-      </div>
-    </section>
   );
 }
 

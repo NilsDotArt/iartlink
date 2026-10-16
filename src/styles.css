@@ -179,6 +179,9 @@
 .home-opening { display: grid; grid-template-rows: auto 1fr auto; min-height: 100svh; }
 .home-hero { min-height: 600px; height: 100%; }
 .home-chapter { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; }
+.call-countdown > div > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+.call-countdown .tabular-nums { font-size: 2.5rem; }
+@media (min-width: 768px) { .call-countdown .tabular-nums { font-size: 3.75rem; } }
 .btn-cta { background-color: var(--color-gold); color: #fff; box-shadow: none; border-radius: 9999px; padding-inline: 1.75rem; font-weight: 600; letter-spacing: 0.02em; }
 .btn-cta:hover, .btn-cta:active { background-color: #fff; color: var(--color-foreground); }
 .btn-cta.btn-cta-on-white:hover, .btn-cta.btn-cta-on-white:active { background-color: var(--color-foreground); color: #fff; }

@@ -64,6 +64,13 @@
       "when": 1792105629939,
       "tag": "0008_artist_portraits",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1792186312833,
+      "tag": "0009_juried_exhibition_calls",
+      "breakpoints": true
     }
   ]
 }

@@ -1,3 +1,4 @@
+- [x] Add admin exhibition-call CMS and dynamic home calls, including figurative exhibition two weeks later
 - [x] Entry fee products added to Stripe ($20 entry, $5 per extra image)
 - [x] Restore gallery-photo hero, rename sign-in link, and expand discovery to ten larger category thumbnails below the banner
 - [x] Simplify main/footer navigation and add For Artists destination
