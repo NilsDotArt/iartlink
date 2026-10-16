@@ -4,7 +4,7 @@ import { Reveal } from "@/components/motion";
 
 const points = [
   { t: "Discover early", d: "Find emerging artists before the wider market does — every work is selected by our jury." },
-  { t: "Buy direct", d: "Contact the artist directly. IAS takes no sales commission, so your money goes to the artist." },
+  { t: "Buy direct", d: "Contact the artist directly. iArtLink takes no sales commission, so your money goes to the artist." },
   { t: "Browse your way", d: "Filter the gallery by price range, medium and collection to find work that fits your space." },
 ];
 

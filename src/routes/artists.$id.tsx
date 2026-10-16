@@ -8,10 +8,10 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/artists/$id")({
   head: () => ({
     meta: [
-      { title: "Artist Portfolio — International Art Showcase" },
-      { name: "description", content: "A juried artist portfolio on International Art Showcase. Contact the artist directly to buy." },
-      { property: "og:title", content: "Artist Portfolio — International Art Showcase" },
-      { property: "og:description", content: "A juried artist portfolio on International Art Showcase." },
+      { title: "Artist Portfolio — iArtLink" },
+      { name: "description", content: "A juried artist portfolio on iArtLink. Contact the artist directly to buy." },
+      { property: "og:title", content: "Artist Portfolio — iArtLink" },
+      { property: "og:description", content: "A juried artist portfolio on iArtLink." },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -27,7 +27,7 @@ function ArtistPage() {
   if (isLoading) return <main className="mx-auto max-w-6xl px-6 py-16 text-muted-foreground">Loading…</main>;
   const p = data?.profile;
   if (!p) return <main className="mx-auto max-w-6xl px-6 py-16 text-muted-foreground">This portfolio isn't available. <Link to="/artists" className="underline">Browse artists</Link></main>;
-  const contact = p.contact_email || "info@internationalartshowcase.com";
+  const contact = p.contact_email || "info@iartlink.com";
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
       <p className="section-label">Artist portfolio{p.location ? ` · ${p.location}` : ""}</p>

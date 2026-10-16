@@ -12,9 +12,9 @@ import { PortfolioReview } from "@/components/PortfolioReview";
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
-      { title: "Jury Admin — International Art Showcase" },
+      { title: "Jury Admin — iArtLink" },
       { name: "description", content: "Review submissions and select the exhibition and winners." },
-      { property: "og:title", content: "Jury Admin — International Art Showcase" },
+      { property: "og:title", content: "Jury Admin — iArtLink" },
       { property: "og:description", content: "Review submissions and select the exhibition and winners." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

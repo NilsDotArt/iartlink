@@ -19,10 +19,10 @@ import { MemberNav } from "@/components/membership/MemberNav";
 export const Route = createFileRoute("/_authenticated/portfolio")({
   head: () => ({
     meta: [
-      { title: "My Portfolio — International Art Showcase" },
-      { name: "description", content: "Apply for a juried artist portfolio and list your work in the IAS marketplace." },
-      { property: "og:title", content: "My Portfolio — International Art Showcase" },
-      { property: "og:description", content: "Apply for a juried artist portfolio and list your work in the IAS marketplace." },
+      { title: "My Portfolio — iArtLink" },
+      { name: "description", content: "Apply for a juried artist portfolio and list your work in the iArtLink marketplace." },
+      { property: "og:title", content: "My Portfolio — iArtLink" },
+      { property: "og:description", content: "Apply for a juried artist portfolio and list your work in the iArtLink marketplace." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -110,7 +110,7 @@ function PortfolioPage() {
       <p className="section-label">Portfolio & marketplace</p>
       <h1 className="section-heading mt-3">My portfolio</h1>
       <p className="mt-4 text-muted-foreground">
-        List your work for collectors — no exhibition entry needed. IAS is a juried environment, so every portfolio is reviewed before it goes public. Buyers contact you directly; we take no commission.
+        List your work for collectors — no exhibition entry needed. iArtLink is a juried environment, so every portfolio is reviewed before it goes public. Buyers contact you directly; we take no commission.
       </p>
       <div className="mt-6 border-y border-border py-5"><p>{q.data?.works.length ?? 0} / {portfolioLimit(level)} artworks · {level===2?"Studio":level===1?"Portfolio":"Starter"}</p><Link to="/artist-membership" className="mt-2 inline-block text-sm underline">Membership options</Link>{level>=1&&<Link to="/portfolio-insights" className="ml-5 text-sm underline">Visitor insights</Link>}{level>=2&&<Link to="/portfolio-export" className="ml-5 text-sm underline">Download portfolio</Link>}</div>
       {profile && (

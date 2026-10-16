@@ -4,9 +4,9 @@ import { BASE_FEE_CENTS, EXTRA_IMAGE_CENTS, INCLUDED_IMAGES, formatUsd } from "@
 
 export const Route = createFileRoute("/for-artists")({
   head: () => ({ meta: [
-    { title: "For Artists — International Art Showcase" },
+    { title: "For Artists — iArtLink" },
     { name: "description", content: "Apply for a juried artist portfolio or enter our bi-weekly exhibitions. Connect your work with art lovers and collectors worldwide." },
-    { property: "og:title", content: "For Artists — International Art Showcase" },
+    { property: "og:title", content: "For Artists — iArtLink" },
     { property: "og:description", content: "Juried portfolios and bi-weekly exhibitions for emerging and established artists." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
@@ -22,7 +22,7 @@ function ForArtists() {
     <div className="mt-16 grid gap-12 md:grid-cols-2">
       <section className="border-t border-border pt-6">
         <h2 className="text-3xl">Your artist portfolio</h2>
-        <p className="mt-4 text-muted-foreground">Apply for a jury-approved portfolio without entering an exhibition. Share your story, showcase your work and let collectors contact you directly. IAS takes no sales commission.</p>
+        <p className="mt-4 text-muted-foreground">Apply for a jury-approved portfolio without entering an exhibition. Share your story, showcase your work and let collectors contact you directly. iArtLink takes no sales commission.</p>
         <Button asChild size="lg" className="btn-cta mt-8"><Link to="/portfolio">Create your portfolio</Link></Button>
       </section>
       <section className="border-t border-border pt-6">

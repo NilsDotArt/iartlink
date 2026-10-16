@@ -11,9 +11,9 @@ import type { ArtistFeature } from "@/lib/artist-features";
 export const Route = createFileRoute("/featured-artists")({
   head: () => ({
     meta: [
-      { title: "Featured Artists — International Art Showcase" },
+      { title: "Featured Artists — iArtLink" },
        { name: "description", content: "Discover Ryan Hewett, our current featured artist, and explore artist collections and juried exhibition winners." },
-      { property: "og:title", content: "Featured Artists — International Art Showcase" },
+      { property: "og:title", content: "Featured Artists — iArtLink" },
        { property: "og:description", content: "Discover Ryan Hewett, our current featured artist, and explore artist collections and juried exhibition winners." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

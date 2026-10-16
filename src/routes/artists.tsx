@@ -13,9 +13,9 @@ export const Route = createFileRoute("/artists")({
   }),
   head: () => ({
     meta: [
-      { title: "Artists & Marketplace — International Art Showcase" },
+      { title: "Artists & Marketplace — iArtLink" },
       { name: "description", content: "Browse juried artist portfolios and buy original art directly from the artists, commission-free." },
-      { property: "og:title", content: "Artists & Marketplace — International Art Showcase" },
+      { property: "og:title", content: "Artists & Marketplace — iArtLink" },
       { property: "og:description", content: "Browse juried artist portfolios and buy original art directly from the artists." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -50,7 +50,7 @@ function Marketplace() {
       <p className="section-label">Artists & Marketplace</p>
       <h1 className="section-heading mt-3">Juried artist portfolios</h1>
       <p className="mt-4 max-w-2xl text-muted-foreground">
-        Every artist here was accepted by our jury. Buy directly from the artist — IAS takes no commission.
+        Every artist here was accepted by our jury. Buy directly from the artist — iArtLink takes no commission.
       </p>
       {!!data?.profiles.length && (
         <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2">

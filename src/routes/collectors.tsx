@@ -4,10 +4,10 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/collectors")({
   head: () => ({
     meta: [
-      { title: "For Collectors — International Art Showcase" },
-      { name: "description", content: "Why collect emerging art, and how to buy original work directly from IAS artists without commission." },
-      { property: "og:title", content: "For Collectors — International Art Showcase" },
-      { property: "og:description", content: "Why collect emerging art, and how to buy original work directly from IAS artists." },
+      { title: "For Collectors — iArtLink" },
+      { name: "description", content: "Why collect emerging art, and how to buy original work directly from iArtLink artists without commission." },
+      { property: "og:title", content: "For Collectors — iArtLink" },
+      { property: "og:description", content: "Why collect emerging art, and how to buy original work directly from iArtLink artists." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -24,7 +24,7 @@ const reasons = [
 const steps = [
   ["Browse", "Explore the gallery and filter by price, medium or collection."],
   ["Inquire", "Click “Inquire about this work” and we put you in touch with the artist."],
-  ["Buy direct", "Agree price and shipping with the artist. IAS takes no commission."],
+  ["Buy direct", "Agree price and shipping with the artist. iArtLink takes no commission."],
 ];
 
 function Collectors() {
