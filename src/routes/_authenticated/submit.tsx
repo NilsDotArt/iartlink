@@ -130,7 +130,7 @@ function SubmitPage() {
       <PaymentTestModeBanner />
       <p className="eyebrow">Call for entries</p>
       <h1 className="mt-2 text-6xl">Submit your work</h1>
-      <p className="mt-4 text-muted-foreground">$20 covers up to 3 images. Each additional image is $5.</p>
+      <p className="mt-4 text-muted-foreground">$20 covers up to 4 images. Each additional image is $5.</p>
 
       <form onSubmit={submit} className="mt-12 space-y-10">
         <div className="space-y-2"><Label htmlFor="entry-exhibition">Juried exhibition</Label><select id="entry-exhibition" required className="w-full rounded-md border border-input bg-background px-3 py-2" value={callId} onChange={(event) => setSelectedCall(event.target.value)}><option value="">Choose an exhibition</option>{calls.map((call) => <option key={call.id} value={call.id}>{call.name}</option>)}</select>{!calls.length && !callsQuery.isPending && <p className="text-sm text-muted-foreground">There are no open exhibition calls right now.</p>}</div>

@@ -71,6 +71,13 @@
       "when": 1792186312833,
       "tag": "0009_juried_exhibition_calls",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1792186668604,
+      "tag": "0010_lov_database_migration",
+      "breakpoints": true
     }
   ]
 }
