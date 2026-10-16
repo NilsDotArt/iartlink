@@ -179,7 +179,7 @@ function Mission() {
       <div className="grid gap-12 md:grid-cols-3">
         {items.map((i, n) => (
           <Reveal key={i.t} delay={n * 120} className="border-t border-border pt-6">
-            <h2 className="section-heading">{i.t}</h2>
+            <h2 className="section-heading section-heading-tight">{i.t}</h2>
             <p className="mt-3 text-sm text-muted-foreground">{i.d}</p>
           </Reveal>
         ))}

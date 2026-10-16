@@ -197,6 +197,8 @@
 .featured-slideshow-stage { height: min(65svh, 720px); min-height: 420px; }
 .home-hero-title { font-family: var(--font-serif); font-size: 3rem; line-height: 0.98; letter-spacing: 0.05em; text-transform: uppercase; }
 @media (min-width: 768px) { .section-heading { font-size: 3rem; } .section-label { font-size: 1.375rem; } }
+.section-heading-tight { font-size: 1.75rem; }
+@media (min-width: 768px) { .section-heading-tight { font-size: 2.25rem; } }
 @container (max-aspect-ratio: 6/5) {
   .home-hero-image { height: 52cqw; transform: none; }
   .home-hero-layout { display: flex; flex-direction: column; justify-content: center; padding: calc(52cqw + 40px) 48px 48px; }
