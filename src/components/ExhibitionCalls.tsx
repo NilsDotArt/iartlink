@@ -7,7 +7,8 @@ import { Countdown } from '@/components/motion';
 import { Button } from '@/components/ui/button';
 import { formatUsd, BASE_FEE_CENTS, INCLUDED_IMAGES, EXTRA_IMAGE_CENTS } from '@/lib/pricing';
 import abstraction from '@/assets/category-painting.jpg';
-import figurative from '@/assets/call-figurative.jpg';
+import figurativeAsset from '@/assets/call-figurative.jpg.asset.json';
+const figurative = figurativeAsset.url;
 
 export const exhibitionCallsOptions = queryOptions({ queryKey: CALLS_QUERY_KEY, queryFn: () => listExhibitionCalls(), staleTime: 60000 });
 
