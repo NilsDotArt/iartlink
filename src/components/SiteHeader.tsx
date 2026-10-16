@@ -33,7 +33,7 @@ export function SiteHeader() {
                 <DropdownMenuItem asChild><Link to="/room-preview">Room Preview</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild><Link to="/member-services">Member Services</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild><Link to="/billing">Membership & Billing</Link></DropdownMenuItem>
-                {isAdmin && <DropdownMenuItem asChild><Link to="/admin">Admin</Link></DropdownMenuItem>}
+                {isAdmin && <DropdownMenuItem asChild><Link to="/admin">Jury & Exhibition CMS</Link></DropdownMenuItem>}
                 {isAdmin && <DropdownMenuItem asChild><Link to="/member-admin">Member Requests</Link></DropdownMenuItem>}
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onSelect={() => { void supabase.auth.signOut(); }}>Sign out</DropdownMenuItem>
