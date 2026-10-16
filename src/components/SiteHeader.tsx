@@ -59,14 +59,12 @@ export function SiteFooter() {
             {footerLeftLinks.map((item) => <Link key={item.to} to={item.to} className={footerLink}>{item.label}</Link>)}
           </nav>
           <Link to="/" aria-label="iArtLink home" className="order-1 justify-self-center md:order-2">
-            <img src={logoSq.url} alt="iArtLink — Art connects" width={1254} height={1254} className="h-52 w-auto md:h-64" />
+            <img src={logoSq.url} alt="iArtLink — Art connects" width={1254} height={1254} className="h-36 w-auto md:h-44" />
           </Link>
-          <div className="order-3 flex flex-col items-center gap-12 md:items-start md:pl-6">
-            <nav aria-label="Footer account navigation" className="flex flex-col items-center gap-5 md:items-start">
-              {footerRightLinks.map((item) => <Link key={item.to} to={item.to} className={footerLink}>{item.label}</Link>)}
-            </nav>
-            <p className="text-xs tracking-wide text-muted-foreground">© {year} iArtLink — Art connects. All rights reserved.</p>
-          </div>
+          <nav aria-label="Footer account navigation" className="order-3 flex flex-col items-center gap-5 md:items-start md:pl-6">
+            {footerRightLinks.map((item) => <Link key={item.to} to={item.to} className={footerLink}>{item.label}</Link>)}
+            <p className="text-sm text-muted-foreground">© {year} iArtLink. All rights reserved.</p>
+          </nav>
         </div>
       </div>
     </footer>
