@@ -10,7 +10,8 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { CALLS_QUERY_KEY, localDateInput, twoWeeksLater, type ExhibitionCall } from '@/lib/exhibition-calls';
 import abstraction from '@/assets/category-painting.jpg';
-import figurative from '@/assets/call-figurative.jpg';
+import figurativeAsset from '@/assets/call-figurative.jpg.asset.json';
+const figurative = figurativeAsset.url;
 
 type Draft = { id?: string; name: string; description: string; image_path: string; submission_deadline: string; starts_at: string; is_published: boolean };
 
