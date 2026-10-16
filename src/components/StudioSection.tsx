@@ -13,7 +13,7 @@ export function StudioSection() {
         <h2 className="section-heading mt-3">Great art. Real connections.</h2>
         <p className="mt-7 text-lg leading-relaxed">Meet the artists behind the work you love. Our exhibitions and approved portfolios bring emerging and established artists together with curious art lovers and collectors.</p>
         <p className="mt-5 text-lg leading-relaxed">Connect directly with the artist to ask about a work or make it yours. We take no sales commission — supporting artists and making collecting more personal.</p>
-        <div className="mt-8 flex flex-wrap gap-3"><Button asChild size="lg" className="btn-cta"><Link to="/collectors">Explore the gallery</Link></Button><Button asChild size="lg" className="btn-cta"><Link to="/for-artists">For Artists</Link></Button></div>
+        <div className="mt-8 flex flex-wrap gap-3"><Button asChild size="lg" className="btn-cta"><Link to="/collectors">Explore the gallery</Link></Button><Button asChild size="lg" className="btn-cta"><Link to="/artists">Browse artist portfolios</Link></Button></div>
       </Reveal>
     </div>
   </div>;
