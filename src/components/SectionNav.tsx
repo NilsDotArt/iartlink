@@ -36,7 +36,7 @@ export function SectionNav() {
       type="button"
       onClick={goNext}
       aria-label="Go to next section"
-      className={`btn-cta px-0! fixed bottom-28 right-6 z-40 flex size-12 items-center justify-center rounded-full shadow-frame transition-opacity duration-300 ${
+      className={`btn-cta px-0! fixed bottom-28 right-6 z-40 hidden size-12 items-center justify-center rounded-full shadow-frame transition-opacity duration-300 md:flex ${
         hidden ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
