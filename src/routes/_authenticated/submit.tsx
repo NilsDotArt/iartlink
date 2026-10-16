@@ -18,6 +18,7 @@ import { CategoryFields } from "@/components/CategoryFields";
 import { blankCategories, type ArtCategories } from "@/lib/art-categories";
 import { exhibitionCallsOptions } from "@/components/ExhibitionCalls";
 import { currentCalls } from "@/lib/exhibition-calls";
+import { Reveal } from "@/components/motion";
 
 export const Route = createFileRoute("/_authenticated/submit")({
   validateSearch: (search: Record<string, unknown>): { session_id?: string; call?: string } => {
@@ -132,6 +133,8 @@ function SubmitPage() {
       <h1 className="mt-2 text-6xl">Submit your work</h1>
       <p className="mt-4 text-muted-foreground">$20 covers up to 4 images. Each additional image is $5.</p>
 
+      <Agreement />
+
       <form onSubmit={submit} className="mt-12 space-y-10">
         <div className="space-y-2"><Label htmlFor="entry-exhibition">Juried exhibition</Label><select id="entry-exhibition" required className="w-full rounded-md border border-input bg-background px-3 py-2" value={callId} onChange={(event) => setSelectedCall(event.target.value)}><option value="">Choose an exhibition</option>{calls.map((call) => <option key={call.id} value={call.id}>{call.name}</option>)}</select>{!calls.length && !callsQuery.isPending && <p className="text-sm text-muted-foreground">There are no open exhibition calls right now.</p>}</div>
         <section className="space-y-5">
@@ -216,5 +219,31 @@ function SubmitPage() {
         </section>
       )}
     </main>
+  );
+}
+
+const agreementTerms = [
+  "The exhibition is a juried competition — not all work submitted will be selected into the show.",
+  "If selected, iArtLink may use images of your submitted artwork on its website and for promotional purposes.",
+  "Artists retain all copyrights of the images they submit.",
+  "Each selected work is shown with your name, title, year, dimensions, medium and your website or email, so buyers can contact you directly.",
+  "Entry fees are non-refundable.",
+];
+
+function Agreement() {
+  return (
+    <section className="mt-16">
+      <Reveal><p className="section-label">Before you apply</p><h2 className="section-heading mt-3">The agreement</h2></Reveal>
+      <div className="mt-8 grid gap-x-12 gap-y-6 md:grid-cols-2">
+        {agreementTerms.map((t, i) => (
+          <Reveal key={i} delay={i * 60}>
+            <div className="flex gap-5 border-t border-border pt-4">
+              <span className="text-2xl font-light text-gold">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-sm text-muted-foreground">{t}</span>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
   );
 }

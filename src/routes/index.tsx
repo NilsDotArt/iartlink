@@ -47,7 +47,6 @@ function Index() {
         <StudioSection />
       </section>
       <ExhibitionCalls />
-      <div data-section-anchor><Agreement /></div>
       <SectionNav />
     </main>
   );
@@ -102,31 +101,6 @@ function AwardsMarquee() {
         ))}
       </div>
     </div>
-  );
-}
-
-function Agreement() {
-  const terms = [
-    "The exhibition is a juried competition — not all work submitted will be selected into the show.",
-    "If selected, iArtLink may use images of your submitted artwork on its website and for promotional purposes.",
-    "Artists retain all copyrights of the images they submit.",
-    "Each selected work is shown with your name, title, year, dimensions, medium and your website or email, so buyers can contact you directly.",
-    "Entry fees are non-refundable.",
-  ];
-  return (
-    <section className="home-chapter mx-auto w-full max-w-6xl px-6 py-20 md:py-24">
-      <Reveal><p className="section-label">Before you apply</p><h2 className="section-heading mt-3">The agreement</h2></Reveal>
-      <div className="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2">
-        {terms.map((t, i) => (
-          <Reveal key={i} delay={i * 80}>
-            <div className="flex gap-5 border-t border-border pt-5">
-              <span className="font-serif text-3xl font-light text-gold">{String(i + 1).padStart(2, "0")}</span>
-              <span className="text-muted-foreground">{t}</span>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-    </section>
   );
 }
 
