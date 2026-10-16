@@ -172,7 +172,7 @@ function Mission() {
   const items = [
     { t: "Our Mission", d: "We connect art lovers and collectors with emerging and established artists, helping exceptional work find an appreciative audience." },
     { t: "Online Gallery", d: "Explore original work selected by our jury, discover your next favourite artist and connect directly with the person who made it." },
-    { t: "Featured Artists", d: "Meet inspiring artists and explore their work, including the Best of Show and Merit Award winners of our exhibitions." },
+    { t: "Juried Exhibitions", d: "Meet inspiring artists and explore their work, including the Best of Show and Merit Award winners of our exhibitions." },
   ];
   return (
     <div className="mx-auto w-full max-w-6xl px-6 py-10 md:py-12">
