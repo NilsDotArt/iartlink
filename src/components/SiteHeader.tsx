@@ -50,8 +50,8 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-studio-surround">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 py-14 text-center">
-        <div className="flex flex-col items-center"><Link to="/" aria-label="iArtLink home"><img src={logoSq.url} alt="iArtLink — Art connects" width={1254} height={1254} className="h-40 w-auto" /></Link><p className="mt-2 max-w-xs text-sm text-muted-foreground">Connecting art lovers, collectors and artists. Home of the International Art Showcase juried exhibitions.</p></div>
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-12 px-6 py-16 text-center">
+        <Link to="/" aria-label="iArtLink home"><img src={logoSq.url} alt="iArtLink — Art connects" width={1254} height={1254} className="h-40 w-auto" /></Link>
         <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-x-8 gap-y-4">
           {footerNavigation.map((item) => <Link key={item.to} to={item.to} className="text-sm text-muted-foreground transition-colors hover:text-foreground">{item.label}</Link>)}
         </nav>
