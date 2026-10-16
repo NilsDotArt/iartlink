@@ -17,7 +17,7 @@ export function SiteHeader() {
     <header className="border-b border-border">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5">
         <Link to="/" aria-label="iArtLink home" className="shrink-0">
-          <img src={logoH.url} alt="iArtLink — Art connects" width={1983} height={700} className="h-14 w-auto md:h-16" />
+          <img src={logoH.url} alt="iArtLink — Art connects" width={1983} height={700} className="h-11 w-auto md:h-13" />
         </Link>
         <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-x-5 gap-y-4">
           {mainNavigation.map((item) => item.to === "/collectors" || item.to === "/for-artists" ? <DropdownMenu key={item.to}><DropdownMenuTrigger asChild><Button variant="ghost" className={link}>{item.label}<ChevronDown /></Button></DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem asChild><Link to={item.to}>Overview</Link></DropdownMenuItem><DropdownMenuItem asChild><Link to={item.to === "/collectors" ? "/collector-membership" : "/artist-membership"}>Membership plans</Link></DropdownMenuItem><DropdownMenuItem asChild><Link to={item.to === "/collectors" ? "/my-galleries" : "/portfolio"}>{item.to === "/collectors" ? "My galleries" : "My portfolio"}</Link></DropdownMenuItem><DropdownMenuItem asChild><Link to={item.to === "/collectors" ? "/exhibition" : "/submit"}>{item.to === "/collectors" ? "Discover art" : "Enter an exhibition"}</Link></DropdownMenuItem></DropdownMenuContent></DropdownMenu> : <Link key={item.to} to={item.to} className={link} activeOptions={{ exact: true }} activeProps={active}>{item.label}</Link>)}
