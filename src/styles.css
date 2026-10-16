@@ -207,7 +207,7 @@
   .home-hero-layout { display: flex; flex-direction: column; justify-content: center; padding: calc(52cqw + 40px) 48px 48px; }
   .home-hero-label { position: static; transform: none; text-align: left; white-space: normal; }
   .home-hero-content { position: static; width: 100%; max-width: 30rem; margin-top: 24px; }
-  .home-hero-submit { position: static; margin-top: 32px; }
+  .home-hero-submit { position: static; margin-top: 32px; width: auto; }
 }
 @media (max-width: 767px) {
   .home-studio-chapter { padding-bottom: 24px; }
@@ -217,7 +217,7 @@
   .home-hero-layout { display: block; padding: 330px 24px 48px; }
   .home-hero-label { position: static; transform: none; white-space: normal; text-align: left; font-size: 1.5rem; }
   .home-hero-content { position: static; margin-top: 24px; width: 100%; max-width: 30rem; }
-  .home-hero-submit { position: static; margin-top: 32px; }
+  .home-hero-submit { position: static; margin-top: 32px; width: auto; }
   .home-hero-title { font-size: 2.75rem; }
   .featured-slideshow-stage { height: 56svh; min-height: 320px; }
 }
