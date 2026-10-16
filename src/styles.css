@@ -179,7 +179,7 @@
 .home-opening { display: grid; grid-template-rows: auto 1fr auto; min-height: 100svh; }
 .home-hero { min-height: 600px; height: 100%; }
 .home-chapter { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; }
-.btn-cta { background-color: var(--color-gold); color: #fff; box-shadow: none; }
+.btn-cta { background-color: var(--color-gold); color: #fff; box-shadow: none; border-radius: 9999px; padding-inline: 1.75rem; font-weight: 600; letter-spacing: 0.02em; }
 .btn-cta:hover, .btn-cta:active { background-color: #fff; color: var(--color-foreground); }
 .btn-cta.btn-cta-on-white:hover, .btn-cta.btn-cta-on-white:active { background-color: var(--color-foreground); color: #fff; }
 .btn-cta.btn-cta-on-white:focus-visible { outline-color: var(--color-foreground); }

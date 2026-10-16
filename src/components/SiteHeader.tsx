@@ -50,9 +50,9 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-studio-surround">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-[1fr_2fr]">
-        <div className="flex flex-col items-center text-center md:items-start md:text-left"><Link to="/" aria-label="iArtLink home"><img src={logoSq.url} alt="iArtLink — Art connects" width={1254} height={1254} loading="lazy" className="size-40 mix-blend-multiply" /></Link><p className="mt-2 max-w-xs text-sm text-muted-foreground">Connecting art lovers, collectors and artists. Home of the International Art Showcase juried exhibitions.</p></div>
-        <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-8 gap-y-4 self-start sm:grid-cols-3">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 py-14 text-center">
+        <div className="flex flex-col items-center"><Link to="/" aria-label="iArtLink home"><img src={logoSq.url} alt="iArtLink — Art connects" width={1254} height={1254} loading="lazy" className="size-40 mix-blend-multiply" /></Link><p className="mt-2 max-w-xs text-sm text-muted-foreground">Connecting art lovers, collectors and artists. Home of the International Art Showcase juried exhibitions.</p></div>
+        <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-x-8 gap-y-4">
           {footerNavigation.map((item) => <Link key={item.to} to={item.to} className="text-sm text-muted-foreground transition-colors hover:text-foreground">{item.label}</Link>)}
         </nav>
       </div>
