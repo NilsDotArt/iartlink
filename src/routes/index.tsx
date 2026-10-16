@@ -10,7 +10,6 @@ import { currentFeaturedArtist } from "@/lib/editorial-artists";
 import { ForCollectors } from "@/components/ForCollectors";
 import { ArtworkDiscovery } from "@/components/ArtworkDiscovery";
 import hero from "@/assets/gallery-hero.jpg";
-import iartDot from "@/assets/iart-dot.png";
 import callArtwork from "@/assets/category-painting.jpg";
 
 export const Route = createFileRoute("/")({
@@ -60,13 +59,13 @@ function Hero() {
       <div className="home-hero-layout relative h-full">
         <p className="home-hero-label font-medium uppercase text-gold-ink">Where art lovers &amp; artists connect</p>
         <div className="home-hero-content">
-          <h1 className="home-hero-title animate-rise"><span className="font-extrabold"><span className="iart-i"><img src={iartDot} alt="" aria-hidden="true" />{"ı"}</span>Art</span><span className="font-light">Link</span></h1><p className="animate-rise mt-3 text-sm font-medium uppercase tracking-[0.35em]">Art connects</p>
-          <p className="animate-rise mt-6 text-lg text-gold-ink">Discover and collect exciting work by emerging artists — and enter the International Art Showcase, our juried exhibitions.</p>
-        </div>
-        <div className="home-hero-submit animate-rise">
-          <div className="flex flex-wrap gap-3">
-            <Button asChild size="lg" className="btn-cta"><Link to="/collectors">For Collectors</Link></Button>
-            <Button asChild size="lg" className="btn-cta"><Link to="/for-artists">For Artists</Link></Button>
+          <h1 className="home-hero-title animate-rise"><span className="block font-extrabold">Art</span><span className="block font-light">Connects</span></h1>
+          <p className="animate-rise mt-6 text-lg text-gold-ink">iArtLink brings art lovers and artists into the same conversation. Discover original work by emerging and established artists, meet the people who made it, and collect directly — no gallery in between.</p>
+          <div className="home-hero-submit animate-rise">
+            <div className="flex flex-wrap gap-3">
+              <Button asChild size="lg" className="btn-cta"><Link to="/collectors">For Collectors</Link></Button>
+              <Button asChild size="lg" className="btn-cta"><Link to="/for-artists">For Artists</Link></Button>
+            </div>
           </div>
         </div>
       </div>
