@@ -78,6 +78,13 @@
       "when": 1792186668604,
       "tag": "0010_lov_database_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1792188104979,
+      "tag": "0011_fix_call_images_read_policy",
+      "breakpoints": true
     }
   ]
 }
