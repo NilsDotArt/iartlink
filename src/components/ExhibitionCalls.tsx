@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router';
 import { useSuspenseQuery, queryOptions } from '@tanstack/react-query';
 import { listExhibitionCalls } from '@/utils/exhibition-calls.functions';
 import { currentCalls, CALLS_QUERY_KEY } from '@/lib/exhibition-calls';
-import { Reveal, Countdown } from '@/components/motion';
+import { Countdown } from '@/components/motion';
 import { Button } from '@/components/ui/button';
 import { formatUsd, BASE_FEE_CENTS, INCLUDED_IMAGES, EXTRA_IMAGE_CENTS } from '@/lib/pricing';
 import abstraction from '@/assets/category-painting.jpg';
@@ -35,12 +35,12 @@ export function ExhibitionCalls() {
         </div>
         <div>
           <figure className="mb-8">
-            <img src={call.image_url || fallback} alt={call.name} width={1024} height={1024} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+            <img src={call.image_url || fallback} alt={call.name} width={1024} height={1024} loading="lazy" className="aspect-[4/3] w-full object-contain" />
             <figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-xs opacity-70"><span>{call.name}</span><span>{call.image_path ? 'Exhibition call image' : 'Illustrative artwork · not a competition entry'}</span></figcaption>
           </figure>
           <p className={`section-label mb-2 ${inverse ? 'section-label-inverse' : ''}`}>Submission deadline</p>
           <p className="mb-6 text-sm opacity-80"><time dateTime={call.submission_deadline}>{new Date(call.submission_deadline).toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })} UTC</time></p>
-          <div className="call-countdown"><Reveal><Countdown to={new Date(call.submission_deadline)} /></Reveal></div>
+          <div className="call-countdown"><div><Countdown to={new Date(call.submission_deadline)} /></div></div>
         </div>
       </div>
     </section>;
