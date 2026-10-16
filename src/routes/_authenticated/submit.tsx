@@ -238,7 +238,7 @@ function Agreement() {
         {agreementTerms.map((t, i) => (
           <Reveal key={i} delay={i * 60}>
             <div className="flex gap-5 border-t border-border pt-4">
-              <span className="font-serif text-2xl font-light text-gold">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-2xl font-light text-gold">{String(i + 1).padStart(2, "0")}</span>
               <span className="text-sm text-muted-foreground">{t}</span>
             </div>
           </Reveal>
