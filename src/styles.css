@@ -195,7 +195,7 @@
 .home-hero-layout { --scene-unit: max(calc(100cqw / 1348), calc(100cqh / 768)); --scene-scale: calc(var(--scene-unit) * 1.15); --scene-left: calc((100cqw - var(--scene-scale) * 1348) / 2); --scene-top: calc((100cqh - var(--scene-scale) * 768) / 2); }
 .home-hero-image { transform: scale(1.15); }
 .home-hero-label { position: absolute; top: calc(var(--scene-top) + var(--scene-scale) * 180); left: calc(var(--scene-left) + var(--scene-scale) * 640); transform: translateX(-50%); font-size: 1.5rem; line-height: 1.4; white-space: nowrap; text-align: center; }
-.home-hero-content { position: absolute; top: calc(var(--scene-top) + var(--scene-scale) * 274); left: calc(var(--scene-left) + var(--scene-scale) * 320); width: calc(var(--scene-scale) * 220); height: calc(var(--scene-scale) * 164); display: flex; flex-direction: column; }
+.home-hero-content { position: absolute; top: calc(var(--scene-top) + var(--scene-scale) * 274); left: calc(var(--scene-left) + var(--scene-scale) * 320); width: calc(var(--scene-scale) * 220); height: calc(var(--scene-scale) * 211); display: flex; flex-direction: column; }
 .home-hero-submit { margin-top: auto; width: max-content; max-width: none; }
 .featured-slideshow-stage { height: min(65svh, 720px); min-height: 420px; }
 .home-hero-title { font-family: var(--font-serif); font-size: 3rem; line-height: 0.98; letter-spacing: 0.05em; text-transform: uppercase; }
