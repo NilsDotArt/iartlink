@@ -221,3 +221,29 @@ function SubmitPage() {
     </main>
   );
 }
+
+const agreementTerms = [
+  "The exhibition is a juried competition — not all work submitted will be selected into the show.",
+  "If selected, iArtLink may use images of your submitted artwork on its website and for promotional purposes.",
+  "Artists retain all copyrights of the images they submit.",
+  "Each selected work is shown with your name, title, year, dimensions, medium and your website or email, so buyers can contact you directly.",
+  "Entry fees are non-refundable.",
+];
+
+function Agreement() {
+  return (
+    <section className="mt-16">
+      <Reveal><p className="section-label">Before you apply</p><h2 className="section-heading mt-3">The agreement</h2></Reveal>
+      <div className="mt-8 grid gap-x-12 gap-y-6 md:grid-cols-2">
+        {agreementTerms.map((t, i) => (
+          <Reveal key={i} delay={i * 60}>
+            <div className="flex gap-5 border-t border-border pt-4">
+              <span className="font-serif text-2xl font-light text-gold">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-sm text-muted-foreground">{t}</span>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
