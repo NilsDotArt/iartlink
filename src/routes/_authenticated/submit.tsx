@@ -18,6 +18,7 @@ import { CategoryFields } from "@/components/CategoryFields";
 import { blankCategories, type ArtCategories } from "@/lib/art-categories";
 import { exhibitionCallsOptions } from "@/components/ExhibitionCalls";
 import { currentCalls } from "@/lib/exhibition-calls";
+import { Reveal } from "@/components/motion";
 
 export const Route = createFileRoute("/_authenticated/submit")({
   validateSearch: (search: Record<string, unknown>): { session_id?: string; call?: string } => {
