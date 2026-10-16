@@ -1,6 +1,6 @@
 import type { Database } from '@/integrations/supabase/types';
 
-export type ExhibitionCall = Database['public']['Tables']['exhibition_calls']['Row'] & { image_url?: string };
+export type ExhibitionCall = Database['public']['Tables']['exhibition_calls']['Row'] & { image_url?: string | null | undefined };
 export const CALLS_QUERY_KEY = ['exhibition-calls'] as const;
 
 // The nearest open exhibition is current; later exhibitions follow chronologically.
