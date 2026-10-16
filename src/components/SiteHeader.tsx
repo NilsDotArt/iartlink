@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import logoH from "@/assets/iartlink-logo-horizontal.png.asset.json";
-import logoSq from "@/assets/iartlink-logo-square.png.asset.json";
+import logoSqUrl from "@/assets/iartlink-logo-square-clean.png";
+const logoSq = { url: logoSqUrl };
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
