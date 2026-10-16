@@ -97,7 +97,10 @@ function AwardsMarquee() {
     <div className="overflow-hidden border-y border-border bg-background py-5" aria-label="As featured in">
       <div className="animate-marquee flex w-max items-center gap-14 whitespace-nowrap text-2xl text-foreground/70">
         {row.map((o, i) => (
-          <span key={i} className={o.cls} aria-hidden={i >= outlets.length}>{o.name}</span>
+          <Fragment key={i}>
+            <span aria-hidden className="h-8 w-[3px] shrink-0 rounded-full bg-gold" />
+            <span className={o.cls} aria-hidden={i >= outlets.length}>{o.name}</span>
+          </Fragment>
         ))}
       </div>
     </div>
