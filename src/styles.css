@@ -183,6 +183,9 @@
 .btn-cta:hover, .btn-cta:active { background-color: #fff; color: var(--color-foreground); }
 .btn-cta.btn-cta-on-white:hover, .btn-cta.btn-cta-on-white:active { background-color: var(--color-foreground); color: #fff; }
 .btn-cta.btn-cta-on-white:focus-visible { outline-color: var(--color-foreground); }
+.btn-icon-gold { background-color: var(--color-gold); color: #fff; border-color: transparent; box-shadow: none; border-radius: 9999px; }
+.btn-icon-gold:hover, .btn-icon-gold:active { background-color: var(--color-foreground); color: #fff; border-color: transparent; }
+.btn-icon-gold:focus-visible { outline-color: var(--color-foreground); }
 .home-studio-chapter { display: flex; flex-direction: column; min-height: 100svh; background: var(--studio-surround); padding-bottom: 48px; }
 .home-studio-photo { flex: 1; min-height: 680px; }
 .home-hero { container-type: size; }
