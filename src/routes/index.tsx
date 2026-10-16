@@ -59,9 +59,9 @@ function Hero() {
       <div className="home-hero-layout relative h-full">
         <p className="home-hero-label font-medium uppercase text-gold-ink">Where art lovers &amp; artists connect</p>
         <div className="home-hero-content">
-          <h1 className="home-hero-title animate-rise"><span className="font-extrabold">iArt</span><span className="font-light">Link</span></h1>
-          <p className="animate-rise mt-3 text-2xl font-light uppercase tracking-[0.2em] text-gold-ink">Art connects</p>
-          <p className="animate-rise mt-6 text-lg text-gold-ink">iArtLink brings art lovers and artists into the same conversation. Discover original work by emerging and established artists, meet the people who made it, and collect directly — no gallery in between.</p>
+          <h1 className="sr-only">iArtLink — Art connects</h1>
+          <p className="animate-rise text-2xl font-light uppercase tracking-[0.2em] text-gold-ink">Art connects</p>
+          <p className="animate-rise mt-5 text-base leading-relaxed text-gold-ink">iArtLink brings art lovers and artists into the same conversation. Discover original work by emerging and established artists, meet the people who made it, and collect directly — no gallery in between.</p>
           <div className="home-hero-submit animate-rise">
             <div className="flex flex-wrap gap-3">
               <Button asChild size="lg" className="btn-cta"><Link to="/collectors">For Collectors</Link></Button>
