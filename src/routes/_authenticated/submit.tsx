@@ -16,11 +16,13 @@ import { getStripeEnvironment } from "@/lib/stripe";
 import { useEffect } from "react";
 import { CategoryFields } from "@/components/CategoryFields";
 import { blankCategories, type ArtCategories } from "@/lib/art-categories";
+import { exhibitionCallsOptions } from "@/components/ExhibitionCalls";
+import { currentCalls } from "@/lib/exhibition-calls";
 
 export const Route = createFileRoute("/_authenticated/submit")({
-  validateSearch: (search: Record<string, unknown>): { session_id?: string } => {
+  validateSearch: (search: Record<string, unknown>): { session_id?: string; call?: string } => {
     const sid = search['session_id'];
-    return typeof sid === "string" ? { session_id: sid } : {};
+    return { ...(typeof sid === "string" ? { session_id: sid } : {}), ...(typeof search['call'] === 'string' ? { call: search['call'] } : {}) };
   },
   head: () => ({
     meta: [
@@ -46,13 +48,18 @@ function SubmitPage() {
   const [entries, setEntries] = useState<Entry[]>([blank()]);
   const [busy, setBusy] = useState(false);
   const [payingFor, setPayingFor] = useState<string | null>(null);
-  const { session_id: sessionId } = Route.useSearch();
+  const { session_id: sessionId, call: requestedCall } = Route.useSearch();
+  const callsQuery = useQuery(exhibitionCallsOptions);
+  const calls = currentCalls(callsQuery.data ?? [], Date.now());
+  const [selectedCall, setSelectedCall] = useState<string | null>(null);
+  const callId = selectedCall ?? requestedCall ?? calls[0]?.id ?? '';
 
   const mine = useQuery({
     queryKey: ["my-submissions"],
     queryFn: async () => {
       const { data: u } = await supabase.auth.getUser();
-      const { data } = await supabase.from("submissions").select("*, artworks(title)").eq("user_id", u.user!.id).order("created_at", { ascending: false });
+      if (!u.user) throw new Error('Please sign in.');
+      const { data } = await supabase.from("submissions").select("*, artworks(title)").eq("user_id", u.user.id).order("created_at", { ascending: false });
       return data ?? [];
     },
   });
@@ -77,21 +84,24 @@ function SubmitPage() {
 
   const submit = async (ev: React.FormEvent) => {
     ev.preventDefault();
+    if (!calls.some((call) => call.id === callId)) { toast.error('Choose an open exhibition call.'); return; }
     if (entries.some((e) => !e.file || !e.title)) { toast.error("Each work needs an image and a title."); return; }
     setBusy(true);
     try {
       const { data: u } = await supabase.auth.getUser();
-      const uid = u.user!.id;
+      if (!u.user) throw new Error('Please sign in.');
+      const uid = u.user.id;
       const { data: sub, error } = await supabase
         .from("submissions")
-        .insert({ user_id: uid, artist_name: name, artist_statement: statement, biography: bio })
+        .insert({ user_id: uid, artist_name: name, artist_statement: statement, biography: bio, exhibition_call_id: callId })
         .select()
         .single();
       if (error) throw error;
       for (const e of entries) {
-        const ext = e.file!.name.split(".").pop();
+        if (!e.file) throw new Error('Each work needs an image.');
+        const ext = e.file.name.split(".").pop();
         const path = `${uid}/${sub.id}/${crypto.randomUUID()}.${ext}`;
-        const up = await supabase.storage.from("artworks").upload(path, e.file!);
+        const up = await supabase.storage.from("artworks").upload(path, e.file);
         if (up.error) throw up.error;
         const ins = await supabase.from("artworks").insert({
           submission_id: sub.id, user_id: uid, title: e.title,
@@ -123,6 +133,7 @@ function SubmitPage() {
       <p className="mt-4 text-muted-foreground">$20 covers up to 3 images. Each additional image is $5.</p>
 
       <form onSubmit={submit} className="mt-12 space-y-10">
+        <div className="space-y-2"><Label htmlFor="entry-exhibition">Juried exhibition</Label><select id="entry-exhibition" required className="w-full rounded-md border border-input bg-background px-3 py-2" value={callId} onChange={(event) => setSelectedCall(event.target.value)}><option value="">Choose an exhibition</option>{calls.map((call) => <option key={call.id} value={call.id}>{call.name}</option>)}</select>{!calls.length && !callsQuery.isPending && <p className="text-sm text-muted-foreground">There are no open exhibition calls right now.</p>}</div>
         <section className="space-y-5">
           <div className="space-y-2"><Label>Artist name</Label><Input required value={name} onChange={(e) => setName(e.target.value)} /></div>
           <div className="space-y-2"><Label>Artist statement</Label><Textarea required rows={5} value={statement} onChange={(e) => setStatement(e.target.value)} /></div>
@@ -166,7 +177,7 @@ function SubmitPage() {
             <p className="font-serif text-4xl">{formatUsd(total)}</p>
             <p className="text-xs text-muted-foreground">{entries.length} image{entries.length === 1 ? "" : "s"}</p>
           </div>
-          <Button size="lg" disabled={busy}>{busy ? "Uploading…" : "Submit entry"}</Button>
+          <Button size="lg" disabled={busy || !calls.some((call) => call.id === callId)}>{busy ? "Uploading…" : "Submit entry"}</Button>
         </div>
       </form>
 
