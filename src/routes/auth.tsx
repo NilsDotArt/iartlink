@@ -13,9 +13,9 @@ export const Route = createFileRoute("/auth")({
   }),
   head: () => ({
     meta: [
-      { title: "Sign in — International Art Showcase" },
+      { title: "Sign in — iArtLink" },
       { name: "description", content: "Sign in to submit your artwork." },
-      { property: "og:title", content: "Sign in — International Art Showcase" },
+      { property: "og:title", content: "Sign in — iArtLink" },
       { property: "og:description", content: "Sign in to submit your artwork." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

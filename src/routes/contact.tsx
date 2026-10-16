@@ -4,15 +4,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
-const CONTACT_EMAIL = "info@internationalartshowcase.com";
+const CONTACT_EMAIL = "info@iartlink.com";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — International Art Showcase" },
-      { name: "description", content: "Get in touch with the International Art Showcase team." },
-      { property: "og:title", content: "Contact — International Art Showcase" },
-      { property: "og:description", content: "Get in touch with the International Art Showcase team." },
+      { title: "Contact — iArtLink" },
+      { name: "description", content: "Get in touch with the iArtLink team." },
+      { property: "og:title", content: "Contact — iArtLink" },
+      { property: "og:description", content: "Get in touch with the iArtLink team." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

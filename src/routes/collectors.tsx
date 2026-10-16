@@ -4,10 +4,10 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/collectors")({
   head: () => ({
     meta: [
-      { title: "For Collectors — International Art Showcase" },
-      { name: "description", content: "Why collect emerging art, and how to buy original work directly from IAS artists without commission." },
-      { property: "og:title", content: "For Collectors — International Art Showcase" },
-      { property: "og:description", content: "Why collect emerging art, and how to buy original work directly from IAS artists." },
+      { title: "For Collectors — iArtLink" },
+      { name: "description", content: "Why collect emerging art, and how to buy original work directly from iArtLink artists without commission." },
+      { property: "og:title", content: "For Collectors — iArtLink" },
+      { property: "og:description", content: "Why collect emerging art, and how to buy original work directly from iArtLink artists." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -24,7 +24,7 @@ const reasons = [
 const steps = [
   ["Browse", "Explore the gallery and filter by price, medium or collection."],
   ["Inquire", "Click “Inquire about this work” and we put you in touch with the artist."],
-  ["Buy direct", "Agree price and shipping with the artist. IAS takes no commission."],
+  ["Buy direct", "Agree price and shipping with the artist. iArtLink takes no commission."],
 ];
 
 function Collectors() {
@@ -45,7 +45,7 @@ function Collectors() {
       <div className="mt-12 grid gap-10 md:grid-cols-3">
         {steps.map(([t, d], i) => (
           <div key={t} className="border-t border-border pt-5">
-            <span className="font-serif text-3xl italic text-gold">{String(i + 1).padStart(2, "0")}</span>
+            <span className="font-serif text-3xl font-light text-gold">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="mt-3 font-serif text-2xl">{t}</h3>
             <p className="mt-2 text-muted-foreground">{d}</p>
           </div>

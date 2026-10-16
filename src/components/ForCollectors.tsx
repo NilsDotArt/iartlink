@@ -4,7 +4,7 @@ import { Reveal } from "@/components/motion";
 
 const points = [
   { t: "Discover early", d: "Find emerging artists before the wider market does — every work is selected by our jury." },
-  { t: "Buy direct", d: "Contact the artist directly. IAS takes no sales commission, so your money goes to the artist." },
+  { t: "Buy direct", d: "Contact the artist directly. iArtLink takes no sales commission, so your money goes to the artist." },
   { t: "Browse your way", d: "Filter the gallery by price range, medium and collection to find work that fits your space." },
 ];
 
@@ -19,7 +19,7 @@ export function ForCollectors() {
         {points.map((p, i) => (
           <Reveal key={p.t} delay={i * 80}>
             <div className="border-t border-border pt-5">
-              <span className="font-serif text-3xl italic text-gold">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-serif text-3xl font-light text-gold">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-3 font-serif text-2xl">{p.t}</h3>
               <p className="mt-2 text-muted-foreground">{p.d}</p>
             </div>

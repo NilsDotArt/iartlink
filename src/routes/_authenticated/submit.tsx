@@ -24,9 +24,9 @@ export const Route = createFileRoute("/_authenticated/submit")({
   },
   head: () => ({
     meta: [
-      { title: "Submit Your Work — International Art Showcase" },
+      { title: "Submit Your Work — iArtLink" },
       { name: "description", content: "Enter the juried exhibition: upload your works, statement and biography." },
-      { property: "og:title", content: "Submit Your Work — International Art Showcase" },
+      { property: "og:title", content: "Submit Your Work — iArtLink" },
       { property: "og:description", content: "Enter the juried exhibition: upload your works, statement and biography." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -10,9 +10,9 @@ import { SaveArt } from "@/components/membership/SaveArt";
 export const Route = createFileRoute("/exhibition")({
   head: () => ({
     meta: [
-      { title: "Discover Art — International Art Showcase" },
+      { title: "Discover Art — iArtLink" },
       { name: "description", content: "The selected artists and works of this year's juried exhibition." },
-      { property: "og:title", content: "Discover Art — International Art Showcase" },
+      { property: "og:title", content: "Discover Art — iArtLink" },
       { property: "og:description", content: "The selected artists and works of this year's juried exhibition." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -34,7 +34,7 @@ function Exhibition() {
     <main className="mx-auto max-w-6xl px-6 py-16">
       <p className="section-label">Discover Art</p>
       <h1 className="section-heading mt-3">Current Exhibition</h1>
-      <p className="mt-4 max-w-2xl text-muted-foreground">Every work is juried. Buy directly from the artist — IAS takes no commission.</p>
+      <p className="mt-4 max-w-2xl text-muted-foreground">Every work is juried. Buy directly from the artist — iArtLink takes no commission.</p>
       <div className="mt-8 flex flex-wrap gap-3">
         <select aria-label="Price range" className={sel} value={f.price} onChange={(e) => setF({ ...f, price: e.target.value })}>
           {PRICE_RANGES.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
@@ -70,11 +70,11 @@ function Exhibition() {
                       {placementLabel(w.placement) && (
                         <span className={`eyebrow ${w.placement === 2 ? "text-silver" : "text-bronze"}`}>{placementLabel(w.placement)}</span>
                       )}
-                      <p className="font-serif text-xl italic">{w.title}{w.year ? `, ${w.year}` : ""}</p>
+                      <p className="font-serif text-xl font-light">{w.title}{w.year ? `, ${w.year}` : ""}</p>
                       <p className="text-xs text-muted-foreground">{w.media} · {w.dimensions}</p>
                       <p className="mt-1 text-sm">{w.price_on_request || w.price_cents == null ? "Price on request" : formatUsd(w.price_cents)}</p>
                       <SaveArt id={w.id} source="exhibition" />
-                      <a className="mt-2 inline-block text-sm underline underline-offset-4 hover:text-gold-ink" href={`mailto:info@internationalartshowcase.com?subject=${encodeURIComponent(`Inquiry: "${w.title}" by ${s.artist_name}`)}`}>Inquire about this work</a>
+                      <a className="mt-2 inline-block text-sm underline underline-offset-4 hover:text-gold-ink" href={`mailto:info@iartlink.com?subject=${encodeURIComponent(`Inquiry: "${w.title}" by ${s.artist_name}`)}`}>Inquire about this work</a>
                     </figcaption>
                   </figure>
                 ))}
