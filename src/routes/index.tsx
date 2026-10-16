@@ -78,13 +78,26 @@ function Hero() {
 const DEADLINE = new Date("2026-11-30T23:59:59Z");
 
 function AwardsMarquee() {
-   const words = ["Best of Show", "Discover Emerging Artists", "Merit Awards", "Collect with Confidence", "No Sales Commission", "New Work Every Two Weeks"];
-  const row = [...words, ...words];
+  const outlets: { name: string; cls: string }[] = [
+    { name: "Art in America", cls: "font-light italic tracking-wide" },
+    { name: "NBC NEWS", cls: "font-extrabold tracking-tight" },
+    { name: "ARTFORUM", cls: "font-bold tracking-[0.25em]" },
+    { name: "ovation", cls: "font-extrabold lowercase" },
+    { name: "frieze", cls: "font-bold lowercase tracking-tight" },
+    { name: "BBC ONE", cls: "font-extrabold tracking-[0.15em]" },
+    { name: "ARTnews", cls: "font-black tracking-tight" },
+    { name: "CBS NEWS", cls: "font-bold tracking-wide" },
+    { name: "ArtReview", cls: "font-light tracking-tight" },
+    { name: "JUXTAPOZ", cls: "font-black italic" },
+    { name: "PBS", cls: "font-black tracking-[0.1em]" },
+    { name: "APERTURE", cls: "font-light tracking-[0.3em]" },
+  ];
+  const row = [...outlets, ...outlets];
   return (
-    <div className="overflow-hidden border-y border-border bg-background py-5">
-      <div className="animate-marquee flex w-max gap-12 whitespace-nowrap font-serif text-3xl font-light">
-        {row.map((w, i) => (
-          <span key={i} className="flex items-center gap-12">{w}<span aria-hidden="true" className="size-3 shrink-0 bg-gold" /></span>
+    <div className="overflow-hidden border-y border-border bg-background py-5" aria-label="As featured in">
+      <div className="animate-marquee flex w-max items-center gap-14 whitespace-nowrap text-2xl text-foreground/70">
+        {row.map((o, i) => (
+          <span key={i} className={o.cls} aria-hidden={i >= outlets.length}>{o.name}</span>
         ))}
       </div>
     </div>
