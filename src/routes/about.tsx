@@ -22,8 +22,8 @@ function About() {
       <h1 className="mt-2 text-6xl">Our mission</h1>
       <p className="mt-8 font-serif text-2xl italic">Our primary mission is to empower artists by helping them to gain recognition.</p>
       <p className="mt-6 text-muted-foreground">
-        The International Art Showcase (iArtLink) was established as a platform for emerging and established artists to exhibit
-        their work to a global audience. Our website features a curated selection of contemporary art.
+        iArtLink connects art lovers and collectors with emerging and established artists, and is home to the International Art Showcase — our juried exhibitions that give artists a global audience and
+        a curated selection of contemporary art.
       </p>
       <p className="mt-4 text-muted-foreground">
         iArtLink connects artists with art lovers. By listing the artist's contact information along with each work we exhibit or

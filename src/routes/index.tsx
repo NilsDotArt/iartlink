@@ -15,9 +15,9 @@ import callArtwork from "@/assets/category-painting.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "International Art Showcase — Juried Online Art Exhibitions" },
+      { title: "iArtLink — Art Connects · Discover & Collect Emerging Art" },
       { name: "description", content: "Discover and collect original work by emerging artists — buy directly, no commission — or submit your work to our juried shows." },
-      { property: "og:title", content: "International Art Showcase — Juried Online Art Exhibitions" },
+      { property: "og:title", content: "iArtLink — Art Connects · Discover & Collect Emerging Art" },
       { property: "og:description", content: "Discover and collect original work by emerging artists — buy directly, no commission — or submit your work to our juried shows." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -59,8 +59,8 @@ function Hero() {
       <div className="home-hero-layout relative h-full">
         <p className="home-hero-label font-medium uppercase text-gold-ink">Where art lovers &amp; artists connect</p>
         <div className="home-hero-content">
-          <h1 className="home-hero-title animate-rise">International <em className="italic">Art</em> Showcase</h1>
-          <p className="animate-rise mt-6 text-lg text-gold-ink">Our juried exhibitions give artists international exposure — and art lovers exciting work by emerging artists.</p>
+          <h1 className="home-hero-title animate-rise"><span className="font-extrabold">iArt</span><span className="font-light">Link</span></h1><p className="animate-rise mt-3 text-sm font-medium uppercase tracking-[0.35em]">Art connects</p>
+          <p className="animate-rise mt-6 text-lg text-gold-ink">Discover and collect exciting work by emerging artists — and enter the International Art Showcase, our juried exhibitions.</p>
         </div>
         <div className="home-hero-submit animate-rise">
           <div className="flex flex-wrap gap-3">
@@ -128,7 +128,7 @@ function CurrentCall() {
 function Agreement() {
   const terms = [
     "The exhibition is a juried competition — not all work submitted will be selected into the show.",
-    "If selected, IAS may use images of your submitted artwork on its website and for promotional purposes.",
+    "If selected, iArtLink may use images of your submitted artwork on its website and for promotional purposes.",
     "Artists retain all copyrights of the images they submit.",
     "Each selected work is shown with your name, title, year, dimensions, medium and your website or email, so buyers can contact you directly.",
     "Entry fees are non-refundable.",
