@@ -194,7 +194,7 @@
 .featured-slideshow-stage { height: min(65svh, 720px); min-height: 420px; }
 .home-hero-title { font-size: 4rem; line-height: 0.95; letter-spacing: -0.04em; }
 .iart-i { position: relative; display: inline-block; }
-.iart-i > img { position: absolute; left: -0.10em; width: 0.80em; max-width: none; height: auto; bottom: 0.71em; pointer-events: none; }
+.iart-i > img { position: absolute; left: -0.10em; width: 0.80em; max-width: none; height: auto; bottom: 0.78em; pointer-events: none; }
 @media (min-width: 768px) { .section-heading { font-size: 3rem; } .section-label { font-size: 1.375rem; } }
 @container (max-aspect-ratio: 6/5) {
   .home-hero-image { height: 52cqw; transform: none; }
