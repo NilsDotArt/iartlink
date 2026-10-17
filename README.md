@@ -1,4 +1,4 @@
-# International Art Showcase
+# iArtLink
 
 I want to create an online art competition gallery site where artists can upload images of their work, including the Title of the work, Year of Completion, media, and dimensions, as well as their artist statement and biography. The artist submitting the work should have to pay $20 for a submission of up to 3 images, while each additional image will cost $5.
 As the administrator I will see all the submitted work in the backend and should be able to mark which work will be in the show. I should also be able to select a 3rd , 2nd, and 1st place winner of the show. The 1st place winner of the show will be featured on the website, while all other excepted artists will be featured within the format of a group show.
