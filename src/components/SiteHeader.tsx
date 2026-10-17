@@ -14,7 +14,7 @@ export function SiteHeader() {
   const link = "text-sm text-muted-foreground hover:text-foreground transition-colors";
   const active = { className: "text-foreground" };
   return (
-    <header className="border-b border-border">
+    <header className="border-b border-border bg-paper-white">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5">
         <Link to="/" aria-label="iArtLink home" className="shrink-0">
           <img src={logoH.url} alt="iArtLink — Art connects" width={1983} height={700} className="h-12 w-auto md:h-14" />
